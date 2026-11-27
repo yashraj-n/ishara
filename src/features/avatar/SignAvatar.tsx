@@ -6,14 +6,17 @@ import {
   VRMUtils,
 } from "@pixiv/three-vrm";
 import { useFrame, useLoader } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 import { REST_POSE } from "@/features/signing/clips/rest.ts";
 import type { Pose } from "@/features/signing/pose.ts";
+import type { RestRig } from "@/features/signing/retarget/rig.ts";
 import type { Timeline } from "@/features/signing/timeline.ts";
 import { sampleTimeline } from "@/features/signing/timeline.ts";
+
+import { extractRig } from "./extract-rig.ts";
 
 export interface PlaybackRequest {
   /** Changes on every request so replaying the same sentence restarts it. */
@@ -27,6 +30,8 @@ interface SignAvatarProps {
   readonly url: string;
   readonly request: PlaybackRequest | null;
   readonly onGlossChange: (gloss: string | null) => void;
+  /** Called once the avatar has loaded, with its skeleton for retargeting sign clips. */
+  readonly onRigReady: (rig: RestRig) => void;
 }
 
 const BLINK_INTERVAL = 4;
@@ -34,13 +39,18 @@ const BLINK_DURATION = 0.15;
 
 const prepared = new WeakSet<VRM>();
 
-export function SignAvatar({ url, request, onGlossChange }: SignAvatarProps) {
+export function SignAvatar({ url, request, onGlossChange, onRigReady }: SignAvatarProps) {
   const gltf = useLoader(GLTFLoader, url, (loader) => {
     loader.register((parser) => new VRMLoaderPlugin(parser));
   });
   const vrm = useMemo(() => prepareVrm(gltf), [gltf]);
   const startedAt = useRef<{ id: number; time: number } | null>(null);
   const lastGloss = useRef<string | null>(null);
+  const rig = useMemo(() => extractRig(vrm), [vrm]);
+
+  useEffect(() => {
+    onRigReady(rig);
+  }, [rig, onRigReady]);
 
   useFrame((state, delta) => {
     const now = state.clock.elapsedTime;

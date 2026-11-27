@@ -1,6 +1,8 @@
 import { Canvas, useThree } from "@react-three/fiber";
 import { Suspense, useEffect } from "react";
 
+import type { RestRig } from "@/features/signing/retarget/rig.ts";
+
 import type { PlaybackRequest } from "./SignAvatar.tsx";
 import { SignAvatar } from "./SignAvatar.tsx";
 
@@ -8,17 +10,28 @@ interface SignStageProps {
   readonly avatarUrl: string;
   readonly request: PlaybackRequest | null;
   readonly onGlossChange: (gloss: string | null) => void;
+  readonly onRigReady: (rig: RestRig) => void;
 }
 
 /** Frames head to waist: the space where signing happens. */
-export default function SignStage({ avatarUrl, request, onGlossChange }: SignStageProps) {
+export default function SignStage({
+  avatarUrl,
+  request,
+  onGlossChange,
+  onRigReady,
+}: SignStageProps) {
   return (
     <Canvas camera={{ position: [0, 1.25, 2.1], fov: 30, near: 0.1, far: 20 }} dpr={[1, 2]}>
       <LookAt x={0} y={1.2} z={0} />
       <ambientLight intensity={0.9} />
       <directionalLight position={[1, 2, 2]} intensity={1.8} />
       <Suspense fallback={null}>
-        <SignAvatar url={avatarUrl} request={request} onGlossChange={onGlossChange} />
+        <SignAvatar
+          url={avatarUrl}
+          request={request}
+          onGlossChange={onGlossChange}
+          onRigReady={onRigReady}
+        />
       </Suspense>
     </Canvas>
   );

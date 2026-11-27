@@ -34,7 +34,8 @@
     "react-dom": "^19.2.0",
     "runeicons-react": "^0.1.1",
     "tailwindcss": "^4.1.18",
-    "three": "0.187.0"
+    "three": "0.187.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@cloudflare/oxlint-config": "0.2.0",
