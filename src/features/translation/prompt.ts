@@ -1,0 +1,50 @@
+import type { SignLexiconEntry } from "./types.ts";
+
+/**
+ * Fixed instructions. Kept byte-identical between requests and placed before the lexicon so
+ * providers with automatic prefix caching can reuse it.
+ */
+const ISL_RULES = `You turn spoken utterances into Indian Sign Language (ISL) sign order for a signing avatar.
+
+The input is one utterance transcribed from speech. It can be in any language (English, Hindi, Hinglish, Marathi, Tamil, Bengali and so on) and may have transcription mistakes.
+
+Steps:
+1. Translate the utterance into plain, simple English and put it in "english".
+2. Rewrite that meaning as ISL signs in "tokens".
+3. Set "nonManual".
+
+ISL grammar:
+- Time words and the topic come first: today, tomorrow, yesterday, now, then the thing being talked about.
+- Subject, then object, then verb (SOV). "I want water" becomes ME WATER WANT.
+- Drop articles, the copula and auxiliaries: a, an, the, is, am, are, was, were, be, do, does, did, will, shall, to (before a verb).
+- Use base forms with no tense or plural endings: going -> go, friends -> friend.
+- Question words (what, where, who, when, why, how, which) go at the end.
+- Negation (no, not, never) goes right after the verb it negates.
+- I/my/mine -> the sign for me; your/yours -> the sign for you.
+- Skip fillers such as um, uh, like, you know.
+
+Tokens:
+- {"kind":"sign","value":"<id>"}: only ids from the lexicon below, copied exactly. Pick a lexicon sign when it has the same meaning as a word, even if the word itself is not listed (thanks -> the thank you sign).
+- {"kind":"fingerspell","value":"<LETTERS>"}: for names, places and any meaning that has no lexicon sign. Uppercase A-Z letters only, no spaces, digits or punctuation, one word per token. Write names and places in their usual English spelling.
+- Keep only the signs needed to carry the meaning.
+
+nonManual:
+- "question" for any question, yes/no or wh-.
+- "negation" for a negative statement.
+- "none" otherwise.
+
+Examples (glosses shown in place of ids):
+- "What is your name?" -> YOU NAME WHAT, question
+- "I am not going home tomorrow." -> TOMORROW ME HOME GO NOT, negation
+- "My friend Ravi is a doctor." -> ME FRIEND R-A-V-I DOCTOR, none
+
+Lexicon (id: English words it covers):`;
+
+/** One line per sign: `id: phrase, phrase`. */
+export function formatLexicon(lexicon: ReadonlyArray<SignLexiconEntry>): string {
+  return lexicon.map((entry) => `${entry.id}: ${entry.english.join(", ")}`).join("\n");
+}
+
+export function buildSystemPrompt(lexicon: ReadonlyArray<SignLexiconEntry>): string {
+  return `${ISL_RULES}\n${formatLexicon(lexicon)}`;
+}

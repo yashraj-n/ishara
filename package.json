@@ -29,12 +29,14 @@
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
     "lucide-react": "^1.82.0",
+    "openai": "^7.65.0",
     "radix-ui": "^1.8.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "runeicons-react": "^0.1.1",
     "tailwindcss": "^4.1.18",
-    "three": "0.187.0"
+    "three": "0.187.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@cloudflare/oxlint-config": "0.2.0",
