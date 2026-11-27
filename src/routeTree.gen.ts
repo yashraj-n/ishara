@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DevSignsRouteImport } from './routes/dev.signs'
 import { Route as DevSpeechRouteImport } from './routes/dev.speech'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DevSignsRoute = DevSignsRouteImport.update({
+  id: '/dev/signs',
+  path: '/dev/signs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DevSpeechRoute = DevSpeechRouteImport.update({
@@ -25,27 +31,31 @@ const DevSpeechRoute = DevSpeechRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dev/signs': typeof DevSignsRoute
   '/dev/speech': typeof DevSpeechRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/dev/signs': typeof DevSignsRoute
   '/dev/speech': typeof DevSpeechRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dev/signs': typeof DevSignsRoute
   '/dev/speech': typeof DevSpeechRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dev/speech'
+  fullPaths: '/' | '/dev/signs' | '/dev/speech'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dev/speech'
-  id: '__root__' | '/' | '/dev/speech'
+  to: '/' | '/dev/signs' | '/dev/speech'
+  id: '__root__' | '/' | '/dev/signs' | '/dev/speech'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DevSignsRoute: typeof DevSignsRoute
   DevSpeechRoute: typeof DevSpeechRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dev/signs': {
+      id: '/dev/signs'
+      path: '/dev/signs'
+      fullPath: '/dev/signs'
+      preLoaderRoute: typeof DevSignsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dev/speech': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DevSignsRoute: DevSignsRoute,
   DevSpeechRoute: DevSpeechRoute,
 }
 export const routeTree = rootRouteImport

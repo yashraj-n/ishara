@@ -32,19 +32,32 @@ interface SignAvatarProps {
   readonly onGlossChange: (gloss: string | null) => void;
   /** Called once the avatar has loaded, with its skeleton for retargeting sign clips. */
   readonly onRigReady: (rig: RestRig) => void;
+  /** Called once when a (non-frozen) request has played to the end. */
+  readonly onFinished?: (requestId: number) => void;
+  /** Playback rate; 1 is the original signer's speed. */
+  readonly speed?: number;
 }
 
 const BLINK_INTERVAL = 4;
 const BLINK_DURATION = 0.15;
+/** Caps the step after a long pause (hidden tab) so playback doesn't jump ahead. */
+const MAX_FRAME_SECONDS = 0.1;
 
 const prepared = new WeakSet<VRM>();
 
-export function SignAvatar({ url, request, onGlossChange, onRigReady }: SignAvatarProps) {
+export function SignAvatar({
+  url,
+  request,
+  onGlossChange,
+  onRigReady,
+  onFinished,
+  speed = 1,
+}: SignAvatarProps) {
   const gltf = useLoader(GLTFLoader, url, (loader) => {
     loader.register((parser) => new VRMLoaderPlugin(parser));
   });
   const vrm = useMemo(() => prepareVrm(gltf), [gltf]);
-  const startedAt = useRef<{ id: number; time: number } | null>(null);
+  const playback = useRef<{ id: number; elapsed: number; finished: boolean } | null>(null);
   const lastGloss = useRef<string | null>(null);
   const rig = useMemo(() => extractRig(vrm), [vrm]);
 
@@ -58,17 +71,27 @@ export function SignAvatar({ url, request, onGlossChange, onRigReady }: SignAvat
     let gloss: string | null = null;
 
     if (request !== null) {
-      if (startedAt.current?.id !== request.id) {
-        startedAt.current = { id: request.id, time: now };
+      if (playback.current?.id === request.id) {
+        playback.current.elapsed += Math.min(delta, MAX_FRAME_SECONDS) * speed;
+      } else {
+        playback.current = { id: request.id, elapsed: 0, finished: false };
       }
 
-      const frame = sampleTimeline(
-        request.timeline,
-        request.frozenAt ?? now - startedAt.current.time,
-      );
+      const current = playback.current;
+      const time = request.frozenAt ?? current.elapsed;
+      const frame = sampleTimeline(request.timeline, time);
 
       pose = frame.pose;
       gloss = frame.gloss;
+
+      if (
+        request.frozenAt === undefined &&
+        !current.finished &&
+        time >= request.timeline.duration
+      ) {
+        current.finished = true;
+        onFinished?.(request.id);
+      }
     }
 
     applyPose(vrm, pose, request?.frozenAt === undefined ? blinkWeight(now) : 0);
