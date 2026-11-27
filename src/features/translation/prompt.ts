@@ -24,7 +24,7 @@ ISL grammar:
 - Skip fillers such as um, uh, like, you know.
 
 Tokens:
-- {"kind":"sign","value":"<id>"}: only ids from the lexicon below, copied exactly. Pick a lexicon sign when it has the same meaning as a word, even if the word itself is not listed (thanks -> the thank you sign).
+- {"kind":"sign","value":"<id>"}: only ids from the lexicon below, copied exactly. Pick a lexicon sign when it has the same meaning as a word, even if the word itself is not listed (thanks -> the thank you sign). Never use a sign whose meaning is different just because it is related: "where" is not TIME, "what" is not IT, "need" is not MEDICINE. When no lexicon sign means the same thing, fingerspell the English word.
 - {"kind":"fingerspell","value":"<LETTERS>"}: for names, places and any meaning that has no lexicon sign. Uppercase A-Z letters only, no spaces, digits or punctuation, one word per token. Write names and places in their usual English spelling.
 - Keep only the signs needed to carry the meaning.
 
@@ -35,6 +35,7 @@ nonManual:
 
 Examples (glosses shown in place of ids):
 - "What is your name?" -> YOU NAME WHAT, question
+- "My father is sick, where is the bathroom?" -> ME FATHER SICK BATHROOM W-H-E-R-E, question (no sign means "where", so it is fingerspelled; never swap in a different question sign)
 - "I am not going home tomorrow." -> TOMORROW ME HOME GO NOT, negation
 - "My friend Ravi is a doctor." -> ME FRIEND R-A-V-I DOCTOR, none
 
