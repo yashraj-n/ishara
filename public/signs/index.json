@@ -22,13 +22,843 @@
   "quality": 0.214
  },
  {
+  "id": "how-are-you",
+  "gloss": "HOW ARE YOU",
+  "english": [
+   "how are you"
+  ],
+  "duration": 2.36,
+  "quality": 0.22
+ },
+ {
+  "id": "good-morning",
+  "gloss": "GOOD MORNING",
+  "english": [
+   "good morning"
+  ],
+  "duration": 1.76,
+  "quality": 0.182
+ },
+ {
+  "id": "good-afternoon",
+  "gloss": "GOOD AFTERNOON",
+  "english": [
+   "good afternoon"
+  ],
+  "duration": 2.12,
+  "quality": 0.132
+ },
+ {
+  "id": "good-evening",
+  "gloss": "GOOD EVENING",
+  "english": [
+   "good evening"
+  ],
+  "duration": 1.64,
+  "quality": 0.244
+ },
+ {
+  "id": "good-night",
+  "gloss": "GOOD NIGHT",
+  "english": [
+   "good night"
+  ],
+  "duration": 1.56,
+  "quality": 0.282
+ },
+ {
+  "id": "alright",
+  "gloss": "ALRIGHT",
+  "english": [
+   "alright",
+   "okay",
+   "ok",
+   "all right"
+  ],
+  "duration": 1.44,
+  "quality": 0.167
+ },
+ {
+  "id": "pleased",
+  "gloss": "PLEASED",
+  "english": [
+   "pleased",
+   "nice to meet you",
+   "glad"
+  ],
+  "duration": 1.36,
+  "quality": 0.059
+ },
+ {
+  "id": "i",
+  "gloss": "I",
+  "english": [
+   "i",
+   "me",
+   "my",
+   "mine",
+   "myself"
+  ],
+  "duration": 1.76,
+  "quality": 0.227
+ },
+ {
+  "id": "you",
+  "gloss": "YOU",
+  "english": [
+   "you",
+   "your",
+   "yours"
+  ],
+  "duration": 1.12,
+  "quality": 0.321
+ },
+ {
+  "id": "he",
+  "gloss": "HE",
+  "english": [
+   "he",
+   "him",
+   "his"
+  ],
+  "duration": 2.04,
+  "quality": 0.196
+ },
+ {
+  "id": "she",
+  "gloss": "SHE",
+  "english": [
+   "she",
+   "her",
+   "hers"
+  ],
+  "duration": 2.2,
+  "quality": 0.218
+ },
+ {
+  "id": "we",
+  "gloss": "WE",
+  "english": [
+   "we",
+   "us",
+   "our",
+   "ours"
+  ],
+  "duration": 2.04,
+  "quality": 0.245
+ },
+ {
+  "id": "they",
+  "gloss": "THEY",
+  "english": [
+   "they",
+   "them",
+   "their"
+  ],
+  "duration": 2.0,
+  "quality": 0.18
+ },
+ {
+  "id": "it",
+  "gloss": "IT",
+  "english": [
+   "it",
+   "this",
+   "that"
+  ],
+  "duration": 1.6,
+  "quality": 0.25
+ },
+ {
+  "id": "mother",
+  "gloss": "MOTHER",
+  "english": [
+   "mother",
+   "mom",
+   "mum",
+   "mummy"
+  ],
+  "duration": 1.76,
+  "quality": 0.318
+ },
+ {
+  "id": "father",
+  "gloss": "FATHER",
+  "english": [
+   "father",
+   "dad",
+   "papa"
+  ],
+  "duration": 1.56,
+  "quality": 0.205
+ },
+ {
+  "id": "brother",
+  "gloss": "BROTHER",
+  "english": [
+   "brother"
+  ],
+  "duration": 1.44,
+  "quality": 0.278
+ },
+ {
+  "id": "sister",
+  "gloss": "SISTER",
+  "english": [
+   "sister"
+  ],
+  "duration": 1.56,
+  "quality": 0.333
+ },
+ {
+  "id": "son",
+  "gloss": "SON",
+  "english": [
+   "son"
+  ],
+  "duration": 1.52,
+  "quality": 0.276
+ },
+ {
+  "id": "daughter",
+  "gloss": "DAUGHTER",
+  "english": [
+   "daughter"
+  ],
+  "duration": 1.68,
+  "quality": 0.333
+ },
+ {
+  "id": "baby",
+  "gloss": "BABY",
+  "english": [
+   "baby",
+   "infant"
+  ],
+  "duration": 1.56,
+  "quality": 0.321
+ },
+ {
+  "id": "child",
+  "gloss": "CHILD",
+  "english": [
+   "child",
+   "kid",
+   "children"
+  ],
+  "duration": 1.08,
+  "quality": 0.333
+ },
+ {
+  "id": "family",
+  "gloss": "FAMILY",
+  "english": [
+   "family"
+  ],
+  "duration": 1.64,
+  "quality": 0.402
+ },
+ {
+  "id": "friend",
+  "gloss": "FRIEND",
+  "english": [
+   "friend",
+   "friends"
+  ],
+  "duration": 1.24,
+  "quality": 0.452
+ },
+ {
+  "id": "husband",
+  "gloss": "HUSBAND",
+  "english": [
+   "husband"
+  ],
+  "duration": 1.52,
+  "quality": 0.263
+ },
+ {
+  "id": "wife",
+  "gloss": "WIFE",
+  "english": [
+   "wife"
+  ],
+  "duration": 1.6,
+  "quality": 0.263
+ },
+ {
+  "id": "man",
+  "gloss": "MAN",
+  "english": [
+   "man",
+   "gentleman",
+   "sir"
+  ],
+  "duration": 1.32,
+  "quality": 0.303
+ },
+ {
+  "id": "woman",
+  "gloss": "WOMAN",
+  "english": [
+   "woman",
+   "lady",
+   "madam"
+  ],
+  "duration": 1.48,
+  "quality": 0.351
+ },
+ {
   "id": "doctor",
   "gloss": "DOCTOR",
   "english": [
    "doctor",
    "physician"
   ],
+  "duration": 1.32,
+  "quality": 0.212
+ },
+ {
+  "id": "patient",
+  "gloss": "PATIENT",
+  "english": [
+   "patient"
+  ],
+  "duration": 1.84,
+  "quality": 0.261
+ },
+ {
+  "id": "police",
+  "gloss": "POLICE",
+  "english": [
+   "police",
+   "policeman"
+  ],
+  "duration": 1.4,
+  "quality": 0.171
+ },
+ {
+  "id": "teacher",
+  "gloss": "TEACHER",
+  "english": [
+   "teacher"
+  ],
+  "duration": 1.4,
+  "quality": 0.3
+ },
+ {
+  "id": "student",
+  "gloss": "STUDENT",
+  "english": [
+   "student"
+  ],
+  "duration": 1.88,
+  "quality": 0.149
+ },
+ {
+  "id": "hospital",
+  "gloss": "HOSPITAL",
+  "english": [
+   "hospital",
+   "clinic"
+  ],
+  "duration": 1.92,
+  "quality": 0.323
+ },
+ {
+  "id": "bank",
+  "gloss": "BANK",
+  "english": [
+   "bank"
+  ],
+  "duration": 1.36,
+  "quality": 0.456
+ },
+ {
+  "id": "train-station",
+  "gloss": "TRAIN STATION",
+  "english": [
+   "train station",
+   "railway station",
+   "station"
+  ],
+  "duration": 1.84,
+  "quality": 0.37
+ },
+ {
+  "id": "market",
+  "gloss": "MARKET",
+  "english": [
+   "market"
+  ],
+  "duration": 1.12,
+  "quality": 0.464
+ },
+ {
+  "id": "school",
+  "gloss": "SCHOOL",
+  "english": [
+   "school"
+  ],
   "duration": 1.44,
-  "quality": null
+  "quality": 0.278
+ },
+ {
+  "id": "house",
+  "gloss": "HOUSE",
+  "english": [
+   "house",
+   "home"
+  ],
+  "duration": 1.4,
+  "quality": 0.314
+ },
+ {
+  "id": "office",
+  "gloss": "OFFICE",
+  "english": [
+   "office",
+   "work"
+  ],
+  "duration": 1.24,
+  "quality": 0.129
+ },
+ {
+  "id": "restaurant",
+  "gloss": "RESTAURANT",
+  "english": [
+   "restaurant",
+   "canteen"
+  ],
+  "duration": 1.44,
+  "quality": 0.361
+ },
+ {
+  "id": "today",
+  "gloss": "TODAY",
+  "english": [
+   "today",
+   "now"
+  ],
+  "duration": 1.28,
+  "quality": 0.062
+ },
+ {
+  "id": "tomorrow",
+  "gloss": "TOMORROW",
+  "english": [
+   "tomorrow"
+  ],
+  "duration": 1.0,
+  "quality": 0.4
+ },
+ {
+  "id": "yesterday",
+  "gloss": "YESTERDAY",
+  "english": [
+   "yesterday"
+  ],
+  "duration": 1.44,
+  "quality": 0.278
+ },
+ {
+  "id": "morning",
+  "gloss": "MORNING",
+  "english": [
+   "morning"
+  ],
+  "duration": 1.08,
+  "quality": 0.296
+ },
+ {
+  "id": "afternoon",
+  "gloss": "AFTERNOON",
+  "english": [
+   "afternoon"
+  ],
+  "duration": 1.32,
+  "quality": 0.242
+ },
+ {
+  "id": "evening",
+  "gloss": "EVENING",
+  "english": [
+   "evening"
+  ],
+  "duration": 1.28,
+  "quality": 0.281
+ },
+ {
+  "id": "night",
+  "gloss": "NIGHT",
+  "english": [
+   "night",
+   "tonight"
+  ],
+  "duration": 1.2,
+  "quality": 0.333
+ },
+ {
+  "id": "time",
+  "gloss": "TIME",
+  "english": [
+   "time",
+   "when",
+   "what time"
+  ],
+  "duration": 1.36,
+  "quality": 0.368
+ },
+ {
+  "id": "hour",
+  "gloss": "HOUR",
+  "english": [
+   "hour",
+   "hours"
+  ],
+  "duration": 1.48,
+  "quality": 0.122
+ },
+ {
+  "id": "minute",
+  "gloss": "MINUTE",
+  "english": [
+   "minute",
+   "minutes"
+  ],
+  "duration": 1.36,
+  "quality": 0.324
+ },
+ {
+  "id": "week",
+  "gloss": "WEEK",
+  "english": [
+   "week",
+   "weeks"
+  ],
+  "duration": 1.2,
+  "quality": 0.417
+ },
+ {
+  "id": "month",
+  "gloss": "MONTH",
+  "english": [
+   "month",
+   "months"
+  ],
+  "duration": 1.44,
+  "quality": 0.347
+ },
+ {
+  "id": "year",
+  "gloss": "YEAR",
+  "english": [
+   "year",
+   "years"
+  ],
+  "duration": 1.4,
+  "quality": 0.357
+ },
+ {
+  "id": "good",
+  "gloss": "GOOD",
+  "english": [
+   "good",
+   "well",
+   "fine",
+   "great"
+  ],
+  "duration": 0.88,
+  "quality": 0.227
+ },
+ {
+  "id": "bad",
+  "gloss": "BAD",
+  "english": [
+   "bad",
+   "worse"
+  ],
+  "duration": 0.92,
+  "quality": 0.261
+ },
+ {
+  "id": "sick",
+  "gloss": "SICK",
+  "english": [
+   "sick",
+   "ill",
+   "unwell",
+   "pain",
+   "hurt"
+  ],
+  "duration": 1.48,
+  "quality": 0.216
+ },
+ {
+  "id": "healthy",
+  "gloss": "HEALTHY",
+  "english": [
+   "healthy",
+   "better",
+   "recovered"
+  ],
+  "duration": 1.52,
+  "quality": 0.329
+ },
+ {
+  "id": "hot",
+  "gloss": "HOT",
+  "english": [
+   "hot",
+   "fever"
+  ],
+  "duration": 1.4,
+  "quality": 0.429
+ },
+ {
+  "id": "cold",
+  "gloss": "COLD",
+  "english": [
+   "cold"
+  ],
+  "duration": 1.12,
+  "quality": 0.464
+ },
+ {
+  "id": "happy",
+  "gloss": "HAPPY",
+  "english": [
+   "happy"
+  ],
+  "duration": 0.88,
+  "quality": 0.432
+ },
+ {
+  "id": "sad",
+  "gloss": "SAD",
+  "english": [
+   "sad",
+   "upset"
+  ],
+  "duration": 2.4,
+  "quality": 0.092
+ },
+ {
+  "id": "big",
+  "gloss": "BIG",
+  "english": [
+   "big",
+   "large"
+  ],
+  "duration": 1.28,
+  "quality": 0.328
+ },
+ {
+  "id": "small",
+  "gloss": "SMALL",
+  "english": [
+   "small",
+   "little"
+  ],
+  "duration": 1.12,
+  "quality": 0.339
+ },
+ {
+  "id": "new",
+  "gloss": "NEW",
+  "english": [
+   "new"
+  ],
+  "duration": 1.12,
+  "quality": 0.357
+ },
+ {
+  "id": "old",
+  "gloss": "OLD",
+  "english": [
+   "old"
+  ],
+  "duration": 1.44,
+  "quality": 0.306
+ },
+ {
+  "id": "fast",
+  "gloss": "FAST",
+  "english": [
+   "fast",
+   "quick",
+   "quickly",
+   "hurry",
+   "urgent"
+  ],
+  "duration": 1.08,
+  "quality": 0.333
+ },
+ {
+  "id": "slow",
+  "gloss": "SLOW",
+  "english": [
+   "slow",
+   "slowly"
+  ],
+  "duration": 1.56,
+  "quality": 0.282
+ },
+ {
+  "id": "deaf",
+  "gloss": "DEAF",
+  "english": [
+   "deaf"
+  ],
+  "duration": 1.32,
+  "quality": 0.364
+ },
+ {
+  "id": "medicine",
+  "gloss": "MEDICINE",
+  "english": [
+   "medicine",
+   "tablet",
+   "tablets",
+   "pill",
+   "pills"
+  ],
+  "duration": 1.68,
+  "quality": 0.298
+ },
+ {
+  "id": "money",
+  "gloss": "MONEY",
+  "english": [
+   "money",
+   "cash",
+   "pay",
+   "payment",
+   "rupees"
+  ],
+  "duration": 1.0,
+  "quality": 0.36
+ },
+ {
+  "id": "bill",
+  "gloss": "BILL",
+  "english": [
+   "bill",
+   "invoice"
+  ],
+  "duration": 1.28,
+  "quality": 0.359
+ },
+ {
+  "id": "price",
+  "gloss": "PRICE",
+  "english": [
+   "price",
+   "cost",
+   "fee",
+   "how much"
+  ],
+  "duration": 1.56,
+  "quality": 0.192
+ },
+ {
+  "id": "bathroom",
+  "gloss": "BATHROOM",
+  "english": [
+   "bathroom",
+   "toilet",
+   "washroom",
+   "restroom"
+  ],
+  "duration": 1.92,
+  "quality": 0.26
+ },
+ {
+  "id": "bed",
+  "gloss": "BED",
+  "english": [
+   "bed"
+  ],
+  "duration": 1.64,
+  "quality": 0.39
+ },
+ {
+  "id": "telephone",
+  "gloss": "TELEPHONE",
+  "english": [
+   "telephone",
+   "phone",
+   "call"
+  ],
+  "duration": 1.48,
+  "quality": 0.324
+ },
+ {
+  "id": "door",
+  "gloss": "DOOR",
+  "english": [
+   "door"
+  ],
+  "duration": 1.32,
+  "quality": 0.273
+ },
+ {
+  "id": "paper",
+  "gloss": "PAPER",
+  "english": [
+   "paper",
+   "form",
+   "document"
+  ],
+  "duration": 1.56,
+  "quality": 0.244
+ },
+ {
+  "id": "card",
+  "gloss": "CARD",
+  "english": [
+   "card",
+   "id card"
+  ],
+  "duration": 2.08,
+  "quality": 0.25
+ },
+ {
+  "id": "bus",
+  "gloss": "BUS",
+  "english": [
+   "bus"
+  ],
+  "duration": 2.08,
+  "quality": 0.269
+ },
+ {
+  "id": "car",
+  "gloss": "CAR",
+  "english": [
+   "car",
+   "taxi"
+  ],
+  "duration": 2.72,
+  "quality": 0.272
+ },
+ {
+  "id": "train",
+  "gloss": "TRAIN",
+  "english": [
+   "train"
+  ],
+  "duration": 1.36,
+  "quality": 0.353
+ },
+ {
+  "id": "train-ticket",
+  "gloss": "TICKET",
+  "english": [
+   "ticket",
+   "train ticket"
+  ],
+  "duration": 2.36,
+  "quality": 0.305
  }
 ]
