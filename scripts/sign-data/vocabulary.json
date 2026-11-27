@@ -63,7 +63,7 @@
     "id": "you",
     "word": "you",
     "gloss": "YOU",
-    "english": ["you", "your", "yours"]
+    "english": ["you", "your", "yours", "yourself", "yourselves"]
   },
   {
     "id": "he",
@@ -1060,6 +1060,20 @@
     "word": "age",
     "gloss": "AGE",
     "english": ["age", "how old"],
+    "source": "cislr"
+  },
+  {
+    "id": "kill",
+    "word": "kill",
+    "gloss": "KILL",
+    "english": ["kill", "killed", "murder"],
+    "source": "cislr"
+  },
+  {
+    "id": "die",
+    "word": "die",
+    "gloss": "DIE",
+    "english": ["die", "died", "dying", "death", "dead"],
     "source": "cislr"
   }
 ]

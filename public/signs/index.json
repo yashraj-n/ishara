@@ -108,7 +108,9 @@
   "english": [
    "you",
    "your",
-   "yours"
+   "yours",
+   "yourself",
+   "yourselves"
   ],
   "duration": 1.12,
   "quality": 0.321
@@ -1658,5 +1660,29 @@
   ],
   "duration": 1.64,
   "quality": 0.098
+ },
+ {
+  "id": "kill",
+  "gloss": "KILL",
+  "english": [
+   "kill",
+   "killed",
+   "murder"
+  ],
+  "duration": 1.0,
+  "quality": 0.36
+ },
+ {
+  "id": "die",
+  "gloss": "DIE",
+  "english": [
+   "die",
+   "died",
+   "dying",
+   "death",
+   "dead"
+  ],
+  "duration": 1.96,
+  "quality": 0.061
  }
 ]

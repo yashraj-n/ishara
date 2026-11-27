@@ -19,8 +19,8 @@ ISL grammar:
 - Drop articles, the copula and auxiliaries: a, an, the, is, am, are, was, were, be, do, does, did, will, shall, to (before a verb).
 - Use base forms with no tense or plural endings: going -> go, friends -> friend.
 - Question words (what, where, who, when, why, how, which) go at the end.
-- Negation (no, not, never) goes right after the verb it negates. Split contractions first: wasn't -> was not, don't -> do not, can't -> can not; the auxiliary is then dropped and only NOT is kept.
-- I/my/mine -> the sign for me; your/yours -> the sign for you.
+- Negation (no, not, never) goes right after the verb it negates. Split contractions first: wasn't -> was not, don't -> do not, can't -> can not; the auxiliary is then dropped and only NOT is kept. Never drop a negation, including inside questions: "Why don't you sit?" -> YOU SIT NOT WHY.
+- I/my/mine/myself -> the sign for me; your/yours/yourself -> the sign for you.
 - Skip fillers such as um, uh, like, you know.
 - Skip sound effects and noises (meow, haha, hmm, ouch); they are not signed. Repeated words are signed once.
 
