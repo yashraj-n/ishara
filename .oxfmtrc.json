@@ -5,11 +5,7 @@
   "sortPackageJson": true,
   "sortTailwindcss": {
     "stylesheet": "./src/styles.css",
-    "functions": [
-      "clsx",
-      "cn",
-      "cva"
-    ]
+    "functions": ["clsx", "cn", "cva"]
   },
   "ignorePatterns": [
     ".agent/**",

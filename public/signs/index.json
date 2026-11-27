@@ -1,20 +1,34 @@
 [
-  {
-    "id": "doctor",
-    "gloss": "DOCTOR",
-    "english": ["doctor"],
-    "duration": 1.44
-  },
-  {
-    "id": "hello",
-    "gloss": "HELLO",
-    "english": ["hello", "hi"],
-    "duration": 1.32
-  },
-  {
-    "id": "thank-you",
-    "gloss": "THANK YOU",
-    "english": ["thank you", "thanks"],
-    "duration": 1.12
-  }
+ {
+  "id": "hello",
+  "gloss": "HELLO",
+  "english": [
+   "hello",
+   "hi",
+   "hey",
+   "namaste"
+  ],
+  "duration": 1.32,
+  "quality": 0.182
+ },
+ {
+  "id": "thank-you",
+  "gloss": "THANK YOU",
+  "english": [
+   "thank you",
+   "thanks"
+  ],
+  "duration": 1.12,
+  "quality": 0.214
+ },
+ {
+  "id": "doctor",
+  "gloss": "DOCTOR",
+  "english": [
+   "doctor",
+   "physician"
+  ],
+  "duration": 1.44,
+  "quality": null
+ }
 ]

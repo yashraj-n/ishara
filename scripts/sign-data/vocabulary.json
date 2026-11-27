@@ -1,13 +1,53 @@
 [
-  { "id": "hello", "word": "Hello", "gloss": "HELLO", "english": ["hello", "hi", "hey", "namaste"] },
-  { "id": "thank-you", "word": "Thank you", "gloss": "THANK YOU", "english": ["thank you", "thanks"] },
-  { "id": "how-are-you", "word": "How are you", "gloss": "HOW ARE YOU", "english": ["how are you"] },
-  { "id": "good-morning", "word": "Good Morning", "gloss": "GOOD MORNING", "english": ["good morning"] },
-  { "id": "good-afternoon", "word": "Good afternoon", "gloss": "GOOD AFTERNOON", "english": ["good afternoon"] },
-  { "id": "good-evening", "word": "Good evening", "gloss": "GOOD EVENING", "english": ["good evening"] },
+  {
+    "id": "hello",
+    "word": "Hello",
+    "gloss": "HELLO",
+    "english": ["hello", "hi", "hey", "namaste"]
+  },
+  {
+    "id": "thank-you",
+    "word": "Thank you",
+    "gloss": "THANK YOU",
+    "english": ["thank you", "thanks"]
+  },
+  {
+    "id": "how-are-you",
+    "word": "How are you",
+    "gloss": "HOW ARE YOU",
+    "english": ["how are you"]
+  },
+  {
+    "id": "good-morning",
+    "word": "Good Morning",
+    "gloss": "GOOD MORNING",
+    "english": ["good morning"]
+  },
+  {
+    "id": "good-afternoon",
+    "word": "Good afternoon",
+    "gloss": "GOOD AFTERNOON",
+    "english": ["good afternoon"]
+  },
+  {
+    "id": "good-evening",
+    "word": "Good evening",
+    "gloss": "GOOD EVENING",
+    "english": ["good evening"]
+  },
   { "id": "good-night", "word": "Good night", "gloss": "GOOD NIGHT", "english": ["good night"] },
-  { "id": "alright", "word": "Alright", "gloss": "ALRIGHT", "english": ["alright", "okay", "ok", "all right"] },
-  { "id": "pleased", "word": "Pleased", "gloss": "PLEASED", "english": ["pleased", "nice to meet you", "glad"] },
+  {
+    "id": "alright",
+    "word": "Alright",
+    "gloss": "ALRIGHT",
+    "english": ["alright", "okay", "ok", "all right"]
+  },
+  {
+    "id": "pleased",
+    "word": "Pleased",
+    "gloss": "PLEASED",
+    "english": ["pleased", "nice to meet you", "glad"]
+  },
 
   { "id": "i", "word": "I", "gloss": "I", "english": ["i", "me", "my", "mine", "myself"] },
   { "id": "you", "word": "you", "gloss": "YOU", "english": ["you", "your", "yours"] },
@@ -17,7 +57,12 @@
   { "id": "they", "word": "they", "gloss": "THEY", "english": ["they", "them", "their"] },
   { "id": "it", "word": "it", "gloss": "IT", "english": ["it", "this", "that"] },
 
-  { "id": "mother", "word": "Mother", "gloss": "MOTHER", "english": ["mother", "mom", "mum", "mummy"] },
+  {
+    "id": "mother",
+    "word": "Mother",
+    "gloss": "MOTHER",
+    "english": ["mother", "mom", "mum", "mummy"]
+  },
   { "id": "father", "word": "Father", "gloss": "FATHER", "english": ["father", "dad", "papa"] },
   { "id": "brother", "word": "Brother", "gloss": "BROTHER", "english": ["brother"] },
   { "id": "sister", "word": "Sister", "gloss": "SISTER", "english": ["sister"] },
@@ -40,12 +85,22 @@
 
   { "id": "hospital", "word": "Hospital", "gloss": "HOSPITAL", "english": ["hospital", "clinic"] },
   { "id": "bank", "word": "Bank", "gloss": "BANK", "english": ["bank"] },
-  { "id": "train-station", "word": "Train Station", "gloss": "TRAIN STATION", "english": ["train station", "railway station", "station"] },
+  {
+    "id": "train-station",
+    "word": "Train Station",
+    "gloss": "TRAIN STATION",
+    "english": ["train station", "railway station", "station"]
+  },
   { "id": "market", "word": "Market", "gloss": "MARKET", "english": ["market"] },
   { "id": "school", "word": "School", "gloss": "SCHOOL", "english": ["school"] },
   { "id": "house", "word": "House", "gloss": "HOUSE", "english": ["house", "home"] },
   { "id": "office", "word": "Office", "gloss": "OFFICE", "english": ["office", "work"] },
-  { "id": "restaurant", "word": "Restaurant", "gloss": "RESTAURANT", "english": ["restaurant", "canteen"] },
+  {
+    "id": "restaurant",
+    "word": "Restaurant",
+    "gloss": "RESTAURANT",
+    "english": ["restaurant", "canteen"]
+  },
 
   { "id": "today", "word": "Today", "gloss": "TODAY", "english": ["today", "now"] },
   { "id": "tomorrow", "word": "Tomorrow", "gloss": "TOMORROW", "english": ["tomorrow"] },
@@ -63,8 +118,18 @@
 
   { "id": "good", "word": "good", "gloss": "GOOD", "english": ["good", "well", "fine", "great"] },
   { "id": "bad", "word": "bad", "gloss": "BAD", "english": ["bad", "worse"] },
-  { "id": "sick", "word": "sick", "gloss": "SICK", "english": ["sick", "ill", "unwell", "pain", "hurt"] },
-  { "id": "healthy", "word": "healthy", "gloss": "HEALTHY", "english": ["healthy", "better", "recovered"] },
+  {
+    "id": "sick",
+    "word": "sick",
+    "gloss": "SICK",
+    "english": ["sick", "ill", "unwell", "pain", "hurt"]
+  },
+  {
+    "id": "healthy",
+    "word": "healthy",
+    "gloss": "HEALTHY",
+    "english": ["healthy", "better", "recovered"]
+  },
   { "id": "hot", "word": "hot", "gloss": "HOT", "english": ["hot", "fever"] },
   { "id": "cold", "word": "cold", "gloss": "COLD", "english": ["cold"] },
   { "id": "happy", "word": "happy", "gloss": "HAPPY", "english": ["happy"] },
@@ -73,18 +138,48 @@
   { "id": "small", "word": "small little", "gloss": "SMALL", "english": ["small", "little"] },
   { "id": "new", "word": "new", "gloss": "NEW", "english": ["new"] },
   { "id": "old", "word": "old", "gloss": "OLD", "english": ["old"] },
-  { "id": "fast", "word": "fast", "gloss": "FAST", "english": ["fast", "quick", "quickly", "hurry", "urgent"] },
+  {
+    "id": "fast",
+    "word": "fast",
+    "gloss": "FAST",
+    "english": ["fast", "quick", "quickly", "hurry", "urgent"]
+  },
   { "id": "slow", "word": "slow", "gloss": "SLOW", "english": ["slow", "slowly"] },
   { "id": "deaf", "word": "Deaf", "gloss": "DEAF", "english": ["deaf"] },
 
-  { "id": "medicine", "word": "Medicine", "gloss": "MEDICINE", "english": ["medicine", "tablet", "tablets", "pill", "pills"] },
-  { "id": "money", "word": "Money", "gloss": "MONEY", "english": ["money", "cash", "pay", "payment", "rupees"] },
+  {
+    "id": "medicine",
+    "word": "Medicine",
+    "gloss": "MEDICINE",
+    "english": ["medicine", "tablet", "tablets", "pill", "pills"]
+  },
+  {
+    "id": "money",
+    "word": "Money",
+    "gloss": "MONEY",
+    "english": ["money", "cash", "pay", "payment", "rupees"]
+  },
   { "id": "bill", "word": "Bill", "gloss": "BILL", "english": ["bill", "invoice"] },
-  { "id": "price", "word": "Price", "gloss": "PRICE", "english": ["price", "cost", "fee", "how much"] },
+  {
+    "id": "price",
+    "word": "Price",
+    "gloss": "PRICE",
+    "english": ["price", "cost", "fee", "how much"]
+  },
 
-  { "id": "bathroom", "word": "Bathroom", "gloss": "BATHROOM", "english": ["bathroom", "toilet", "washroom", "restroom"] },
+  {
+    "id": "bathroom",
+    "word": "Bathroom",
+    "gloss": "BATHROOM",
+    "english": ["bathroom", "toilet", "washroom", "restroom"]
+  },
   { "id": "bed", "word": "Bed", "gloss": "BED", "english": ["bed"] },
-  { "id": "telephone", "word": "Telephone", "gloss": "TELEPHONE", "english": ["telephone", "phone", "call"] },
+  {
+    "id": "telephone",
+    "word": "Telephone",
+    "gloss": "TELEPHONE",
+    "english": ["telephone", "phone", "call"]
+  },
   { "id": "door", "word": "Door", "gloss": "DOOR", "english": ["door"] },
   { "id": "paper", "word": "Paper", "gloss": "PAPER", "english": ["paper", "form", "document"] },
   { "id": "card", "word": "Card", "gloss": "CARD", "english": ["card", "id card"] },
@@ -92,5 +187,10 @@
   { "id": "bus", "word": "Bus", "gloss": "BUS", "english": ["bus"] },
   { "id": "car", "word": "Car", "gloss": "CAR", "english": ["car", "taxi"] },
   { "id": "train", "word": "Train", "gloss": "TRAIN", "english": ["train"] },
-  { "id": "train-ticket", "word": "train ticket", "gloss": "TICKET", "english": ["ticket", "train ticket"] }
+  {
+    "id": "train-ticket",
+    "word": "train ticket",
+    "gloss": "TICKET",
+    "english": ["ticket", "train ticket"]
+  }
 ]
