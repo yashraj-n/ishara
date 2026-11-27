@@ -6,8 +6,8 @@ export interface Chunker {
 }
 
 /**
- * Splits a sample stream into equal-length chunks. Wispr requires every audio packet in a session
- * to have the same duration, so the final partial chunk is zero-padded instead of sent short.
+ * Splits a sample stream into equal-length chunks, so every audio packet in a recording
+ * has the same duration; the final partial chunk is zero-padded instead of sent short.
  */
 export function createChunker(size: number): Chunker {
   if (!Number.isInteger(size) || size <= 0) {

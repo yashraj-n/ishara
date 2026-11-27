@@ -1,13 +1,16 @@
-/** Wispr expects 16 kHz mono 16-bit PCM. */
+/** Speech-to-text works on 16 kHz mono 16-bit PCM. */
 export const TARGET_SAMPLE_RATE = 16_000;
-/** One-second packets: Wispr recommends ~1 s and requires every packet to be the same length. */
+/** The worklet hands audio to the main thread in one-second packets. */
 export const PACKET_SAMPLES = 16_000;
 export const PACKET_SECONDS = PACKET_SAMPLES / TARGET_SAMPLE_RATE;
 /** Level meter / silence detection frame. */
 export const LEVEL_FRAME_SAMPLES = 800;
 export const LEVEL_FRAME_MS = (LEVEL_FRAME_SAMPLES / TARGET_SAMPLE_RATE) * 1000;
 
-export const PCM_WORKLET_NAME = "wispr-pcm";
+export const PCM_WORKLET_NAME = "pcm-16k";
+
+/** Longest utterance sent for transcription (providers time out after 60 s). */
+export const MAX_AUDIO_SECONDS = 60;
 
 /** Main thread -> worklet. */
 export interface FlushRequest {

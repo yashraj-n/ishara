@@ -3,7 +3,7 @@
 A hearing person speaks in any language; a deaf person sees it signed in **Indian Sign Language (ISL)** by a 3D avatar, with captions.
 
 ```
-speech (any language) ── Wispr Flow ──▶ text ── DeepSeek via OpenRouter ──▶ ISL sign order
+speech (any language) ── OpenRouter speech-to-text ──▶ text ── DeepSeek via OpenRouter ──▶ ISL sign order
                                                                               │
 3D avatar (VRM, React Three Fiber) ◀── retargeted sign clips ◀── INCLUDE ISL videos
 ```
@@ -12,7 +12,7 @@ speech (any language) ── Wispr Flow ──▶ text ── DeepSeek via OpenR
 
 ```sh
 bun install
-cp .env.example .env   # add WISPR_API_KEY and OPENROUTER_API_KEY
+cp .env.example .env   # add OPENROUTER_API_KEY (one key covers speech and translation)
 bun run dev            # http://localhost:3000
 ```
 
@@ -26,7 +26,7 @@ Without keys the app still works: typed messages are translated by simple word m
 
 ## How it works
 
-- **Speech to text** (`src/features/speech/`): the browser records 16 kHz PCM in an AudioWorklet and streams it to the Wispr Flow WebSocket API using short-lived client tokens minted by a server function. The org key never reaches the browser.
+- **Speech to text** (`src/features/speech/`): the browser records each utterance as 16 kHz PCM in an AudioWorklet (hold to talk, or it stops on a pause), wraps it as WAV and sends it to a server function, which calls OpenRouter's `/audio/transcriptions` endpoint (`elevenlabs/scribe-v2` by default, 90+ languages, auto-detected; set `STT_MODEL` to change it). The API key never reaches the browser.
 - **Text to ISL order** (`src/features/translation/`): a server function asks `deepseek/deepseek-v4.1-flash` on OpenRouter for structured JSON: sign ids from our lexicon in ISL grammar (time first, subject-object-verb, question words last, negation after the verb), fingerspelling for anything else, and question/negation markers. Output is validated; unknown ids fall back to fingerspelling.
 - **Signs** (`public/signs/`, built by `scripts/sign-data/`): MediaPipe Holistic tracks the signer's body, hands and face in ISL dictionary videos. Clips store the tracked 3D points, so they work with any avatar.
 - **Retargeting** (`src/features/signing/retarget/`): in the browser, each frame's points become joint rotations for the loaded avatar: arms with the elbow bending in its natural plane, full palm orientation, every finger joint, and head movement.

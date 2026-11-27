@@ -3,8 +3,8 @@ import type { PointerEvent } from "react";
 import { useCallback, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button.tsx";
-import type { DictationStatus } from "@/features/speech/useWisprDictation.ts";
-import { useWisprDictation } from "@/features/speech/useWisprDictation.ts";
+import type { DictationStatus } from "@/features/speech/useDictation.ts";
+import { useDictation } from "@/features/speech/useDictation.ts";
 import { SAMPLE_LEXICON } from "@/features/translation/sample-lexicon.ts";
 import { translateToSigns } from "@/features/translation/translate.functions.ts";
 import type { SignToken, Translation } from "@/features/translation/types.ts";
@@ -132,7 +132,7 @@ export default function SpeechPlayground() {
       });
   }, []);
 
-  const { status, partialText, error, start, stop } = useWisprDictation({
+  const { status, error, start, stop } = useDictation({
     autoStop,
     onFinal: (text) => {
       addUtterance(text, "speech");
@@ -165,8 +165,8 @@ export default function SpeechPlayground() {
       <header>
         <h1 className="text-2xl font-semibold">Speech to ISL test</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Wispr Flow transcribes, DeepSeek reorders into ISL signs from a 30-word sample lexicon.
-          Speak in any language.
+          OpenRouter speech-to-text transcribes, DeepSeek reorders into ISL signs from a 30-word
+          sample lexicon. Speak in any language.
         </p>
       </header>
 
@@ -212,7 +212,7 @@ export default function SpeechPlayground() {
         </label>
 
         <p aria-live="polite" className="min-h-6 text-center text-muted-foreground">
-          {partialText}
+          {status === "finishing" ? "Transcribing…" : ""}
         </p>
 
         {error !== null && <p className="text-center text-sm text-destructive">{error}</p>}

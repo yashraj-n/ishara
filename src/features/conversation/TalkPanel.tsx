@@ -5,8 +5,8 @@ import { useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button.tsx";
 import { Input } from "@/components/ui/input.tsx";
-import type { DictationStatus } from "@/features/speech/useWisprDictation.ts";
-import { useWisprDictation } from "@/features/speech/useWisprDictation.ts";
+import type { DictationStatus } from "@/features/speech/useDictation.ts";
+import { useDictation } from "@/features/speech/useDictation.ts";
 
 /** Presses longer than this are push-to-talk (stop on release); shorter ones toggle. */
 const HOLD_MS = 300;
@@ -31,7 +31,7 @@ export function TalkPanel({ disabled, onUtterance }: TalkPanelProps) {
   const [level, setLevel] = useState(0);
   const [typed, setTyped] = useState("");
   const press = useRef<{ readonly downAt: number; readonly wasActive: boolean } | null>(null);
-  const { status, partialText, error, start, stop } = useWisprDictation({
+  const { status, error, start, stop } = useDictation({
     autoStop: true,
     onFinal: (text) => {
       onUtterance(text, "speech");
@@ -97,7 +97,9 @@ export function TalkPanel({ disabled, onUtterance }: TalkPanelProps) {
             />
           </div>
           <p aria-live="polite" className="min-h-5 truncate text-sm text-muted-foreground">
-            {partialText || "Any language. Pauses send automatically."}
+            {status === "listening"
+              ? "Pause to send, or tap again."
+              : "Any language. Pauses send automatically."}
           </p>
         </div>
       </div>
