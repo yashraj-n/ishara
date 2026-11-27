@@ -20,6 +20,11 @@ export default defineConfig({
   },
   overrides: [
     {
+      // The production server runs on Bun (see Dockerfile).
+      files: ["serve.js"],
+      globals: { Bun: "readonly" },
+    },
+    {
       // React Three Fiber elements (<mesh>, <directionalLight>, <primitive>) take three.js props.
       files: ["src/features/avatar/**/*.tsx"],
       rules: {

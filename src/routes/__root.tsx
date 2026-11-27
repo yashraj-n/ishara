@@ -26,7 +26,21 @@ export const Route = createRootRoute({
     ],
   }),
   shellComponent: RootDocument,
+  notFoundComponent: NotFound,
 });
+
+function NotFound() {
+  return (
+    <main className="grid min-h-screen place-items-center p-10 text-center">
+      <div>
+        <h1 className="text-xl font-semibold">Page not found</h1>
+        <a className="mt-2 inline-block text-sm underline" href="/">
+          Go to the conversation screen
+        </a>
+      </div>
+    </main>
+  );
+}
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (

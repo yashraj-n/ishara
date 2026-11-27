@@ -1,0 +1,23 @@
+# Secrets: provide them as runtime environment variables instead.
+.env
+.env.*
+!.env.example
+
+# Built or installed inside the image.
+node_modules
+dist
+.output
+.tanstack
+.nitro
+
+# Sign-data working files (videos, landmarks, models) and its Python environment.
+data
+scripts/sign-data/.venv
+**/__pycache__
+
+# Tooling and editor state.
+.git
+.github
+.vscode
+.claude
+*.log

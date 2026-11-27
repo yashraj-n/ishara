@@ -24,6 +24,20 @@ Without keys the app still works: typed messages are translated by simple word m
 | `/dev/signs`  | Plays individual signs; `?sign=hello,doctor&at=1.2` freezes a frame              |
 | `/dev/speech` | Speech and translation playground, shows raw translation JSON                    |
 
+## Deploy (Docker / Dokploy)
+
+The [`Dockerfile`](Dockerfile) builds the app and serves it with Bun on port **6002** inside the container. Nothing is published to the host: route traffic to it through Dokploy's domain (Traefik) instead.
+
+In Dokploy:
+
+1. Create an **Application**, source: this GitHub repo, branch `main`, build type **Dockerfile**.
+2. **Environment**: `OPENROUTER_API_KEY=...` (and optionally `STT_MODEL=...`). Secrets are read at runtime, never baked into the image.
+3. **Domains**: add your domain with **container port 6002** and HTTPS on. Don't add a port mapping under Advanced → Ports.
+
+HTTPS is required in practice: browsers only allow microphone access on secure origins.
+
+Locally: `docker build -t ishara . && docker run --rm --env-file .env -p 127.0.0.1:6002:6002 ishara` (the `-p` is only for testing on your machine).
+
 ## How it works
 
 - **Speech to text** (`src/features/speech/`): the browser records each utterance as 16 kHz PCM in an AudioWorklet (hold to talk, or it stops on a pause), wraps it as WAV and sends it to a server function, which calls OpenRouter's `/audio/transcriptions` endpoint (`elevenlabs/scribe-v2` by default, 90+ languages, auto-detected; set `STT_MODEL` to change it). The API key never reaches the browser.
