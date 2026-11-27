@@ -14,6 +14,8 @@ export const landmarkClipSchema = z.object({
   gloss: z.string(),
   fps: z.number().positive(),
   posePoints: z.array(z.string()),
+  /** Arms that take no part in the sign (often off-screen); they stay in the rest pose. */
+  restArms: z.array(z.enum(["left", "right"])).default([]),
   frames: z.array(z.object({ pose: z.array(vec3), leftHand: hand, rightHand: hand })).min(2),
 });
 
@@ -79,7 +81,7 @@ export function toSignClip(clip: LandmarkClip, rig: RestRig): SignClip {
     interpolation: "linear",
     keyframes: frames.map((frame, index) => ({
       time: index / clip.fps,
-      pose: { bones: solveFrame(frame, rig, neutral), expressions: {} },
+      pose: { bones: solveFrame(frame, rig, neutral, clip.restArms), expressions: {} },
     })),
   };
 }

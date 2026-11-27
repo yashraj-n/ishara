@@ -173,6 +173,14 @@ describe("solveFrame", () => {
     );
   });
 
+  it("leaves arms listed as resting to the rest pose", () => {
+    const bones = solveFrame(frame(), rig, frame(), ["left"]);
+
+    expect(bones.leftUpperArm).toBeUndefined();
+    expect(bones.leftLowerArm).toBeUndefined();
+    expect(bones.rightUpperArm).toBeDefined();
+  });
+
   it("skips hand and finger bones when the hand was not tracked", () => {
     const bones = solveFrame(frame(), rig, frame());
 

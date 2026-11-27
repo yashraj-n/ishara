@@ -2,17 +2,24 @@
 
     uv run python make_signs.py [--takes 3] [--only hello,doctor] [--force]
 
-For each word: download a few INCLUDE takes (spread across signers), extract landmarks,
-score each take by how much hand tracking it lost while signing, keep the best as
-public/signs/<id>.json, and delete the downloaded videos. Rewrites public/signs/index.json.
+For each word: fetch a few takes, extract landmarks, score each take by how much hand
+tracking it lost while signing, keep the best as public/signs/<id>.json, and delete the
+fetched videos. Rewrites public/signs/index.json.
+
+Words come from INCLUDE (default; read remotely from Zenodo) or, with "source": "cislr",
+from CISLR (ISLRTC dictionary videos). CISLR is gated on Hugging Face: download
+CISLR_v1.5-a_videos.zip and dataset.csv into data/cislr/ first (see README.md).
 """
 
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import sys
+import threading
 import time
+import zipfile
 from concurrent.futures import Future, ThreadPoolExecutor
 from pathlib import Path
 
@@ -27,6 +34,36 @@ VOCABULARY = HERE / "vocabulary.json"
 # Zenodo throttles each connection (~0.5 MB/s), so several downloads run at once.
 DOWNLOAD_WORKERS = 6
 
+CISLR_DIR = HERE.parents[1] / "data" / "cislr"
+CISLR_VIDEO_DIR = "CISLR_v1.5-a_videos"
+DATASETS = {
+    "include": "INCLUDE (Sridhar et al., 2020), CC BY 4.0, https://zenodo.org/records/4010759",
+    "cislr": "CISLR (Joshi et al., 2022), AFL-3.0, https://huggingface.co/datasets/Exploration-Lab/CISLR",
+}
+
+_cislr_zip: zipfile.ZipFile | None = None
+_cislr_lock = threading.Lock()
+
+
+def cislr_index() -> dict[str, list[str]]:
+    """CISLR gloss (lowercase) -> video ids."""
+    path = CISLR_DIR / "dataset.csv"
+    if not path.exists():
+        return {}
+    index: dict[str, list[str]] = {}
+    with path.open() as handle:
+        for row in csv.DictReader(handle):
+            index.setdefault(row["gloss"].strip().lower(), []).append(row["uid"])
+    return index
+
+
+def read_cislr_video(uid: str) -> bytes:
+    global _cislr_zip
+    with _cislr_lock:  # ZipFile reads are not thread-safe
+        if _cislr_zip is None:
+            _cislr_zip = zipfile.ZipFile(CISLR_DIR / "videos.zip")
+        return _cislr_zip.read(f"{CISLR_VIDEO_DIR}/{uid}.mp4")
+
 
 def spread(items: list, count: int) -> list:
     """Pick `count` items spread evenly through the list (INCLUDE groups takes by signer)."""
@@ -36,12 +73,18 @@ def spread(items: list, count: int) -> list:
     return [items[int(i * step)] for i in range(count)]
 
 
-def candidates(entry: dict, include: dict, takes: int) -> list[dict]:
+def candidates(entry: dict, include: dict, cislr: dict, takes: int) -> list[dict]:
+    if entry.get("source") == "cislr":
+        uids = cislr.get(entry["word"].lower(), [])
+        if not uids:
+            print(f"! {entry['id']}: '{entry['word']}' is not in CISLR", file=sys.stderr)
+        return [{"dataset": "cislr", "path": f"{CISLR_VIDEO_DIR}/{uid}.mp4", "uid": uid} for uid in uids[:takes]]
     source = include.get(entry["word"].lower())
     if source is None:
         print(f"! {entry['id']}: '{entry['word']}' is not in INCLUDE", file=sys.stderr)
         return []
-    return spread([v for v in source["videos"] if "/extra/" not in v["path"].lower()], takes)
+    videos = [v for v in source["videos"] if "/extra/" not in v["path"].lower()]
+    return [{**video, "dataset": "include"} for video in spread(videos, takes)]
 
 
 def video_path(entry: dict, video: dict) -> Path:
@@ -52,7 +95,10 @@ def download(entry: dict, video: dict) -> Path:
     path = video_path(entry, video)
     path.parent.mkdir(parents=True, exist_ok=True)
     if not path.exists():
-        data = read_member(FILE_URL.format(name=video["archive"]), video["path"])
+        if video["dataset"] == "cislr":
+            data = read_cislr_video(video["uid"])
+        else:
+            data = read_member(FILE_URL.format(name=video["archive"]), video["path"])
         partial = path.with_suffix(".part")
         partial.write_bytes(data)
         partial.rename(path)
@@ -67,7 +113,7 @@ def process(entry: dict, takes: list[tuple[dict, Future]]) -> dict | None:
             pending.result()
             data = extract(path)
             data["source"] = {
-                "dataset": "INCLUDE (Sridhar et al., 2020), CC BY 4.0, https://zenodo.org/records/4010759",
+                "dataset": DATASETS[video["dataset"]],
                 "video": video["path"],
                 "word": entry["word"],
             }
@@ -95,6 +141,7 @@ def main() -> None:
     args = parser.parse_args()
 
     include = {e["word"].lower(): e for e in json.loads(INDEX.read_text())}
+    cislr = cislr_index()
     vocabulary = json.loads(VOCABULARY.read_text())
     only = {i for i in args.only.split(",") if i}
     OUT.mkdir(parents=True, exist_ok=True)
@@ -108,7 +155,7 @@ def main() -> None:
     pool = ThreadPoolExecutor(DOWNLOAD_WORKERS)
     # Queue every download up front; extraction consumes them in vocabulary order.
     downloads = {
-        entry["id"]: [(video, pool.submit(download, entry, video)) for video in candidates(entry, include, args.takes)]
+        entry["id"]: [(video, pool.submit(download, entry, video)) for video in candidates(entry, include, cislr, args.takes)]
         for entry in todo
     }
 

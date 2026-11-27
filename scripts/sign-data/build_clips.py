@@ -74,15 +74,39 @@ def fill_gaps(frames: list[list | None]) -> np.ndarray | None:
     return out
 
 
-def active_range(pose: np.ndarray) -> tuple[int, int]:
-    """Frames where a wrist is clearly raised above where it started (the signing part)."""
-    wrists = pose[:, [POSE_POINTS_INDEX["leftWrist"], POSE_POINTS_INDEX["rightWrist"]], 1]
-    rest = np.median(wrists[:3], axis=0)
-    rise = (wrists - rest).max(axis=1)
-    threshold = 0.3 * rise.max()
-    active = np.nonzero(rise > threshold)[0]
-    if len(active) == 0:
+MIN_WRIST_TRAVEL = 0.12  # metres a wrist must rise to count as taking part in the sign
+ACTIVE_FRACTION = 0.35  # share of its full rise a wrist must reach for a frame to count as signing
+MIN_VISIBILITY = 0.5  # below this MediaPipe is guessing an off-screen wrist (cropped videos)
+WRIST_VISIBILITY = {"left": 15, "right": 16}  # MediaPipe pose indices
+
+
+def wrist_rise(pose: np.ndarray, visibility: np.ndarray) -> dict[str, tuple[np.ndarray, float]]:
+    """Per wrist: height above its resting low point per frame (0 where the wrist is not
+    visible), and its full rise.
+
+    The rest height is the 10th percentile rather than the first frames, because some videos
+    start mid-movement. Frames where the wrist is off-screen (cropped CISLR videos) are ignored:
+    there MediaPipe guesses its position and the guess drifts.
+    """
+    rises = {}
+    for side in ("left", "right"):
+        height = pose[:, POSE_POINTS_INDEX[f"{side}Wrist"], 1]
+        visible = visibility[:, WRIST_VISIBILITY[side]] >= MIN_VISIBILITY
+        rise = np.where(visible, height - np.percentile(height, 10), 0.0)
+        rises[side] = (rise, float(rise.max()))
+    return rises
+
+
+def active_range(pose: np.ndarray, visibility: np.ndarray) -> tuple[int, int]:
+    """Frames where a moving wrist is well above rest: the signing part of the video."""
+    rises = wrist_rise(pose, visibility)
+    moving = [rise for rise, full in rises.values() if full >= MIN_WRIST_TRAVEL]
+    if not moving:
         return 0, len(pose) - 1
+    active_frames = np.zeros(len(pose), dtype=bool)
+    for rise in moving:
+        active_frames |= rise > ACTIVE_FRACTION * rise.max()
+    active = np.nonzero(active_frames)[0]
     start = max(0, int(active[0]) - 1)
     end = min(len(pose) - 1, int(active[-1]) + 1)
     return start, end
@@ -95,7 +119,10 @@ def build(clip_id: str, gloss: str, landmark_file: Path) -> dict:
     raw = json.loads(landmark_file.read_text())
     frames = [f for f in raw["frames"] if f["pose"] is not None]
     pose = np.array([[f["pose"][i] for i in POSE_POINTS.values()] for f in frames]) * TO_AVATAR
-    start, end = active_range(pose)
+    visibility = np.array([f.get("poseVisibility") or [1.0] * 33 for f in frames])
+    start, end = active_range(pose, visibility)
+    # Measured over the whole video: inside the signing window a raised hand barely moves.
+    rises = wrist_rise(pose, visibility)
 
     hands = {}
     missing = {}
@@ -108,15 +135,12 @@ def build(clip_id: str, gloss: str, landmark_file: Path) -> dict:
     pose = gaussian_smooth(pose[start : end + 1], SMOOTH_SIGMA_FRAMES)
     count = end - start + 1
 
-    # Only hands that take part in the sign count toward the tracking-gap score.
-    rest_height = {
-        side: pose[0, POSE_POINTS_INDEX[f"{side}Wrist"], 1] for side in ("left", "right")
-    }
+    # Only hands that take part in the sign count toward the tracking-gap score. A hand that is
+    # never seen (resting below a cropped frame) is treated as not taking part.
     moving = [
         side
         for side in ("left", "right")
-        if (pose[:, POSE_POINTS_INDEX[f"{side}Wrist"], 1] - rest_height[side]).max() > 0.1
-        or pose[:, POSE_POINTS_INDEX[f"{side}Wrist"], 1].max() > pose[0, POSE_POINTS_INDEX[f"{side}Shoulder"], 1] - 0.35
+        if rises[side][1] >= MIN_WRIST_TRAVEL and missing[side] < count
     ] or ["right"]
     gap_fraction = sum(missing[side] for side in moving) / (count * len(moving))
 
@@ -131,6 +155,8 @@ def build(clip_id: str, gloss: str, landmark_file: Path) -> dict:
         "fps": raw["fps"],
         "source": {**raw["source"], "frames": [start, end]},
         "posePoints": list(POSE_POINTS),
+        # Arms that never rise take no part in the sign; the avatar keeps them at rest.
+        "restArms": [side for side in ("left", "right") if rises[side][1] < MIN_WRIST_TRAVEL],
         "quality": {
             "frames": count,
             "movingHands": moving,

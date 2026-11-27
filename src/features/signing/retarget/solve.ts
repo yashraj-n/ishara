@@ -193,17 +193,24 @@ function solveHead(frame: LandmarkFrame, neutral: LandmarkFrame, root: Quaternio
   return toQuat(root.clone().invert().multiply(relative).multiply(root));
 }
 
-/** Bone rotations for one frame of tracked points. Bones it cannot solve are left out. */
+/**
+ * Bone rotations for one frame of tracked points. Bones it cannot solve, and the arms listed in
+ * `restArms`, are left out so the rest pose fills them.
+ */
 export function solveFrame(
   frame: LandmarkFrame,
   rig: RestRig,
   neutral: LandmarkFrame,
+  restArms: ReadonlyArray<Side> = [],
 ): BoneRotations {
   const root = new Quaternion(...rig.rootRotation);
   const bones: BoneRotations = {};
 
-  solveArm("left", frame, rig, root, bones);
-  solveArm("right", frame, rig, root, bones);
+  for (const side of ["left", "right"] as const) {
+    if (!restArms.includes(side)) {
+      solveArm(side, frame, rig, root, bones);
+    }
+  }
   bones.head = solveHead(frame, neutral, root);
 
   return bones;
