@@ -3403,5 +3403,1985 @@
   ],
   "duration": 1.36,
   "quality": 0.103
+ },
+ {
+  "id": "only",
+  "gloss": "ONLY",
+  "english": [
+   "only"
+  ],
+  "duration": 0.88,
+  "quality": 0.045
+ },
+ {
+  "id": "over",
+  "gloss": "OVER",
+  "english": [
+   "over"
+  ],
+  "duration": 1.36,
+  "quality": 0.088
+ },
+ {
+  "id": "any",
+  "gloss": "ANY",
+  "english": [
+   "any"
+  ],
+  "duration": 1.84,
+  "quality": 0.043
+ },
+ {
+  "id": "life",
+  "gloss": "LIFE",
+  "english": [
+   "life"
+  ],
+  "duration": 1.6,
+  "quality": 0.113
+ },
+ {
+  "id": "world",
+  "gloss": "WORLD",
+  "english": [
+   "world"
+  ],
+  "duration": 1.64,
+  "quality": 0.146
+ },
+ {
+  "id": "through",
+  "gloss": "THROUGH",
+  "english": [
+   "through"
+  ],
+  "duration": 1.16,
+  "quality": 0.121
+ },
+ {
+  "id": "last",
+  "gloss": "LAST",
+  "english": [
+   "last"
+  ],
+  "duration": 1.6,
+  "quality": 0.163
+ },
+ {
+  "id": "while",
+  "gloss": "WHILE",
+  "english": [
+   "while"
+  ],
+  "duration": 1.84,
+  "quality": 0.087
+ },
+ {
+  "id": "best",
+  "gloss": "BEST",
+  "english": [
+   "best"
+  ],
+  "duration": 1.08,
+  "quality": 0.037
+ },
+ {
+  "id": "something",
+  "gloss": "SOMETHING",
+  "english": [
+   "something"
+  ],
+  "duration": 1.76,
+  "quality": 0.295
+ },
+ {
+  "id": "state",
+  "gloss": "STATE",
+  "english": [
+   "state"
+  ],
+  "duration": 1.24,
+  "quality": 0.032
+ },
+ {
+  "id": "around",
+  "gloss": "AROUND",
+  "english": [
+   "around"
+  ],
+  "duration": 1.48,
+  "quality": 0.216
+ },
+ {
+  "id": "between",
+  "gloss": "BETWEEN",
+  "english": [
+   "between"
+  ],
+  "duration": 1.36,
+  "quality": 0.059
+ },
+ {
+  "id": "since",
+  "gloss": "SINCE",
+  "english": [
+   "since"
+  ],
+  "duration": 1.12,
+  "quality": 0.286
+ },
+ {
+  "id": "another",
+  "gloss": "ANOTHER",
+  "english": [
+   "another"
+  ],
+  "duration": 1.0,
+  "quality": 0.4
+ },
+ {
+  "id": "own",
+  "gloss": "OWN",
+  "english": [
+   "own"
+  ],
+  "duration": 1.68,
+  "quality": 0.071
+ },
+ {
+  "id": "under",
+  "gloss": "UNDER",
+  "english": [
+   "under"
+  ],
+  "duration": 1.52,
+  "quality": 0.053
+ },
+ {
+  "id": "during",
+  "gloss": "DURING",
+  "english": [
+   "during"
+  ],
+  "duration": 1.04,
+  "quality": 0.058
+ },
+ {
+  "id": "next",
+  "gloss": "NEXT",
+  "english": [
+   "next"
+  ],
+  "duration": 1.16,
+  "quality": 0.069
+ },
+ {
+  "id": "each",
+  "gloss": "EACH",
+  "english": [
+   "each"
+  ],
+  "duration": 1.68,
+  "quality": 0.024
+ },
+ {
+  "id": "without",
+  "gloss": "WITHOUT",
+  "english": [
+   "without"
+  ],
+  "duration": 1.48,
+  "quality": 0.095
+ },
+ {
+  "id": "team",
+  "gloss": "TEAM",
+  "english": [
+   "team"
+  ],
+  "duration": 1.68,
+  "quality": 0.036
+ },
+ {
+  "id": "away",
+  "gloss": "AWAY",
+  "english": [
+   "away"
+  ],
+  "duration": 1.04,
+  "quality": 0.077
+ },
+ {
+  "id": "until",
+  "gloss": "UNTIL",
+  "english": [
+   "until"
+  ],
+  "duration": 1.83,
+  "quality": 0.209
+ },
+ {
+  "id": "company",
+  "gloss": "COMPANY",
+  "english": [
+   "company"
+  ],
+  "duration": 1.92,
+  "quality": 0.125
+ },
+ {
+  "id": "real",
+  "gloss": "REAL",
+  "english": [
+   "real"
+  ],
+  "duration": 1.24,
+  "quality": 0.226
+ },
+ {
+  "id": "god",
+  "gloss": "GOD",
+  "english": [
+   "god"
+  ],
+  "duration": 1.2,
+  "quality": 0.733
+ },
+ {
+  "id": "government",
+  "gloss": "GOVERNMENT",
+  "english": [
+   "government"
+  ],
+  "duration": 2.32,
+  "quality": 0.19
+ },
+ {
+  "id": "group",
+  "gloss": "GROUP",
+  "english": [
+   "group"
+  ],
+  "duration": 1.28,
+  "quality": 0.094
+ },
+ {
+  "id": "public",
+  "gloss": "PUBLIC",
+  "english": [
+   "public"
+  ],
+  "duration": 1.92,
+  "quality": 0.083
+ },
+ {
+  "id": "top",
+  "gloss": "TOP",
+  "english": [
+   "top"
+  ],
+  "duration": 1.16,
+  "quality": 0.069
+ },
+ {
+  "id": "business",
+  "gloss": "BUSINESS",
+  "english": [
+   "business"
+  ],
+  "duration": 1.6,
+  "quality": 0.1
+ },
+ {
+  "id": "system",
+  "gloss": "SYSTEM",
+  "english": [
+   "system"
+  ],
+  "duration": 1.28,
+  "quality": 0.078
+ },
+ {
+  "id": "already",
+  "gloss": "ALREADY",
+  "english": [
+   "already"
+  ],
+  "duration": 1.08,
+  "quality": 0.074
+ },
+ {
+  "id": "nothing",
+  "gloss": "NOTHING",
+  "english": [
+   "nothing"
+  ],
+  "duration": 1.6,
+  "quality": 0.062
+ },
+ {
+  "id": "music",
+  "gloss": "MUSIC",
+  "english": [
+   "music"
+  ],
+  "duration": 1.96,
+  "quality": 0.133
+ },
+ {
+  "id": "power",
+  "gloss": "POWER",
+  "english": [
+   "power"
+  ],
+  "duration": 2.56,
+  "quality": 0.258
+ },
+ {
+  "id": "national",
+  "gloss": "NATIONAL",
+  "english": [
+   "national"
+  ],
+  "duration": 2.48,
+  "quality": 0.161
+ },
+ {
+  "id": "white",
+  "gloss": "WHITE",
+  "english": [
+   "white"
+  ],
+  "duration": 1.88,
+  "quality": 0.043
+ },
+ {
+  "id": "side",
+  "gloss": "SIDE",
+  "english": [
+   "side"
+  ],
+  "duration": 1.04,
+  "quality": 0.077
+ },
+ {
+  "id": "line",
+  "gloss": "LINE",
+  "english": [
+   "line"
+  ],
+  "duration": 2.36,
+  "quality": 0.042
+ },
+ {
+  "id": "order",
+  "gloss": "ORDER",
+  "english": [
+   "order"
+  ],
+  "duration": 12.64,
+  "quality": 0.342
+ },
+ {
+  "id": "party",
+  "gloss": "PARTY",
+  "english": [
+   "party"
+  ],
+  "duration": 2.64,
+  "quality": 0.129
+ },
+ {
+  "id": "service",
+  "gloss": "SERVICE",
+  "english": [
+   "service"
+  ],
+  "duration": 1.4,
+  "quality": 0.229
+ },
+ {
+  "id": "country",
+  "gloss": "COUNTRY",
+  "english": [
+   "country"
+  ],
+  "duration": 2.32,
+  "quality": 0.052
+ },
+ {
+  "id": "season",
+  "gloss": "SEASON",
+  "english": [
+   "season"
+  ],
+  "duration": 1.24,
+  "quality": 0.032
+ },
+ {
+  "id": "general",
+  "gloss": "GENERAL",
+  "english": [
+   "general"
+  ],
+  "duration": 1.96,
+  "quality": 0.102
+ },
+ {
+  "id": "area",
+  "gloss": "AREA",
+  "english": [
+   "area"
+  ],
+  "duration": 2.2,
+  "quality": 0.355
+ },
+ {
+  "id": "black",
+  "gloss": "BLACK",
+  "english": [
+   "black"
+  ],
+  "duration": 4.0,
+  "quality": 0.433
+ },
+ {
+  "id": "law",
+  "gloss": "LAW",
+  "english": [
+   "law"
+  ],
+  "duration": 2.64,
+  "quality": 0.114
+ },
+ {
+  "id": "war",
+  "gloss": "WAR",
+  "english": [
+   "war"
+  ],
+  "duration": 2.52,
+  "quality": 0.04
+ },
+ {
+  "id": "face",
+  "gloss": "FACE",
+  "english": [
+   "face"
+  ],
+  "duration": 2.73,
+  "quality": 0.671
+ },
+ {
+  "id": "president",
+  "gloss": "PRESIDENT",
+  "english": [
+   "president"
+  ],
+  "duration": 2.48,
+  "quality": 0.113
+ },
+ {
+  "id": "story",
+  "gloss": "STORY",
+  "english": [
+   "story"
+  ],
+  "duration": 1.64,
+  "quality": 0.341
+ },
+ {
+  "id": "health",
+  "gloss": "HEALTH",
+  "english": [
+   "health"
+  ],
+  "duration": 2.23,
+  "quality": 0.179
+ },
+ {
+  "id": "book",
+  "gloss": "BOOK",
+  "english": [
+   "book"
+  ],
+  "duration": 1.88,
+  "quality": 0.085
+ },
+ {
+  "id": "information",
+  "gloss": "INFORMATION",
+  "english": [
+   "information"
+  ],
+  "duration": 0.84,
+  "quality": 0.19
+ },
+ {
+  "id": "local",
+  "gloss": "LOCAL",
+  "english": [
+   "local"
+  ],
+  "duration": 2.77,
+  "quality": 0.0
+ },
+ {
+  "id": "video",
+  "gloss": "VIDEO",
+  "english": [
+   "video"
+  ],
+  "duration": 2.08,
+  "quality": 0.115
+ },
+ {
+  "id": "young",
+  "gloss": "YOUNG",
+  "english": [
+   "young"
+  ],
+  "duration": 1.32,
+  "quality": 0.03
+ },
+ {
+  "id": "social",
+  "gloss": "SOCIAL",
+  "english": [
+   "social"
+  ],
+  "duration": 2.16,
+  "quality": 0.074
+ },
+ {
+  "id": "court",
+  "gloss": "COURT",
+  "english": [
+   "court"
+  ],
+  "duration": 1.44,
+  "quality": 0.25
+ },
+ {
+  "id": "level",
+  "gloss": "LEVEL",
+  "english": [
+   "level"
+  ],
+  "duration": 2.2,
+  "quality": 0.045
+ },
+ {
+  "id": "often",
+  "gloss": "OFTEN",
+  "english": [
+   "often"
+  ],
+  "duration": 0.93,
+  "quality": 0.143
+ },
+ {
+  "id": "become",
+  "gloss": "BECOME",
+  "english": [
+   "become"
+  ],
+  "duration": 1.96,
+  "quality": 0.582
+ },
+ {
+  "id": "control",
+  "gloss": "CONTROL",
+  "english": [
+   "control"
+  ],
+  "duration": 0.8,
+  "quality": 0.075
+ },
+ {
+  "id": "south",
+  "gloss": "SOUTH",
+  "english": [
+   "south"
+  ],
+  "duration": 0.6,
+  "quality": 0.167
+ },
+ {
+  "id": "history",
+  "gloss": "HISTORY",
+  "english": [
+   "history"
+  ],
+  "duration": 1.52,
+  "quality": 0.25
+ },
+ {
+  "id": "research",
+  "gloss": "RESEARCH",
+  "english": [
+   "research"
+  ],
+  "duration": 1.24,
+  "quality": 0.032
+ },
+ {
+  "id": "university",
+  "gloss": "UNIVERSITY",
+  "english": [
+   "university"
+  ],
+  "duration": 1.84,
+  "quality": 0.12
+ },
+ {
+  "id": "win",
+  "gloss": "WIN",
+  "english": [
+   "win"
+  ],
+  "duration": 1.2,
+  "quality": 0.067
+ },
+ {
+  "id": "girl",
+  "gloss": "GIRL",
+  "english": [
+   "girl"
+  ],
+  "duration": 2.63,
+  "quality": 0.013
+ },
+ {
+  "id": "air",
+  "gloss": "AIR",
+  "english": [
+   "air"
+  ],
+  "duration": 1.6,
+  "quality": 0.05
+ },
+ {
+  "id": "nice",
+  "gloss": "NICE",
+  "english": [
+   "nice"
+  ],
+  "duration": 2.0,
+  "quality": 0.02
+ },
+ {
+  "id": "idea",
+  "gloss": "IDEA",
+  "english": [
+   "idea"
+  ],
+  "duration": 1.84,
+  "quality": 0.087
+ },
+ {
+  "id": "international",
+  "gloss": "INTERNATIONAL",
+  "english": [
+   "international"
+  ],
+  "duration": 1.88,
+  "quality": 0.021
+ },
+ {
+  "id": "past",
+  "gloss": "PAST",
+  "english": [
+   "past"
+  ],
+  "duration": 1.44,
+  "quality": 0.139
+ },
+ {
+  "id": "possible",
+  "gloss": "POSSIBLE",
+  "english": [
+   "possible"
+  ],
+  "duration": 2.04,
+  "quality": 0.118
+ },
+ {
+  "id": "community",
+  "gloss": "COMMUNITY",
+  "english": [
+   "community"
+  ],
+  "duration": 1.28,
+  "quality": 0.188
+ },
+ {
+  "id": "north",
+  "gloss": "NORTH",
+  "english": [
+   "north"
+  ],
+  "duration": 1.52,
+  "quality": 0.184
+ },
+ {
+  "id": "special",
+  "gloss": "SPECIAL",
+  "english": [
+   "special"
+  ],
+  "duration": 1.4,
+  "quality": 0.086
+ },
+ {
+  "id": "future",
+  "gloss": "FUTURE",
+  "english": [
+   "future"
+  ],
+  "duration": 2.24,
+  "quality": 0.089
+ },
+ {
+  "id": "red",
+  "gloss": "RED",
+  "english": [
+   "red"
+  ],
+  "duration": 1.5,
+  "quality": 0.711
+ },
+ {
+  "id": "among",
+  "gloss": "AMONG",
+  "english": [
+   "among"
+  ],
+  "duration": 1.4,
+  "quality": 0.071
+ },
+ {
+  "id": "development",
+  "gloss": "DEVELOPMENT",
+  "english": [
+   "development"
+  ],
+  "duration": 1.67,
+  "quality": 0.76
+ },
+ {
+  "id": "fire",
+  "gloss": "FIRE",
+  "english": [
+   "fire"
+  ],
+  "duration": 2.6,
+  "quality": 0.192
+ },
+ {
+  "id": "major",
+  "gloss": "MAJOR",
+  "english": [
+   "major"
+  ],
+  "duration": 1.93,
+  "quality": 0.517
+ },
+ {
+  "id": "art",
+  "gloss": "ART",
+  "english": [
+   "art"
+  ],
+  "duration": 2.12,
+  "quality": 0.057
+ },
+ {
+  "id": "behind",
+  "gloss": "BEHIND",
+  "english": [
+   "behind"
+  ],
+  "duration": 1.04,
+  "quality": 0.077
+ },
+ {
+  "id": "plan",
+  "gloss": "PLAN",
+  "english": [
+   "plan"
+  ],
+  "duration": 3.04,
+  "quality": 0.257
+ },
+ {
+  "id": "west",
+  "gloss": "WEST",
+  "english": [
+   "west"
+  ],
+  "duration": 1.28,
+  "quality": 0.188
+ },
+ {
+  "id": "available",
+  "gloss": "AVAILABLE",
+  "english": [
+   "available"
+  ],
+  "duration": 1.88,
+  "quality": 0.053
+ },
+ {
+  "id": "education",
+  "gloss": "EDUCATION",
+  "english": [
+   "education"
+  ],
+  "duration": 3.08,
+  "quality": 0.104
+ },
+ {
+  "id": "final",
+  "gloss": "FINAL",
+  "english": [
+   "final"
+  ],
+  "duration": 1.97,
+  "quality": 0.644
+ },
+ {
+  "id": "former",
+  "gloss": "FORMER",
+  "english": [
+   "former"
+  ],
+  "duration": 1.44,
+  "quality": 0.056
+ },
+ {
+  "id": "list",
+  "gloss": "LIST",
+  "english": [
+   "list"
+  ],
+  "duration": 2.0,
+  "quality": 0.02
+ },
+ {
+  "id": "college",
+  "gloss": "COLLEGE",
+  "english": [
+   "college"
+  ],
+  "duration": 1.4,
+  "quality": 0.057
+ },
+ {
+  "id": "current",
+  "gloss": "CURRENT",
+  "english": [
+   "current"
+  ],
+  "duration": 2.37,
+  "quality": 0.549
+ },
+ {
+  "id": "example",
+  "gloss": "EXAMPLE",
+  "english": [
+   "example"
+  ],
+  "duration": 2.4,
+  "quality": 0.05
+ },
+ {
+  "id": "experience",
+  "gloss": "EXPERIENCE",
+  "english": [
+   "experience"
+  ],
+  "duration": 1.56,
+  "quality": 0.346
+ },
+ {
+  "id": "program",
+  "gloss": "PROGRAM",
+  "english": [
+   "program"
+  ],
+  "duration": 1.68,
+  "quality": 0.095
+ },
+ {
+  "id": "march",
+  "gloss": "MARCH",
+  "english": [
+   "march"
+  ],
+  "duration": 1.67,
+  "quality": 0.18
+ },
+ {
+  "id": "process",
+  "gloss": "PROCESS",
+  "english": [
+   "process"
+  ],
+  "duration": 2.28,
+  "quality": 0.044
+ },
+ {
+  "id": "study",
+  "gloss": "STUDY",
+  "english": [
+   "study"
+  ],
+  "duration": 1.4,
+  "quality": 0.029
+ },
+ {
+  "id": "word",
+  "gloss": "WORD",
+  "english": [
+   "word"
+  ],
+  "duration": 1.52,
+  "quality": 0.053
+ },
+ {
+  "id": "across",
+  "gloss": "ACROSS",
+  "english": [
+   "across"
+  ],
+  "duration": 1.24,
+  "quality": 0.097
+ },
+ {
+  "id": "action",
+  "gloss": "ACTION",
+  "english": [
+   "action"
+  ],
+  "duration": 1.92,
+  "quality": 0.417
+ },
+ {
+  "id": "self",
+  "gloss": "SELF",
+  "english": [
+   "self"
+  ],
+  "duration": 1.28,
+  "quality": 0.125
+ },
+ {
+  "id": "field",
+  "gloss": "FIELD",
+  "english": [
+   "field"
+  ],
+  "duration": 2.4,
+  "quality": 0.333
+ },
+ {
+  "id": "main",
+  "gloss": "MAIN",
+  "english": [
+   "main"
+  ],
+  "duration": 1.73,
+  "quality": 0.51
+ },
+ {
+  "id": "road",
+  "gloss": "ROAD",
+  "english": [
+   "road"
+  ],
+  "duration": 2.2,
+  "quality": 0.236
+ },
+ {
+  "id": "town",
+  "gloss": "TOWN",
+  "english": [
+   "town"
+  ],
+  "duration": 1.52,
+  "quality": 0.25
+ },
+ {
+  "id": "department",
+  "gloss": "DEPARTMENT",
+  "english": [
+   "department"
+  ],
+  "duration": 2.77,
+  "quality": 0.06
+ },
+ {
+  "id": "energy",
+  "gloss": "ENERGY",
+  "english": [
+   "energy"
+  ],
+  "duration": 1.5,
+  "quality": 0.444
+ },
+ {
+  "id": "fight",
+  "gloss": "FIGHT",
+  "english": [
+   "fight"
+  ],
+  "duration": 1.08,
+  "quality": 0.074
+ },
+ {
+  "id": "force",
+  "gloss": "FORCE",
+  "english": [
+   "force"
+  ],
+  "duration": 1.83,
+  "quality": 0.227
+ },
+ {
+  "id": "space",
+  "gloss": "SPACE",
+  "english": [
+   "space"
+  ],
+  "duration": 4.63,
+  "quality": 0.453
+ },
+ {
+  "id": "summer",
+  "gloss": "SUMMER",
+  "english": [
+   "summer"
+  ],
+  "duration": 1.4,
+  "quality": 0.086
+ },
+ {
+  "id": "land",
+  "gloss": "LAND",
+  "english": [
+   "land"
+  ],
+  "duration": 1.72,
+  "quality": 0.07
+ },
+ {
+  "id": "project",
+  "gloss": "PROJECT",
+  "english": [
+   "project"
+  ],
+  "duration": 1.83,
+  "quality": 0.518
+ },
+ {
+  "id": "site",
+  "gloss": "SITE",
+  "english": [
+   "site"
+  ],
+  "duration": 2.53,
+  "quality": 0.487
+ },
+ {
+  "id": "account",
+  "gloss": "ACCOUNT",
+  "english": [
+   "account"
+  ],
+  "duration": 4.07,
+  "quality": 0.41
+ },
+ {
+  "id": "include",
+  "gloss": "INCLUDE",
+  "english": [
+   "include"
+  ],
+  "duration": 2.12,
+  "quality": 0.075
+ },
+ {
+  "id": "june",
+  "gloss": "JUNE",
+  "english": [
+   "june"
+  ],
+  "duration": 2.12,
+  "quality": 0.066
+ },
+ {
+  "id": "period",
+  "gloss": "PERIOD",
+  "english": [
+   "period"
+  ],
+  "duration": 2.5,
+  "quality": 0.847
+ },
+ {
+  "id": "similar",
+  "gloss": "SIMILAR",
+  "english": [
+   "similar"
+  ],
+  "duration": 1.56,
+  "quality": 0.077
+ },
+ {
+  "id": "total",
+  "gloss": "TOTAL",
+  "english": [
+   "total"
+  ],
+  "duration": 1.44,
+  "quality": 0.153
+ },
+ {
+  "id": "above",
+  "gloss": "ABOVE",
+  "english": [
+   "above"
+  ],
+  "duration": 1.36,
+  "quality": 0.118
+ },
+ {
+  "id": "club",
+  "gloss": "CLUB",
+  "english": [
+   "club"
+  ],
+  "duration": 1.72,
+  "quality": 0.058
+ },
+ {
+  "id": "common",
+  "gloss": "COMMON",
+  "english": [
+   "common"
+  ],
+  "duration": 1.0,
+  "quality": 0.08
+ },
+ {
+  "id": "film",
+  "gloss": "FILM",
+  "english": [
+   "film"
+  ],
+  "duration": 1.84,
+  "quality": 0.076
+ },
+ {
+  "id": "perfect",
+  "gloss": "PERFECT",
+  "english": [
+   "perfect"
+  ],
+  "duration": 1.32,
+  "quality": 0.106
+ },
+ {
+  "id": "personal",
+  "gloss": "PERSONAL",
+  "english": [
+   "personal"
+  ],
+  "duration": 2.16,
+  "quality": 0.056
+ },
+ {
+  "id": "security",
+  "gloss": "SECURITY",
+  "english": [
+   "security"
+  ],
+  "duration": 3.2,
+  "quality": 0.458
+ },
+ {
+  "id": "share",
+  "gloss": "SHARE",
+  "english": [
+   "share"
+  ],
+  "duration": 1.56,
+  "quality": 0.064
+ },
+ {
+  "id": "april",
+  "gloss": "APRIL",
+  "english": [
+   "april"
+  ],
+  "duration": 1.17,
+  "quality": 0.486
+ },
+ {
+  "id": "center",
+  "gloss": "CENTER",
+  "english": [
+   "center"
+  ],
+  "duration": 1.4,
+  "quality": 0.414
+ },
+ {
+  "id": "english",
+  "gloss": "ENGLISH",
+  "english": [
+   "english"
+  ],
+  "duration": 1.92,
+  "quality": 0.022
+ },
+ {
+  "id": "happen",
+  "gloss": "HAPPEN",
+  "english": [
+   "happen"
+  ],
+  "duration": 1.44,
+  "quality": 0.056
+ },
+ {
+  "id": "industry",
+  "gloss": "INDUSTRY",
+  "english": [
+   "industry"
+  ],
+  "duration": 2.4,
+  "quality": 0.208
+ },
+ {
+  "id": "online",
+  "gloss": "ONLINE",
+  "english": [
+   "online"
+  ],
+  "duration": 2.0,
+  "quality": 0.04
+ },
+ {
+  "id": "private",
+  "gloss": "PRIVATE",
+  "english": [
+   "private"
+  ],
+  "duration": 2.6,
+  "quality": 0.046
+ },
+ {
+  "id": "star",
+  "gloss": "STAR",
+  "english": [
+   "star"
+  ],
+  "duration": 1.88,
+  "quality": 0.021
+ },
+ {
+  "id": "view",
+  "gloss": "VIEW",
+  "english": [
+   "view"
+  ],
+  "duration": 2.0,
+  "quality": 0.1
+ },
+ {
+  "id": "event",
+  "gloss": "EVENT",
+  "english": [
+   "event"
+  ],
+  "duration": 1.8,
+  "quality": 0.189
+ },
+ {
+  "id": "middle",
+  "gloss": "MIDDLE",
+  "english": [
+   "middle"
+  ],
+  "duration": 2.04,
+  "quality": 0.049
+ },
+ {
+  "id": "result",
+  "gloss": "RESULT",
+  "english": [
+   "result"
+  ],
+  "duration": 1.08,
+  "quality": 0.0
+ },
+ {
+  "id": "training",
+  "gloss": "TRAINING",
+  "english": [
+   "training"
+  ],
+  "duration": 3.3,
+  "quality": 0.182
+ },
+ {
+  "id": "answer",
+  "gloss": "ANSWER",
+  "english": [
+   "answer"
+  ],
+  "duration": 1.44,
+  "quality": 0.125
+ },
+ {
+  "id": "boy",
+  "gloss": "BOY",
+  "english": [
+   "boy"
+  ],
+  "duration": 2.63,
+  "quality": 0.013
+ },
+ {
+  "id": "gold",
+  "gloss": "GOLD",
+  "english": [
+   "gold"
+  ],
+  "duration": 1.44,
+  "quality": 0.056
+ },
+ {
+  "id": "guess",
+  "gloss": "GUESS",
+  "english": [
+   "guess"
+  ],
+  "duration": 1.68,
+  "quality": 0.024
+ },
+ {
+  "id": "interest",
+  "gloss": "INTEREST",
+  "english": [
+   "interest"
+  ],
+  "duration": 1.93,
+  "quality": 0.112
+ },
+ {
+  "id": "july",
+  "gloss": "JULY",
+  "english": [
+   "july"
+  ],
+  "duration": 2.4,
+  "quality": 0.075
+ },
+ {
+  "id": "king",
+  "gloss": "KING",
+  "english": [
+   "king"
+  ],
+  "duration": 1.52,
+  "quality": 0.026
+ },
+ {
+  "id": "policy",
+  "gloss": "POLICY",
+  "english": [
+   "policy"
+  ],
+  "duration": 1.44,
+  "quality": 0.056
+ },
+ {
+  "id": "society",
+  "gloss": "SOCIETY",
+  "english": [
+   "society"
+  ],
+  "duration": 2.24,
+  "quality": 0.054
+ },
+ {
+  "id": "average",
+  "gloss": "AVERAGE",
+  "english": [
+   "average"
+  ],
+  "duration": 2.9,
+  "quality": 0.27
+ },
+ {
+  "id": "church",
+  "gloss": "CHURCH",
+  "english": [
+   "church"
+  ],
+  "duration": 1.68,
+  "quality": 0.595
+ },
+ {
+  "id": "east",
+  "gloss": "EAST",
+  "english": [
+   "east"
+  ],
+  "duration": 1.32,
+  "quality": 0.061
+ },
+ {
+  "id": "movie",
+  "gloss": "MOVIE",
+  "english": [
+   "movie"
+  ],
+  "duration": 2.32,
+  "quality": 0.052
+ },
+ {
+  "id": "original",
+  "gloss": "ORIGINAL",
+  "english": [
+   "original"
+  ],
+  "duration": 3.07,
+  "quality": 0.185
+ },
+ {
+  "id": "role",
+  "gloss": "ROLE",
+  "english": [
+   "role"
+  ],
+  "duration": 1.64,
+  "quality": 0.159
+ },
+ {
+  "id": "worth",
+  "gloss": "WORTH",
+  "english": [
+   "worth"
+  ],
+  "duration": 1.33,
+  "quality": 0.15
+ },
+ {
+  "id": "director",
+  "gloss": "DIRECTOR",
+  "english": [
+   "director"
+  ],
+  "duration": 2.08,
+  "quality": 0.077
+ },
+ {
+  "id": "meeting",
+  "gloss": "MEETING",
+  "english": [
+   "meeting"
+  ],
+  "duration": 2.68,
+  "quality": 0.052
+ },
+ {
+  "id": "september",
+  "gloss": "SEPTEMBER",
+  "english": [
+   "september"
+  ],
+  "duration": 2.0,
+  "quality": 0.1
+ },
+ {
+  "id": "sound",
+  "gloss": "SOUND",
+  "english": [
+   "sound"
+  ],
+  "duration": 1.6,
+  "quality": 0.521
+ },
+ {
+  "id": "source",
+  "gloss": "SOURCE",
+  "english": [
+   "source"
+  ],
+  "duration": 2.5,
+  "quality": 0.553
+ },
+ {
+  "id": "value",
+  "gloss": "VALUE",
+  "english": [
+   "value"
+  ],
+  "duration": 1.48,
+  "quality": 0.054
+ },
+ {
+  "id": "follow",
+  "gloss": "FOLLOW",
+  "english": [
+   "follow"
+  ],
+  "duration": 2.16,
+  "quality": 0.083
+ },
+ {
+  "id": "official",
+  "gloss": "OFFICIAL",
+  "english": [
+   "official"
+  ],
+  "duration": 2.08,
+  "quality": 0.038
+ },
+ {
+  "id": "save",
+  "gloss": "SAVE",
+  "english": [
+   "save"
+  ],
+  "duration": 1.24,
+  "quality": 0.081
+ },
+ {
+  "id": "stand",
+  "gloss": "STAND",
+  "english": [
+   "stand"
+  ],
+  "duration": 2.57,
+  "quality": 0.617
+ },
+ {
+  "id": "tax",
+  "gloss": "TAX",
+  "english": [
+   "tax"
+  ],
+  "duration": 1.79,
+  "quality": 0.093
+ },
+ {
+  "id": "whatever",
+  "gloss": "WHATEVER",
+  "english": [
+   "whatever"
+  ],
+  "duration": 1.32,
+  "quality": 0.182
+ },
+ {
+  "id": "amount",
+  "gloss": "AMOUNT",
+  "english": [
+   "amount"
+  ],
+  "duration": 2.52,
+  "quality": 0.143
+ },
+ {
+  "id": "blue",
+  "gloss": "BLUE",
+  "english": [
+   "blue"
+  ],
+  "duration": 3.1,
+  "quality": 0.151
+ },
+ {
+  "id": "green",
+  "gloss": "GREEN",
+  "english": [
+   "green"
+  ],
+  "duration": 2.3,
+  "quality": 0.043
+ },
+ {
+  "id": "management",
+  "gloss": "MANAGEMENT",
+  "english": [
+   "management"
+  ],
+  "duration": 1.47,
+  "quality": 0.409
+ },
+ {
+  "id": "picture",
+  "gloss": "PICTURE",
+  "english": [
+   "picture"
+  ],
+  "duration": 1.12,
+  "quality": 0.036
+ },
+ {
+  "id": "size",
+  "gloss": "SIZE",
+  "english": [
+   "size"
+  ],
+  "duration": 1.74,
+  "quality": 0.019
+ },
+ {
+  "id": "trust",
+  "gloss": "TRUST",
+  "english": [
+   "trust"
+  ],
+  "duration": 1.28,
+  "quality": 0.078
+ },
+ {
+  "id": "england",
+  "gloss": "ENGLAND",
+  "english": [
+   "england"
+  ],
+  "duration": 1.76,
+  "quality": 0.307
+ },
+ {
+  "id": "key",
+  "gloss": "KEY",
+  "english": [
+   "key"
+  ],
+  "duration": 1.72,
+  "quality": 0.047
+ },
+ {
+  "id": "page",
+  "gloss": "PAGE",
+  "english": [
+   "page"
+  ],
+  "duration": 0.88,
+  "quality": 0.318
+ },
+ {
+  "id": "range",
+  "gloss": "RANGE",
+  "english": [
+   "range"
+  ],
+  "duration": 1.72,
+  "quality": 0.116
+ },
+ {
+  "id": "review",
+  "gloss": "REVIEW",
+  "english": [
+   "review"
+  ],
+  "duration": 4.5,
+  "quality": 0.689
+ },
+ {
+  "id": "science",
+  "gloss": "SCIENCE",
+  "english": [
+   "science"
+  ],
+  "duration": 1.56,
+  "quality": 0.077
+ },
+ {
+  "id": "trade",
+  "gloss": "TRADE",
+  "english": [
+   "trade"
+  ],
+  "duration": 1.77,
+  "quality": 0.415
+ },
+ {
+  "id": "chief",
+  "gloss": "CHIEF",
+  "english": [
+   "chief"
+  ],
+  "duration": 0.96,
+  "quality": 0.042
+ },
+ {
+  "id": "cup",
+  "gloss": "CUP",
+  "english": [
+   "cup"
+  ],
+  "duration": 1.4,
+  "quality": 0.048
+ },
+ {
+  "id": "football",
+  "gloss": "FOOTBALL",
+  "english": [
+   "football"
+  ],
+  "duration": 0.92,
+  "quality": 0.152
+ },
+ {
+  "id": "natural",
+  "gloss": "NATURAL",
+  "english": [
+   "natural"
+  ],
+  "duration": 2.2,
+  "quality": 0.245
+ },
+ {
+  "id": "october",
+  "gloss": "OCTOBER",
+  "english": [
+   "october"
+  ],
+  "duration": 1.2,
+  "quality": 0.222
+ },
+ {
+  "id": "property",
+  "gloss": "PROPERTY",
+  "english": [
+   "property"
+  ],
+  "duration": 3.8,
+  "quality": 0.089
+ },
+ {
+  "id": "quality",
+  "gloss": "QUALITY",
+  "english": [
+   "quality"
+  ],
+  "duration": 1.27,
+  "quality": 0.553
+ },
+ {
+  "id": "style",
+  "gloss": "STYLE",
+  "english": [
+   "style"
+  ],
+  "duration": 1.12,
+  "quality": 0.143
+ },
+ {
+  "id": "vote",
+  "gloss": "VOTE",
+  "english": [
+   "vote"
+  ],
+  "duration": 1.48,
+  "quality": 0.068
+ },
+ {
+  "id": "august",
+  "gloss": "AUGUST",
+  "english": [
+   "august"
+  ],
+  "duration": 1.17,
+  "quality": 0.243
+ },
+ {
+  "id": "china",
+  "gloss": "CHINA",
+  "english": [
+   "china"
+  ],
+  "duration": 1.36,
+  "quality": 0.265
+ },
+ {
+  "id": "complete",
+  "gloss": "COMPLETE",
+  "english": [
+   "complete"
+  ],
+  "duration": 1.83,
+  "quality": 0.955
+ },
+ {
+  "id": "dog",
+  "gloss": "DOG",
+  "english": [
+   "dog"
+  ],
+  "duration": 1.37,
+  "quality": 0.073
+ },
+ {
+  "id": "economic",
+  "gloss": "ECONOMIC",
+  "english": [
+   "economic"
+  ],
+  "duration": 2.17,
+  "quality": 0.377
+ },
+ {
+  "id": "language",
+  "gloss": "LANGUAGE",
+  "english": [
+   "language"
+  ],
+  "duration": 1.56,
+  "quality": 0.103
+ },
+ {
+  "id": "november",
+  "gloss": "NOVEMBER",
+  "english": [
+   "november"
+  ],
+  "duration": 2.6,
+  "quality": 0.069
+ },
+ {
+  "id": "oil",
+  "gloss": "OIL",
+  "english": [
+   "oil"
+  ],
+  "duration": 1.12,
+  "quality": 0.036
+ },
+ {
+  "id": "stage",
+  "gloss": "STAGE",
+  "english": [
+   "stage"
+  ],
+  "duration": 1.44,
+  "quality": 0.097
+ },
+ {
+  "id": "title",
+  "gloss": "TITLE",
+  "english": [
+   "title"
+  ],
+  "duration": 3.53,
+  "quality": 0.274
+ },
+ {
+  "id": "add",
+  "gloss": "ADD",
+  "english": [
+   "add"
+  ],
+  "duration": 2.6,
+  "quality": 0.1
+ },
+ {
+  "id": "enjoy",
+  "gloss": "ENJOY",
+  "english": [
+   "enjoy"
+  ],
+  "duration": 1.88,
+  "quality": 0.032
+ },
+ {
+  "id": "january",
+  "gloss": "JANUARY",
+  "english": [
+   "january"
+  ],
+  "duration": 1.92,
+  "quality": 0.094
+ },
+ {
+  "id": "poor",
+  "gloss": "POOR",
+  "english": [
+   "poor"
+  ],
+  "duration": 1.56,
+  "quality": 0.154
+ },
+ {
+  "id": "release",
+  "gloss": "RELEASE",
+  "english": [
+   "release"
+  ],
+  "duration": 1.36,
+  "quality": 0.294
+ },
+ {
+  "id": "situation",
+  "gloss": "SITUATION",
+  "english": [
+   "situation"
+  ],
+  "duration": 2.12,
+  "quality": 0.104
+ },
+ {
+  "id": "technology",
+  "gloss": "TECHNOLOGY",
+  "english": [
+   "technology"
+  ],
+  "duration": 2.0,
+  "quality": 0.1
+ },
+ {
+  "id": "website",
+  "gloss": "WEBSITE",
+  "english": [
+   "website"
+  ],
+  "duration": 2.04,
+  "quality": 0.059
+ },
+ {
+  "id": "continue",
+  "gloss": "CONTINUE",
+  "english": [
+   "continue"
+  ],
+  "duration": 1.32,
+  "quality": 0.091
+ },
+ {
+  "id": "cover",
+  "gloss": "COVER",
+  "english": [
+   "cover"
+  ],
+  "duration": 2.52,
+  "quality": 0.738
+ },
+ {
+  "id": "election",
+  "gloss": "ELECTION",
+  "english": [
+   "election"
+  ],
+  "duration": 1.72,
+  "quality": 0.058
  }
 ]

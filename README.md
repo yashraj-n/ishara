@@ -34,11 +34,11 @@ Without keys the app still works: typed messages are translated by simple word m
 
 ## Sign vocabulary
 
-About 350 signs for a hospital-reception conversation: greetings, pronouns, family, doctor and patient, places, time, adjectives and money from INCLUDE, plus everyday verbs, question words, negation, numbers, body parts, symptoms and hospital terms (name, what, where, not, come, want, need, help, pain, fever, diabetes, blood pressure, lift, reception, insurance, …) from the ISLRTC dictionary. Numbers without their own sign are signed digit by digit.
+About 570 signs for a hospital-reception conversation: greetings, pronouns, family, doctor and patient, places, time, adjectives and money from INCLUDE, plus everyday verbs, question words, negation, numbers, body parts, symptoms and hospital terms (name, what, where, not, come, want, need, help, pain, fever, diabetes, blood pressure, lift, reception, insurance, …) from the ISLRTC dictionary. Numbers without their own sign are signed digit by digit.
 
 ## Known limitations
 
-- **Signs are not yet reviewed by a Deaf ISL signer.** Words outside the ~350-sign vocabulary fall back to fingerspelling. A few signs lost hand tracking in most frames (`quality` in `public/signs/index.json`; sample, floor, pressure are the weakest) and need checking first.
+- **Signs are not yet reviewed by a Deaf ISL signer.** Words outside the ~570-sign vocabulary fall back to fingerspelling. A few signs lost hand tracking in most frames (`quality` in `public/signs/index.json`; sample, floor, pressure are the weakest) and need checking first.
 - **Fingerspelling is a placeholder** (a moving hand plus the letters in the caption), not the ISL two-handed alphabet.
 - Retargeted signs follow the signer closely, but the avatar's proportions differ, so hand contact points (chin, chest, wrist) can be a few centimetres off.
 

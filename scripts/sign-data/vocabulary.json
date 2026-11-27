@@ -2335,5 +2335,1545 @@
     "gloss": "HALF",
     "english": ["half", "1/2"],
     "source": "cislr"
+  },
+  {
+    "id": "only",
+    "word": "only",
+    "gloss": "ONLY",
+    "english": ["only"],
+    "source": "cislr"
+  },
+  {
+    "id": "over",
+    "word": "over",
+    "gloss": "OVER",
+    "english": ["over"],
+    "source": "cislr"
+  },
+  {
+    "id": "any",
+    "word": "any",
+    "gloss": "ANY",
+    "english": ["any"],
+    "source": "cislr"
+  },
+  {
+    "id": "life",
+    "word": "life",
+    "gloss": "LIFE",
+    "english": ["life"],
+    "source": "cislr"
+  },
+  {
+    "id": "world",
+    "word": "world",
+    "gloss": "WORLD",
+    "english": ["world"],
+    "source": "cislr"
+  },
+  {
+    "id": "through",
+    "word": "through",
+    "gloss": "THROUGH",
+    "english": ["through"],
+    "source": "cislr"
+  },
+  {
+    "id": "last",
+    "word": "last",
+    "gloss": "LAST",
+    "english": ["last"],
+    "source": "cislr"
+  },
+  {
+    "id": "while",
+    "word": "while",
+    "gloss": "WHILE",
+    "english": ["while"],
+    "source": "cislr"
+  },
+  {
+    "id": "best",
+    "word": "best",
+    "gloss": "BEST",
+    "english": ["best"],
+    "source": "cislr"
+  },
+  {
+    "id": "something",
+    "word": "something",
+    "gloss": "SOMETHING",
+    "english": ["something"],
+    "source": "cislr"
+  },
+  {
+    "id": "state",
+    "word": "state",
+    "gloss": "STATE",
+    "english": ["state"],
+    "source": "cislr"
+  },
+  {
+    "id": "around",
+    "word": "around",
+    "gloss": "AROUND",
+    "english": ["around"],
+    "source": "cislr"
+  },
+  {
+    "id": "between",
+    "word": "between",
+    "gloss": "BETWEEN",
+    "english": ["between"],
+    "source": "cislr"
+  },
+  {
+    "id": "since",
+    "word": "since",
+    "gloss": "SINCE",
+    "english": ["since"],
+    "source": "cislr"
+  },
+  {
+    "id": "another",
+    "word": "another",
+    "gloss": "ANOTHER",
+    "english": ["another"],
+    "source": "cislr"
+  },
+  {
+    "id": "own",
+    "word": "own",
+    "gloss": "OWN",
+    "english": ["own"],
+    "source": "cislr"
+  },
+  {
+    "id": "under",
+    "word": "under",
+    "gloss": "UNDER",
+    "english": ["under"],
+    "source": "cislr"
+  },
+  {
+    "id": "during",
+    "word": "during",
+    "gloss": "DURING",
+    "english": ["during"],
+    "source": "cislr"
+  },
+  {
+    "id": "next",
+    "word": "next",
+    "gloss": "NEXT",
+    "english": ["next"],
+    "source": "cislr"
+  },
+  {
+    "id": "each",
+    "word": "each",
+    "gloss": "EACH",
+    "english": ["each"],
+    "source": "cislr"
+  },
+  {
+    "id": "without",
+    "word": "without",
+    "gloss": "WITHOUT",
+    "english": ["without"],
+    "source": "cislr"
+  },
+  {
+    "id": "team",
+    "word": "team",
+    "gloss": "TEAM",
+    "english": ["team"],
+    "source": "cislr"
+  },
+  {
+    "id": "away",
+    "word": "away",
+    "gloss": "AWAY",
+    "english": ["away"],
+    "source": "cislr"
+  },
+  {
+    "id": "until",
+    "word": "until",
+    "gloss": "UNTIL",
+    "english": ["until"],
+    "source": "cislr"
+  },
+  {
+    "id": "company",
+    "word": "company",
+    "gloss": "COMPANY",
+    "english": ["company"],
+    "source": "cislr"
+  },
+  {
+    "id": "real",
+    "word": "real",
+    "gloss": "REAL",
+    "english": ["real"],
+    "source": "cislr"
+  },
+  {
+    "id": "god",
+    "word": "god",
+    "gloss": "GOD",
+    "english": ["god"],
+    "source": "cislr"
+  },
+  {
+    "id": "government",
+    "word": "government",
+    "gloss": "GOVERNMENT",
+    "english": ["government"],
+    "source": "cislr"
+  },
+  {
+    "id": "group",
+    "word": "group",
+    "gloss": "GROUP",
+    "english": ["group"],
+    "source": "cislr"
+  },
+  {
+    "id": "public",
+    "word": "public",
+    "gloss": "PUBLIC",
+    "english": ["public"],
+    "source": "cislr"
+  },
+  {
+    "id": "top",
+    "word": "top",
+    "gloss": "TOP",
+    "english": ["top"],
+    "source": "cislr"
+  },
+  {
+    "id": "business",
+    "word": "business",
+    "gloss": "BUSINESS",
+    "english": ["business"],
+    "source": "cislr"
+  },
+  {
+    "id": "system",
+    "word": "system",
+    "gloss": "SYSTEM",
+    "english": ["system"],
+    "source": "cislr"
+  },
+  {
+    "id": "already",
+    "word": "already",
+    "gloss": "ALREADY",
+    "english": ["already"],
+    "source": "cislr"
+  },
+  {
+    "id": "nothing",
+    "word": "nothing",
+    "gloss": "NOTHING",
+    "english": ["nothing"],
+    "source": "cislr"
+  },
+  {
+    "id": "music",
+    "word": "music",
+    "gloss": "MUSIC",
+    "english": ["music"],
+    "source": "cislr"
+  },
+  {
+    "id": "power",
+    "word": "power",
+    "gloss": "POWER",
+    "english": ["power"],
+    "source": "cislr"
+  },
+  {
+    "id": "national",
+    "word": "national",
+    "gloss": "NATIONAL",
+    "english": ["national"],
+    "source": "cislr"
+  },
+  {
+    "id": "white",
+    "word": "white",
+    "gloss": "WHITE",
+    "english": ["white"],
+    "source": "cislr"
+  },
+  {
+    "id": "side",
+    "word": "side",
+    "gloss": "SIDE",
+    "english": ["side"],
+    "source": "cislr"
+  },
+  {
+    "id": "line",
+    "word": "line",
+    "gloss": "LINE",
+    "english": ["line"],
+    "source": "cislr"
+  },
+  {
+    "id": "order",
+    "word": "order",
+    "gloss": "ORDER",
+    "english": ["order"],
+    "source": "cislr"
+  },
+  {
+    "id": "party",
+    "word": "party",
+    "gloss": "PARTY",
+    "english": ["party"],
+    "source": "cislr"
+  },
+  {
+    "id": "service",
+    "word": "service",
+    "gloss": "SERVICE",
+    "english": ["service"],
+    "source": "cislr"
+  },
+  {
+    "id": "country",
+    "word": "country",
+    "gloss": "COUNTRY",
+    "english": ["country"],
+    "source": "cislr"
+  },
+  {
+    "id": "season",
+    "word": "season",
+    "gloss": "SEASON",
+    "english": ["season"],
+    "source": "cislr"
+  },
+  {
+    "id": "general",
+    "word": "general",
+    "gloss": "GENERAL",
+    "english": ["general"],
+    "source": "cislr"
+  },
+  {
+    "id": "area",
+    "word": "area",
+    "gloss": "AREA",
+    "english": ["area"],
+    "source": "cislr"
+  },
+  {
+    "id": "black",
+    "word": "black",
+    "gloss": "BLACK",
+    "english": ["black"],
+    "source": "cislr"
+  },
+  {
+    "id": "law",
+    "word": "law",
+    "gloss": "LAW",
+    "english": ["law"],
+    "source": "cislr"
+  },
+  {
+    "id": "war",
+    "word": "war",
+    "gloss": "WAR",
+    "english": ["war"],
+    "source": "cislr"
+  },
+  {
+    "id": "face",
+    "word": "face",
+    "gloss": "FACE",
+    "english": ["face"],
+    "source": "cislr"
+  },
+  {
+    "id": "president",
+    "word": "president",
+    "gloss": "PRESIDENT",
+    "english": ["president"],
+    "source": "cislr"
+  },
+  {
+    "id": "story",
+    "word": "story",
+    "gloss": "STORY",
+    "english": ["story"],
+    "source": "cislr"
+  },
+  {
+    "id": "health",
+    "word": "health",
+    "gloss": "HEALTH",
+    "english": ["health"],
+    "source": "cislr"
+  },
+  {
+    "id": "book",
+    "word": "book",
+    "gloss": "BOOK",
+    "english": ["book"],
+    "source": "cislr"
+  },
+  {
+    "id": "information",
+    "word": "information",
+    "gloss": "INFORMATION",
+    "english": ["information"],
+    "source": "cislr"
+  },
+  {
+    "id": "local",
+    "word": "local",
+    "gloss": "LOCAL",
+    "english": ["local"],
+    "source": "cislr"
+  },
+  {
+    "id": "video",
+    "word": "video",
+    "gloss": "VIDEO",
+    "english": ["video"],
+    "source": "cislr"
+  },
+  {
+    "id": "young",
+    "word": "young",
+    "gloss": "YOUNG",
+    "english": ["young"],
+    "source": "cislr"
+  },
+  {
+    "id": "social",
+    "word": "social",
+    "gloss": "SOCIAL",
+    "english": ["social"],
+    "source": "cislr"
+  },
+  {
+    "id": "court",
+    "word": "court",
+    "gloss": "COURT",
+    "english": ["court"],
+    "source": "cislr"
+  },
+  {
+    "id": "level",
+    "word": "level",
+    "gloss": "LEVEL",
+    "english": ["level"],
+    "source": "cislr"
+  },
+  {
+    "id": "often",
+    "word": "often",
+    "gloss": "OFTEN",
+    "english": ["often"],
+    "source": "cislr"
+  },
+  {
+    "id": "become",
+    "word": "become",
+    "gloss": "BECOME",
+    "english": ["become"],
+    "source": "cislr"
+  },
+  {
+    "id": "control",
+    "word": "control",
+    "gloss": "CONTROL",
+    "english": ["control"],
+    "source": "cislr"
+  },
+  {
+    "id": "south",
+    "word": "south",
+    "gloss": "SOUTH",
+    "english": ["south"],
+    "source": "cislr"
+  },
+  {
+    "id": "history",
+    "word": "history",
+    "gloss": "HISTORY",
+    "english": ["history"],
+    "source": "cislr"
+  },
+  {
+    "id": "research",
+    "word": "research",
+    "gloss": "RESEARCH",
+    "english": ["research"],
+    "source": "cislr"
+  },
+  {
+    "id": "university",
+    "word": "university",
+    "gloss": "UNIVERSITY",
+    "english": ["university"],
+    "source": "cislr"
+  },
+  {
+    "id": "win",
+    "word": "win",
+    "gloss": "WIN",
+    "english": ["win"],
+    "source": "cislr"
+  },
+  {
+    "id": "girl",
+    "word": "girl",
+    "gloss": "GIRL",
+    "english": ["girl"],
+    "source": "cislr"
+  },
+  {
+    "id": "air",
+    "word": "air",
+    "gloss": "AIR",
+    "english": ["air"],
+    "source": "cislr"
+  },
+  {
+    "id": "nice",
+    "word": "nice",
+    "gloss": "NICE",
+    "english": ["nice"],
+    "source": "cislr"
+  },
+  {
+    "id": "idea",
+    "word": "idea",
+    "gloss": "IDEA",
+    "english": ["idea"],
+    "source": "cislr"
+  },
+  {
+    "id": "international",
+    "word": "international",
+    "gloss": "INTERNATIONAL",
+    "english": ["international"],
+    "source": "cislr"
+  },
+  {
+    "id": "past",
+    "word": "past",
+    "gloss": "PAST",
+    "english": ["past"],
+    "source": "cislr"
+  },
+  {
+    "id": "possible",
+    "word": "possible",
+    "gloss": "POSSIBLE",
+    "english": ["possible"],
+    "source": "cislr"
+  },
+  {
+    "id": "community",
+    "word": "community",
+    "gloss": "COMMUNITY",
+    "english": ["community"],
+    "source": "cislr"
+  },
+  {
+    "id": "north",
+    "word": "north",
+    "gloss": "NORTH",
+    "english": ["north"],
+    "source": "cislr"
+  },
+  {
+    "id": "special",
+    "word": "special",
+    "gloss": "SPECIAL",
+    "english": ["special"],
+    "source": "cislr"
+  },
+  {
+    "id": "future",
+    "word": "future",
+    "gloss": "FUTURE",
+    "english": ["future"],
+    "source": "cislr"
+  },
+  {
+    "id": "red",
+    "word": "red",
+    "gloss": "RED",
+    "english": ["red"],
+    "source": "cislr"
+  },
+  {
+    "id": "among",
+    "word": "among",
+    "gloss": "AMONG",
+    "english": ["among"],
+    "source": "cislr"
+  },
+  {
+    "id": "development",
+    "word": "development",
+    "gloss": "DEVELOPMENT",
+    "english": ["development"],
+    "source": "cislr"
+  },
+  {
+    "id": "fire",
+    "word": "fire",
+    "gloss": "FIRE",
+    "english": ["fire"],
+    "source": "cislr"
+  },
+  {
+    "id": "major",
+    "word": "major",
+    "gloss": "MAJOR",
+    "english": ["major"],
+    "source": "cislr"
+  },
+  {
+    "id": "art",
+    "word": "art",
+    "gloss": "ART",
+    "english": ["art"],
+    "source": "cislr"
+  },
+  {
+    "id": "behind",
+    "word": "behind",
+    "gloss": "BEHIND",
+    "english": ["behind"],
+    "source": "cislr"
+  },
+  {
+    "id": "plan",
+    "word": "plan",
+    "gloss": "PLAN",
+    "english": ["plan"],
+    "source": "cislr"
+  },
+  {
+    "id": "west",
+    "word": "west",
+    "gloss": "WEST",
+    "english": ["west"],
+    "source": "cislr"
+  },
+  {
+    "id": "available",
+    "word": "available",
+    "gloss": "AVAILABLE",
+    "english": ["available"],
+    "source": "cislr"
+  },
+  {
+    "id": "education",
+    "word": "education",
+    "gloss": "EDUCATION",
+    "english": ["education"],
+    "source": "cislr"
+  },
+  {
+    "id": "final",
+    "word": "final",
+    "gloss": "FINAL",
+    "english": ["final"],
+    "source": "cislr"
+  },
+  {
+    "id": "former",
+    "word": "former",
+    "gloss": "FORMER",
+    "english": ["former"],
+    "source": "cislr"
+  },
+  {
+    "id": "list",
+    "word": "list",
+    "gloss": "LIST",
+    "english": ["list"],
+    "source": "cislr"
+  },
+  {
+    "id": "college",
+    "word": "college",
+    "gloss": "COLLEGE",
+    "english": ["college"],
+    "source": "cislr"
+  },
+  {
+    "id": "current",
+    "word": "current",
+    "gloss": "CURRENT",
+    "english": ["current"],
+    "source": "cislr"
+  },
+  {
+    "id": "example",
+    "word": "example",
+    "gloss": "EXAMPLE",
+    "english": ["example"],
+    "source": "cislr"
+  },
+  {
+    "id": "experience",
+    "word": "experience",
+    "gloss": "EXPERIENCE",
+    "english": ["experience"],
+    "source": "cislr"
+  },
+  {
+    "id": "program",
+    "word": "program",
+    "gloss": "PROGRAM",
+    "english": ["program"],
+    "source": "cislr"
+  },
+  {
+    "id": "march",
+    "word": "march",
+    "gloss": "MARCH",
+    "english": ["march"],
+    "source": "cislr"
+  },
+  {
+    "id": "process",
+    "word": "process",
+    "gloss": "PROCESS",
+    "english": ["process"],
+    "source": "cislr"
+  },
+  {
+    "id": "study",
+    "word": "study",
+    "gloss": "STUDY",
+    "english": ["study"],
+    "source": "cislr"
+  },
+  {
+    "id": "word",
+    "word": "word",
+    "gloss": "WORD",
+    "english": ["word"],
+    "source": "cislr"
+  },
+  {
+    "id": "across",
+    "word": "across",
+    "gloss": "ACROSS",
+    "english": ["across"],
+    "source": "cislr"
+  },
+  {
+    "id": "action",
+    "word": "action",
+    "gloss": "ACTION",
+    "english": ["action"],
+    "source": "cislr"
+  },
+  {
+    "id": "self",
+    "word": "self",
+    "gloss": "SELF",
+    "english": ["self"],
+    "source": "cislr"
+  },
+  {
+    "id": "field",
+    "word": "field",
+    "gloss": "FIELD",
+    "english": ["field"],
+    "source": "cislr"
+  },
+  {
+    "id": "main",
+    "word": "main",
+    "gloss": "MAIN",
+    "english": ["main"],
+    "source": "cislr"
+  },
+  {
+    "id": "road",
+    "word": "road",
+    "gloss": "ROAD",
+    "english": ["road"],
+    "source": "cislr"
+  },
+  {
+    "id": "town",
+    "word": "town",
+    "gloss": "TOWN",
+    "english": ["town"],
+    "source": "cislr"
+  },
+  {
+    "id": "department",
+    "word": "department",
+    "gloss": "DEPARTMENT",
+    "english": ["department"],
+    "source": "cislr"
+  },
+  {
+    "id": "energy",
+    "word": "energy",
+    "gloss": "ENERGY",
+    "english": ["energy"],
+    "source": "cislr"
+  },
+  {
+    "id": "fight",
+    "word": "fight",
+    "gloss": "FIGHT",
+    "english": ["fight"],
+    "source": "cislr"
+  },
+  {
+    "id": "force",
+    "word": "force",
+    "gloss": "FORCE",
+    "english": ["force"],
+    "source": "cislr"
+  },
+  {
+    "id": "space",
+    "word": "space",
+    "gloss": "SPACE",
+    "english": ["space"],
+    "source": "cislr"
+  },
+  {
+    "id": "summer",
+    "word": "summer",
+    "gloss": "SUMMER",
+    "english": ["summer"],
+    "source": "cislr"
+  },
+  {
+    "id": "land",
+    "word": "land",
+    "gloss": "LAND",
+    "english": ["land"],
+    "source": "cislr"
+  },
+  {
+    "id": "project",
+    "word": "project",
+    "gloss": "PROJECT",
+    "english": ["project"],
+    "source": "cislr"
+  },
+  {
+    "id": "site",
+    "word": "site",
+    "gloss": "SITE",
+    "english": ["site"],
+    "source": "cislr"
+  },
+  {
+    "id": "account",
+    "word": "account",
+    "gloss": "ACCOUNT",
+    "english": ["account"],
+    "source": "cislr"
+  },
+  {
+    "id": "include",
+    "word": "include",
+    "gloss": "INCLUDE",
+    "english": ["include"],
+    "source": "cislr"
+  },
+  {
+    "id": "june",
+    "word": "june",
+    "gloss": "JUNE",
+    "english": ["june"],
+    "source": "cislr"
+  },
+  {
+    "id": "period",
+    "word": "period",
+    "gloss": "PERIOD",
+    "english": ["period"],
+    "source": "cislr"
+  },
+  {
+    "id": "similar",
+    "word": "similar",
+    "gloss": "SIMILAR",
+    "english": ["similar"],
+    "source": "cislr"
+  },
+  {
+    "id": "total",
+    "word": "total",
+    "gloss": "TOTAL",
+    "english": ["total"],
+    "source": "cislr"
+  },
+  {
+    "id": "above",
+    "word": "above",
+    "gloss": "ABOVE",
+    "english": ["above"],
+    "source": "cislr"
+  },
+  {
+    "id": "club",
+    "word": "club",
+    "gloss": "CLUB",
+    "english": ["club"],
+    "source": "cislr"
+  },
+  {
+    "id": "common",
+    "word": "common",
+    "gloss": "COMMON",
+    "english": ["common"],
+    "source": "cislr"
+  },
+  {
+    "id": "film",
+    "word": "film",
+    "gloss": "FILM",
+    "english": ["film"],
+    "source": "cislr"
+  },
+  {
+    "id": "perfect",
+    "word": "perfect",
+    "gloss": "PERFECT",
+    "english": ["perfect"],
+    "source": "cislr"
+  },
+  {
+    "id": "personal",
+    "word": "personal",
+    "gloss": "PERSONAL",
+    "english": ["personal"],
+    "source": "cislr"
+  },
+  {
+    "id": "security",
+    "word": "security",
+    "gloss": "SECURITY",
+    "english": ["security"],
+    "source": "cislr"
+  },
+  {
+    "id": "share",
+    "word": "share",
+    "gloss": "SHARE",
+    "english": ["share"],
+    "source": "cislr"
+  },
+  {
+    "id": "april",
+    "word": "april",
+    "gloss": "APRIL",
+    "english": ["april"],
+    "source": "cislr"
+  },
+  {
+    "id": "center",
+    "word": "center",
+    "gloss": "CENTER",
+    "english": ["center"],
+    "source": "cislr"
+  },
+  {
+    "id": "english",
+    "word": "english",
+    "gloss": "ENGLISH",
+    "english": ["english"],
+    "source": "cislr"
+  },
+  {
+    "id": "happen",
+    "word": "happen",
+    "gloss": "HAPPEN",
+    "english": ["happen"],
+    "source": "cislr"
+  },
+  {
+    "id": "industry",
+    "word": "industry",
+    "gloss": "INDUSTRY",
+    "english": ["industry"],
+    "source": "cislr"
+  },
+  {
+    "id": "online",
+    "word": "online",
+    "gloss": "ONLINE",
+    "english": ["online"],
+    "source": "cislr"
+  },
+  {
+    "id": "private",
+    "word": "private",
+    "gloss": "PRIVATE",
+    "english": ["private"],
+    "source": "cislr"
+  },
+  {
+    "id": "star",
+    "word": "star",
+    "gloss": "STAR",
+    "english": ["star"],
+    "source": "cislr"
+  },
+  {
+    "id": "view",
+    "word": "view",
+    "gloss": "VIEW",
+    "english": ["view"],
+    "source": "cislr"
+  },
+  {
+    "id": "event",
+    "word": "event",
+    "gloss": "EVENT",
+    "english": ["event"],
+    "source": "cislr"
+  },
+  {
+    "id": "middle",
+    "word": "middle",
+    "gloss": "MIDDLE",
+    "english": ["middle"],
+    "source": "cislr"
+  },
+  {
+    "id": "result",
+    "word": "result",
+    "gloss": "RESULT",
+    "english": ["result"],
+    "source": "cislr"
+  },
+  {
+    "id": "training",
+    "word": "training",
+    "gloss": "TRAINING",
+    "english": ["training"],
+    "source": "cislr"
+  },
+  {
+    "id": "answer",
+    "word": "answer",
+    "gloss": "ANSWER",
+    "english": ["answer"],
+    "source": "cislr"
+  },
+  {
+    "id": "boy",
+    "word": "boy",
+    "gloss": "BOY",
+    "english": ["boy"],
+    "source": "cislr"
+  },
+  {
+    "id": "gold",
+    "word": "gold",
+    "gloss": "GOLD",
+    "english": ["gold"],
+    "source": "cislr"
+  },
+  {
+    "id": "guess",
+    "word": "guess",
+    "gloss": "GUESS",
+    "english": ["guess"],
+    "source": "cislr"
+  },
+  {
+    "id": "interest",
+    "word": "interest",
+    "gloss": "INTEREST",
+    "english": ["interest"],
+    "source": "cislr"
+  },
+  {
+    "id": "july",
+    "word": "july",
+    "gloss": "JULY",
+    "english": ["july"],
+    "source": "cislr"
+  },
+  {
+    "id": "king",
+    "word": "king",
+    "gloss": "KING",
+    "english": ["king"],
+    "source": "cislr"
+  },
+  {
+    "id": "policy",
+    "word": "policy",
+    "gloss": "POLICY",
+    "english": ["policy"],
+    "source": "cislr"
+  },
+  {
+    "id": "society",
+    "word": "society",
+    "gloss": "SOCIETY",
+    "english": ["society"],
+    "source": "cislr"
+  },
+  {
+    "id": "average",
+    "word": "average",
+    "gloss": "AVERAGE",
+    "english": ["average"],
+    "source": "cislr"
+  },
+  {
+    "id": "church",
+    "word": "church",
+    "gloss": "CHURCH",
+    "english": ["church"],
+    "source": "cislr"
+  },
+  {
+    "id": "east",
+    "word": "east",
+    "gloss": "EAST",
+    "english": ["east"],
+    "source": "cislr"
+  },
+  {
+    "id": "movie",
+    "word": "movie",
+    "gloss": "MOVIE",
+    "english": ["movie"],
+    "source": "cislr"
+  },
+  {
+    "id": "original",
+    "word": "original",
+    "gloss": "ORIGINAL",
+    "english": ["original"],
+    "source": "cislr"
+  },
+  {
+    "id": "role",
+    "word": "role",
+    "gloss": "ROLE",
+    "english": ["role"],
+    "source": "cislr"
+  },
+  {
+    "id": "worth",
+    "word": "worth",
+    "gloss": "WORTH",
+    "english": ["worth"],
+    "source": "cislr"
+  },
+  {
+    "id": "director",
+    "word": "director",
+    "gloss": "DIRECTOR",
+    "english": ["director"],
+    "source": "cislr"
+  },
+  {
+    "id": "meeting",
+    "word": "meeting",
+    "gloss": "MEETING",
+    "english": ["meeting"],
+    "source": "cislr"
+  },
+  {
+    "id": "september",
+    "word": "september",
+    "gloss": "SEPTEMBER",
+    "english": ["september"],
+    "source": "cislr"
+  },
+  {
+    "id": "sound",
+    "word": "sound",
+    "gloss": "SOUND",
+    "english": ["sound"],
+    "source": "cislr"
+  },
+  {
+    "id": "source",
+    "word": "source",
+    "gloss": "SOURCE",
+    "english": ["source"],
+    "source": "cislr"
+  },
+  {
+    "id": "value",
+    "word": "value",
+    "gloss": "VALUE",
+    "english": ["value"],
+    "source": "cislr"
+  },
+  {
+    "id": "follow",
+    "word": "follow",
+    "gloss": "FOLLOW",
+    "english": ["follow"],
+    "source": "cislr"
+  },
+  {
+    "id": "official",
+    "word": "official",
+    "gloss": "OFFICIAL",
+    "english": ["official"],
+    "source": "cislr"
+  },
+  {
+    "id": "save",
+    "word": "save",
+    "gloss": "SAVE",
+    "english": ["save"],
+    "source": "cislr"
+  },
+  {
+    "id": "stand",
+    "word": "stand",
+    "gloss": "STAND",
+    "english": ["stand"],
+    "source": "cislr"
+  },
+  {
+    "id": "tax",
+    "word": "tax",
+    "gloss": "TAX",
+    "english": ["tax"],
+    "source": "cislr"
+  },
+  {
+    "id": "whatever",
+    "word": "whatever",
+    "gloss": "WHATEVER",
+    "english": ["whatever"],
+    "source": "cislr"
+  },
+  {
+    "id": "amount",
+    "word": "amount",
+    "gloss": "AMOUNT",
+    "english": ["amount"],
+    "source": "cislr"
+  },
+  {
+    "id": "blue",
+    "word": "blue",
+    "gloss": "BLUE",
+    "english": ["blue"],
+    "source": "cislr"
+  },
+  {
+    "id": "green",
+    "word": "green",
+    "gloss": "GREEN",
+    "english": ["green"],
+    "source": "cislr"
+  },
+  {
+    "id": "management",
+    "word": "management",
+    "gloss": "MANAGEMENT",
+    "english": ["management"],
+    "source": "cislr"
+  },
+  {
+    "id": "picture",
+    "word": "picture",
+    "gloss": "PICTURE",
+    "english": ["picture"],
+    "source": "cislr"
+  },
+  {
+    "id": "size",
+    "word": "size",
+    "gloss": "SIZE",
+    "english": ["size"],
+    "source": "cislr"
+  },
+  {
+    "id": "trust",
+    "word": "trust",
+    "gloss": "TRUST",
+    "english": ["trust"],
+    "source": "cislr"
+  },
+  {
+    "id": "england",
+    "word": "england",
+    "gloss": "ENGLAND",
+    "english": ["england"],
+    "source": "cislr"
+  },
+  {
+    "id": "key",
+    "word": "key",
+    "gloss": "KEY",
+    "english": ["key"],
+    "source": "cislr"
+  },
+  {
+    "id": "page",
+    "word": "page",
+    "gloss": "PAGE",
+    "english": ["page"],
+    "source": "cislr"
+  },
+  {
+    "id": "range",
+    "word": "range",
+    "gloss": "RANGE",
+    "english": ["range"],
+    "source": "cislr"
+  },
+  {
+    "id": "review",
+    "word": "review",
+    "gloss": "REVIEW",
+    "english": ["review"],
+    "source": "cislr"
+  },
+  {
+    "id": "science",
+    "word": "science",
+    "gloss": "SCIENCE",
+    "english": ["science"],
+    "source": "cislr"
+  },
+  {
+    "id": "trade",
+    "word": "trade",
+    "gloss": "TRADE",
+    "english": ["trade"],
+    "source": "cislr"
+  },
+  {
+    "id": "chief",
+    "word": "chief",
+    "gloss": "CHIEF",
+    "english": ["chief"],
+    "source": "cislr"
+  },
+  {
+    "id": "cup",
+    "word": "cup",
+    "gloss": "CUP",
+    "english": ["cup"],
+    "source": "cislr"
+  },
+  {
+    "id": "football",
+    "word": "football",
+    "gloss": "FOOTBALL",
+    "english": ["football"],
+    "source": "cislr"
+  },
+  {
+    "id": "natural",
+    "word": "natural",
+    "gloss": "NATURAL",
+    "english": ["natural"],
+    "source": "cislr"
+  },
+  {
+    "id": "october",
+    "word": "october",
+    "gloss": "OCTOBER",
+    "english": ["october"],
+    "source": "cislr"
+  },
+  {
+    "id": "property",
+    "word": "property",
+    "gloss": "PROPERTY",
+    "english": ["property"],
+    "source": "cislr"
+  },
+  {
+    "id": "quality",
+    "word": "quality",
+    "gloss": "QUALITY",
+    "english": ["quality"],
+    "source": "cislr"
+  },
+  {
+    "id": "style",
+    "word": "style",
+    "gloss": "STYLE",
+    "english": ["style"],
+    "source": "cislr"
+  },
+  {
+    "id": "vote",
+    "word": "vote",
+    "gloss": "VOTE",
+    "english": ["vote"],
+    "source": "cislr"
+  },
+  {
+    "id": "august",
+    "word": "august",
+    "gloss": "AUGUST",
+    "english": ["august"],
+    "source": "cislr"
+  },
+  {
+    "id": "china",
+    "word": "china",
+    "gloss": "CHINA",
+    "english": ["china"],
+    "source": "cislr"
+  },
+  {
+    "id": "complete",
+    "word": "complete",
+    "gloss": "COMPLETE",
+    "english": ["complete"],
+    "source": "cislr"
+  },
+  {
+    "id": "dog",
+    "word": "dog",
+    "gloss": "DOG",
+    "english": ["dog"],
+    "source": "cislr"
+  },
+  {
+    "id": "economic",
+    "word": "economic",
+    "gloss": "ECONOMIC",
+    "english": ["economic"],
+    "source": "cislr"
+  },
+  {
+    "id": "language",
+    "word": "language",
+    "gloss": "LANGUAGE",
+    "english": ["language"],
+    "source": "cislr"
+  },
+  {
+    "id": "november",
+    "word": "november",
+    "gloss": "NOVEMBER",
+    "english": ["november"],
+    "source": "cislr"
+  },
+  {
+    "id": "oil",
+    "word": "oil",
+    "gloss": "OIL",
+    "english": ["oil"],
+    "source": "cislr"
+  },
+  {
+    "id": "stage",
+    "word": "stage",
+    "gloss": "STAGE",
+    "english": ["stage"],
+    "source": "cislr"
+  },
+  {
+    "id": "title",
+    "word": "title",
+    "gloss": "TITLE",
+    "english": ["title"],
+    "source": "cislr"
+  },
+  {
+    "id": "add",
+    "word": "add",
+    "gloss": "ADD",
+    "english": ["add"],
+    "source": "cislr"
+  },
+  {
+    "id": "enjoy",
+    "word": "enjoy",
+    "gloss": "ENJOY",
+    "english": ["enjoy"],
+    "source": "cislr"
+  },
+  {
+    "id": "january",
+    "word": "january",
+    "gloss": "JANUARY",
+    "english": ["january"],
+    "source": "cislr"
+  },
+  {
+    "id": "poor",
+    "word": "poor",
+    "gloss": "POOR",
+    "english": ["poor"],
+    "source": "cislr"
+  },
+  {
+    "id": "release",
+    "word": "release",
+    "gloss": "RELEASE",
+    "english": ["release"],
+    "source": "cislr"
+  },
+  {
+    "id": "situation",
+    "word": "situation",
+    "gloss": "SITUATION",
+    "english": ["situation"],
+    "source": "cislr"
+  },
+  {
+    "id": "technology",
+    "word": "technology",
+    "gloss": "TECHNOLOGY",
+    "english": ["technology"],
+    "source": "cislr"
+  },
+  {
+    "id": "website",
+    "word": "website",
+    "gloss": "WEBSITE",
+    "english": ["website"],
+    "source": "cislr"
+  },
+  {
+    "id": "continue",
+    "word": "continue",
+    "gloss": "CONTINUE",
+    "english": ["continue"],
+    "source": "cislr"
+  },
+  {
+    "id": "cover",
+    "word": "cover",
+    "gloss": "COVER",
+    "english": ["cover"],
+    "source": "cislr"
+  },
+  {
+    "id": "election",
+    "word": "election",
+    "gloss": "ELECTION",
+    "english": ["election"],
+    "source": "cislr"
   }
 ]

@@ -17,6 +17,7 @@ ISL grammar:
 - Time words and the topic come first: today, tomorrow, yesterday, now, then the thing being talked about.
 - Subject, then object, then verb (SOV). "I want water" becomes ME WATER WANT.
 - Drop articles, the copula and auxiliaries: a, an, the, is, am, are, was, were, be, do, does, did, will, shall, to (before a verb).
+- Drop small prepositions and conjunctions (in, on, at, to, of, for, from, by, with, and) unless the lexicon has a sign for them; never fingerspell them. ISL shows place and relation through order.
 - Use base forms with no tense or plural endings: going -> go, friends -> friend.
 - Question words (what, where, who, when, why, how, which) go at the end.
 - Negation (no, not, never) goes right after the verb it negates. Split contractions first: wasn't -> was not, don't -> do not, can't -> can not; the auxiliary is then dropped and only NOT is kept. Never drop a negation, including inside questions: "Why don't you sit?" -> YOU SIT NOT WHY.
