@@ -5,7 +5,11 @@
   "sortPackageJson": true,
   "sortTailwindcss": {
     "stylesheet": "./src/styles.css",
-    "functions": ["clsx", "cn", "cva"]
+    "functions": [
+      "clsx",
+      "cn",
+      "cva"
+    ]
   },
   "ignorePatterns": [
     ".agent/**",
@@ -20,6 +24,7 @@
     ".roo/**",
     ".windsurf/**",
     "src/routeTree.gen.ts",
-    "bun.lock"
+    "bun.lock",
+    "public/signs/**"
   ]
 }

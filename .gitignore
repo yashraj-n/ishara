@@ -14,3 +14,7 @@ todos.json
 
 # Sign data pipeline working files (videos, landmarks, models)
 /data/
+
+# Python
+__pycache__/
+.venv/

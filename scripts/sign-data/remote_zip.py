@@ -7,8 +7,10 @@ pick individual videos out of the multi-gigabyte INCLUDE archives on Zenodo.
 from __future__ import annotations
 
 import io
+import struct
 import urllib.request
 import zipfile
+import zlib
 
 BLOCK_SIZE = 256 * 1024
 USER_AGENT = "isl-avatar-sign-data/0.1"
@@ -98,3 +100,24 @@ class HttpRangeFile(io.RawIOBase):
 
 def open_remote_zip(url: str) -> zipfile.ZipFile:
     return zipfile.ZipFile(io.BufferedReader(HttpRangeFile(url), buffer_size=BLOCK_SIZE))
+
+
+_directories: dict[str, dict[str, zipfile.ZipInfo]] = {}
+
+
+def read_member(url: str, name: str) -> bytes:
+    """Download one member with exactly two range requests (local header, then its data)."""
+    remote = HttpRangeFile(url)
+    if url not in _directories:
+        with zipfile.ZipFile(io.BufferedReader(remote, buffer_size=BLOCK_SIZE)) as zf:
+            _directories[url] = {info.filename: info for info in zf.infolist()}
+    info = _directories[url][name]
+    header = remote._request(info.header_offset, info.header_offset + 29)
+    name_length, extra_length = struct.unpack("<HH", header[26:30])
+    start = info.header_offset + 30 + name_length + extra_length
+    data = remote._request(start, start + info.compress_size - 1)
+    if info.compress_type == zipfile.ZIP_STORED:
+        return data
+    if info.compress_type == zipfile.ZIP_DEFLATED:
+        return zlib.decompress(data, -15)
+    raise ValueError(f"Unsupported compression {info.compress_type} for {name}")

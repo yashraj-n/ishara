@@ -95,19 +95,30 @@ def build(clip_id: str, gloss: str, landmark_file: Path) -> dict:
     raw = json.loads(landmark_file.read_text())
     frames = [f for f in raw["frames"] if f["pose"] is not None]
     pose = np.array([[f["pose"][i] for i in POSE_POINTS.values()] for f in frames]) * TO_AVATAR
+    start, end = active_range(pose)
+
     hands = {}
-    gaps = {}
+    missing = {}
     for side in ("left", "right"):
         series = [f[f"{side}Hand"] for f in frames]
-        gaps[side] = sum(s is None for s in series)
+        missing[side] = sum(s is None for s in series[start : end + 1])
         filled = fill_gaps(series)
-        hands[side] = None if filled is None else filled * TO_AVATAR
+        hands[side] = None if filled is None else gaussian_smooth(filled[start : end + 1] * TO_AVATAR, SMOOTH_SIGMA_FRAMES)
 
-    start, end = active_range(pose)
     pose = gaussian_smooth(pose[start : end + 1], SMOOTH_SIGMA_FRAMES)
-    for side in hands:
-        if hands[side] is not None:
-            hands[side] = gaussian_smooth(hands[side][start : end + 1], SMOOTH_SIGMA_FRAMES)
+    count = end - start + 1
+
+    # Only hands that take part in the sign count toward the tracking-gap score.
+    rest_height = {
+        side: pose[0, POSE_POINTS_INDEX[f"{side}Wrist"], 1] for side in ("left", "right")
+    }
+    moving = [
+        side
+        for side in ("left", "right")
+        if (pose[:, POSE_POINTS_INDEX[f"{side}Wrist"], 1] - rest_height[side]).max() > 0.1
+        or pose[:, POSE_POINTS_INDEX[f"{side}Wrist"], 1].max() > pose[0, POSE_POINTS_INDEX[f"{side}Shoulder"], 1] - 0.35
+    ] or ["right"]
+    gap_fraction = sum(missing[side] for side in moving) / (count * len(moving))
 
     def rounded(array: np.ndarray | None, i: int):
         if array is None:
@@ -121,13 +132,15 @@ def build(clip_id: str, gloss: str, landmark_file: Path) -> dict:
         "source": {**raw["source"], "frames": [start, end]},
         "posePoints": list(POSE_POINTS),
         "quality": {
-            "frames": end - start + 1,
-            "leftHandMissing": gaps["left"],
-            "rightHandMissing": gaps["right"],
+            "frames": count,
+            "movingHands": moving,
+            "leftHandMissing": missing["left"],
+            "rightHandMissing": missing["right"],
+            "handGapFraction": round(gap_fraction, 3),
         },
         "frames": [
             {"pose": rounded(pose, i), "leftHand": rounded(hands["left"], i), "rightHand": rounded(hands["right"], i)}
-            for i in range(end - start + 1)
+            for i in range(count)
         ],
     }
 
