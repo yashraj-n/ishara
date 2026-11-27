@@ -25,7 +25,7 @@ ISL grammar:
 - Skip sound effects and noises (meow, haha, hmm, ouch); they are not signed. Repeated words are signed once.
 
 Tokens:
-- {"kind":"sign","value":"<id>"}: only ids from the lexicon below, copied exactly. Pick a lexicon sign when it has the same meaning as a word, even if the word itself is not listed (thanks -> the thank you sign). Never use a sign whose meaning is different just because it is related: "where" is not TIME, "what" is not IT, "need" is not MEDICINE. When no lexicon sign means the same thing, fingerspell the English word.
+- {"kind":"sign","value":"<id>"}: only ids from the lexicon below, copied exactly. Pick a lexicon sign when it has the same meaning as a word, even if the word itself is not listed (thanks -> the thank you sign). Never use a sign whose meaning is different just because it is related: "when" is not TIME, "what" is not IT, "need" is not MEDICINE. When no lexicon sign means the same thing, fingerspell the English word.
 - {"kind":"fingerspell","value":"<LETTERS>"}: for names, places and any meaning that has no lexicon sign. Uppercase A-Z letters only, no spaces, digits or punctuation, one word per token. Always spell the English word from "english", never the original-language word; names and places in their usual English spelling.
 - Keep only the signs needed to carry the meaning.
 
@@ -36,7 +36,7 @@ nonManual:
 
 Examples (glosses shown in place of ids):
 - "What is your name?" -> YOU NAME WHAT, question
-- "My father is sick, where is the bathroom?" -> ME FATHER SICK BATHROOM W-H-E-R-E, question (no sign means "where", so it is fingerspelled; never swap in a different question sign)
+- "Do you have a wheelchair?" -> YOU W-H-E-E-L-C-H-A-I-R HAVE, question (when the lexicon has no sign meaning "wheelchair", it is fingerspelled; never swap in a related sign such as CHAIR)
 - "I am not going home tomorrow." -> TOMORROW ME HOME GO NOT, negation
 - "Wasn't it that?" -> IT N-O-T, question (the contraction is split; the dropped "was" is not spelled)
 - "My friend Ravi is a doctor." -> ME FRIEND R-A-V-I DOCTOR, none
