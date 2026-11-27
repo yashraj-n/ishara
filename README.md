@@ -5,7 +5,7 @@ A hearing person speaks in any language; a deaf person sees it signed in **India
 ```
 speech (any language) ── OpenRouter speech-to-text ──▶ text ── DeepSeek via OpenRouter ──▶ ISL sign order
                                                                               │
-3D avatar (VRM, React Three Fiber) ◀── retargeted sign clips ◀── INCLUDE ISL videos
+3D avatar (VRM, React Three Fiber) ◀── retargeted sign clips ◀── INCLUDE + ISLRTC (CISLR) videos
 ```
 
 ## Run it
@@ -28,17 +28,17 @@ Without keys the app still works: typed messages are translated by simple word m
 
 - **Speech to text** (`src/features/speech/`): the browser records each utterance as 16 kHz PCM in an AudioWorklet (hold to talk, or it stops on a pause), wraps it as WAV and sends it to a server function, which calls OpenRouter's `/audio/transcriptions` endpoint (`elevenlabs/scribe-v2` by default, 90+ languages, auto-detected; set `STT_MODEL` to change it). The API key never reaches the browser.
 - **Text to ISL order** (`src/features/translation/`): a server function asks `deepseek/deepseek-v4.1-flash` on OpenRouter for structured JSON: sign ids from our lexicon in ISL grammar (time first, subject-object-verb, question words last, negation after the verb), fingerspelling for anything else, and question/negation markers. Output is validated; unknown ids fall back to fingerspelling.
-- **Signs** (`public/signs/`, built by `scripts/sign-data/`): MediaPipe Holistic tracks the signer's body, hands and face in ISL dictionary videos. Clips store the tracked 3D points, so they work with any avatar.
+- **Signs** (`public/signs/`, built by `scripts/sign-data/`): MediaPipe Holistic tracks the signer's body, hands and face in ISL videos from INCLUDE and the ISLRTC dictionary (via CISLR). Clips store the tracked 3D points, so they work with any avatar; arms that take no part in a sign stay at rest.
 - **Retargeting** (`src/features/signing/retarget/`): in the browser, each frame's points become joint rotations for the loaded avatar: arms with the elbow bending in its natural plane, full palm orientation, every finger joint, and head movement.
 - **Playback** (`src/features/signing/`, `src/features/avatar/`): sentences are laid out as rest → signs → rest with blended transitions, passing through a neutral "hands at the chest" pose between distant signs so hands don't cross the face. Questions raise the eyebrows; negations add a head shake.
 
 ## Sign vocabulary
 
-About 85 signs for a hospital-reception conversation (greetings, pronouns, family, doctor and patient, places, time, common adjectives, money). The list and the English phrases each sign covers are in [`scripts/sign-data/vocabulary.json`](scripts/sign-data/vocabulary.json). To add signs, see [`scripts/sign-data/README.md`](scripts/sign-data/README.md).
+About 160 signs for a hospital-reception conversation: greetings, pronouns, family, doctor and patient, places, time, common adjectives and money from INCLUDE, plus everyday verbs, question words, negation and symptoms (name, what, where, not, come, go, want, need, help, pain, fever, nurse, emergency, …) from the ISLRTC dictionary. The list and the English phrases each sign covers are in [`scripts/sign-data/vocabulary.json`](scripts/sign-data/vocabulary.json). To add signs, see [`scripts/sign-data/README.md`](scripts/sign-data/README.md).
 
 ## Known limitations
 
-- **Signs are from one dataset and not yet reviewed by a Deaf ISL signer.** INCLUDE has few verbs, so many sentences fall back to fingerspelling.
+- **Signs are not yet reviewed by a Deaf ISL signer.** Words outside the ~160-sign vocabulary fall back to fingerspelling.
 - **Fingerspelling is a placeholder** (a moving hand plus the letters in the caption), not the ISL two-handed alphabet.
 - Retargeted signs follow the signer closely, but the avatar's proportions differ, so hand contact points (chin, chest, wrist) can be a few centimetres off.
 
@@ -48,6 +48,6 @@ About 85 signs for a hospital-reception conversation (greetings, pronouns, famil
 
 ## Credits
 
-- Sign videos: [INCLUDE: A Large Scale Dataset for Indian Sign Language Recognition](https://zenodo.org/records/4010759) (Sridhar et al., 2020), CC BY 4.0.
+- Sign videos: [INCLUDE: A Large Scale Dataset for Indian Sign Language Recognition](https://zenodo.org/records/4010759) (Sridhar et al., 2020), CC BY 4.0, and [CISLR: Corpus for Indian Sign Language Recognition](https://huggingface.co/datasets/Exploration-Lab/CISLR) (Joshi et al., 2022, EMNLP), AFL-3.0, whose videos come from the [ISLRTC](https://islrtc.nic.in/) ISL dictionary.
 - Avatar: `VRM1_Constraint_Twist_Sample` from [pixiv/three-vrm](https://github.com/pixiv/three-vrm), © pixiv Inc. (see [`public/avatars/README.md`](public/avatars/README.md)).
 - Pose tracking: [MediaPipe](https://ai.google.dev/edge/mediapipe) Holistic Landmarker.
