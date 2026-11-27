@@ -575,7 +575,11 @@
   "gloss": "BAD",
   "english": [
    "bad",
-   "worse"
+   "worse",
+   "worst",
+   "horrible",
+   "terrible",
+   "awful"
   ],
   "duration": 0.92,
   "quality": 0.261
@@ -1684,5 +1688,1720 @@
   ],
   "duration": 1.96,
   "quality": 0.061
+ },
+ {
+  "id": "zero",
+  "gloss": "ZERO",
+  "english": [
+   "zero",
+   "0"
+  ],
+  "duration": 1.48,
+  "quality": 0.108
+ },
+ {
+  "id": "one",
+  "gloss": "ONE",
+  "english": [
+   "one",
+   "1"
+  ],
+  "duration": 1.0,
+  "quality": 0.24
+ },
+ {
+  "id": "two",
+  "gloss": "TWO",
+  "english": [
+   "two",
+   "2"
+  ],
+  "duration": 1.28,
+  "quality": 0.219
+ },
+ {
+  "id": "three",
+  "gloss": "THREE",
+  "english": [
+   "three",
+   "3"
+  ],
+  "duration": 1.52,
+  "quality": 0.184
+ },
+ {
+  "id": "four",
+  "gloss": "FOUR",
+  "english": [
+   "four",
+   "4"
+  ],
+  "duration": 1.96,
+  "quality": 0.061
+ },
+ {
+  "id": "five",
+  "gloss": "FIVE",
+  "english": [
+   "five",
+   "5"
+  ],
+  "duration": 1.88,
+  "quality": 0.17
+ },
+ {
+  "id": "six",
+  "gloss": "SIX",
+  "english": [
+   "six",
+   "6"
+  ],
+  "duration": 1.56,
+  "quality": 0.077
+ },
+ {
+  "id": "seven",
+  "gloss": "SEVEN",
+  "english": [
+   "seven",
+   "7"
+  ],
+  "duration": 1.56,
+  "quality": 0.051
+ },
+ {
+  "id": "eight",
+  "gloss": "EIGHT",
+  "english": [
+   "eight",
+   "8"
+  ],
+  "duration": 2.04,
+  "quality": 0.137
+ },
+ {
+  "id": "nine",
+  "gloss": "NINE",
+  "english": [
+   "nine",
+   "9"
+  ],
+  "duration": 1.96,
+  "quality": 0.163
+ },
+ {
+  "id": "ten",
+  "gloss": "TEN",
+  "english": [
+   "ten",
+   "10"
+  ],
+  "duration": 1.56,
+  "quality": 0.051
+ },
+ {
+  "id": "hundred",
+  "gloss": "HUNDRED",
+  "english": [
+   "hundred",
+   "100"
+  ],
+  "duration": 1.6,
+  "quality": 0.075
+ },
+ {
+  "id": "thousand",
+  "gloss": "THOUSAND",
+  "english": [
+   "thousand",
+   "1000"
+  ],
+  "duration": 1.24,
+  "quality": 0.097
+ },
+ {
+  "id": "goodbye",
+  "gloss": "GOODBYE",
+  "english": [
+   "goodbye",
+   "bye",
+   "see you"
+  ],
+  "duration": 1.76,
+  "quality": 0.068
+ },
+ {
+  "id": "congratulations",
+  "gloss": "CONGRATULATIONS",
+  "english": [
+   "congratulations",
+   "congrats"
+  ],
+  "duration": 1.56,
+  "quality": 0.077
+ },
+ {
+  "id": "maybe",
+  "gloss": "MAYBE",
+  "english": [
+   "maybe"
+  ],
+  "duration": 1.64,
+  "quality": 0.122
+ },
+ {
+  "id": "like",
+  "gloss": "LIKE",
+  "english": [
+   "like"
+  ],
+  "duration": 1.36,
+  "quality": 0.059
+ },
+ {
+  "id": "love",
+  "gloss": "LOVE",
+  "english": [
+   "love"
+  ],
+  "duration": 1.6,
+  "quality": 0.037
+ },
+ {
+  "id": "feel",
+  "gloss": "FEEL",
+  "english": [
+   "feel",
+   "felt",
+   "feeling"
+  ],
+  "duration": 1.8,
+  "quality": 0.444
+ },
+ {
+  "id": "think",
+  "gloss": "THINK",
+  "english": [
+   "think",
+   "thought"
+  ],
+  "duration": 1.56,
+  "quality": 0.154
+ },
+ {
+  "id": "live",
+  "gloss": "LIVE",
+  "english": [
+   "live"
+  ],
+  "duration": 1.56,
+  "quality": 0.077
+ },
+ {
+  "id": "stay",
+  "gloss": "STAY",
+  "english": [
+   "stay"
+  ],
+  "duration": 1.48,
+  "quality": 0.081
+ },
+ {
+  "id": "bring",
+  "gloss": "BRING",
+  "english": [
+   "bring",
+   "brought"
+  ],
+  "duration": 1.36,
+  "quality": 0.191
+ },
+ {
+  "id": "buy",
+  "gloss": "BUY",
+  "english": [
+   "buy",
+   "bought",
+   "purchase"
+  ],
+  "duration": 2.08,
+  "quality": 0.356
+ },
+ {
+  "id": "sell",
+  "gloss": "SELL",
+  "english": [
+   "sell"
+  ],
+  "duration": 1.48,
+  "quality": 0.041
+ },
+ {
+  "id": "make",
+  "gloss": "MAKE",
+  "english": [
+   "make"
+  ],
+  "duration": 1.64,
+  "quality": 0.073
+ },
+ {
+  "id": "lose",
+  "gloss": "LOSE",
+  "english": [
+   "lose",
+   "lost"
+  ],
+  "duration": 0.8,
+  "quality": 0.05
+ },
+ {
+  "id": "forget",
+  "gloss": "FORGET",
+  "english": [
+   "forget",
+   "forgot"
+  ],
+  "duration": 2.12,
+  "quality": 0.151
+ },
+ {
+  "id": "remember",
+  "gloss": "REMEMBER",
+  "english": [
+   "remember"
+  ],
+  "duration": 1.44,
+  "quality": 0.028
+ },
+ {
+  "id": "learn",
+  "gloss": "LEARN",
+  "english": [
+   "learn",
+   "learnt"
+  ],
+  "duration": 1.88,
+  "quality": 0.0
+ },
+ {
+  "id": "teach",
+  "gloss": "TEACH",
+  "english": [
+   "teach",
+   "taught"
+  ],
+  "duration": 1.48,
+  "quality": 0.122
+ },
+ {
+  "id": "play",
+  "gloss": "PLAY",
+  "english": [
+   "play"
+  ],
+  "duration": 1.44,
+  "quality": 0.056
+ },
+ {
+  "id": "start",
+  "gloss": "START",
+  "english": [
+   "start"
+  ],
+  "duration": 1.2,
+  "quality": 0.133
+ },
+ {
+  "id": "finish",
+  "gloss": "FINISH",
+  "english": [
+   "finish"
+  ],
+  "duration": 3.2,
+  "quality": 0.138
+ },
+ {
+  "id": "change",
+  "gloss": "CHANGE",
+  "english": [
+   "change"
+  ],
+  "duration": 2.28,
+  "quality": 0.167
+ },
+ {
+  "id": "try",
+  "gloss": "TRY",
+  "english": [
+   "try"
+  ],
+  "duration": 1.72,
+  "quality": 0.105
+ },
+ {
+  "id": "show",
+  "gloss": "SHOW",
+  "english": [
+   "show"
+  ],
+  "duration": 1.56,
+  "quality": 0.077
+ },
+ {
+  "id": "meet",
+  "gloss": "MEET",
+  "english": [
+   "meet"
+  ],
+  "duration": 2.0,
+  "quality": 0.04
+ },
+ {
+  "id": "wash",
+  "gloss": "WASH",
+  "english": [
+   "wash"
+  ],
+  "duration": 1.6,
+  "quality": 0.075
+ },
+ {
+  "id": "cook",
+  "gloss": "COOK",
+  "english": [
+   "cook"
+  ],
+  "duration": 1.2,
+  "quality": 0.067
+ },
+ {
+  "id": "clean",
+  "gloss": "CLEAN",
+  "english": [
+   "clean"
+  ],
+  "duration": 1.64,
+  "quality": 0.037
+ },
+ {
+  "id": "wear",
+  "gloss": "WEAR",
+  "english": [
+   "wear",
+   "wore"
+  ],
+  "duration": 0.44,
+  "quality": 0.227
+ },
+ {
+  "id": "carry",
+  "gloss": "CARRY",
+  "english": [
+   "carry"
+  ],
+  "duration": 1.48,
+  "quality": 0.149
+ },
+ {
+  "id": "send",
+  "gloss": "SEND",
+  "english": [
+   "send",
+   "sent"
+  ],
+  "duration": 1.6,
+  "quality": 0.025
+ },
+ {
+  "id": "receive",
+  "gloss": "RECEIVE",
+  "english": [
+   "receive"
+  ],
+  "duration": 1.24,
+  "quality": 0.065
+ },
+ {
+  "id": "cut",
+  "gloss": "CUT",
+  "english": [
+   "cut"
+  ],
+  "duration": 1.88,
+  "quality": 0.128
+ },
+ {
+  "id": "fall",
+  "gloss": "FALL",
+  "english": [
+   "fall",
+   "fell",
+   "fallen"
+  ],
+  "duration": 2.36,
+  "quality": 0.644
+ },
+ {
+  "id": "break",
+  "gloss": "BREAK",
+  "english": [
+   "break",
+   "broke",
+   "broken"
+  ],
+  "duration": 1.44,
+  "quality": 0.458
+ },
+ {
+  "id": "hold",
+  "gloss": "HOLD",
+  "english": [
+   "hold"
+  ],
+  "duration": 1.36,
+  "quality": 0.118
+ },
+ {
+  "id": "keep",
+  "gloss": "KEEP",
+  "english": [
+   "keep"
+  ],
+  "duration": 1.44,
+  "quality": 0.153
+ },
+ {
+  "id": "return",
+  "gloss": "RETURN",
+  "english": [
+   "return"
+  ],
+  "duration": 1.16,
+  "quality": 0.069
+ },
+ {
+  "id": "travel",
+  "gloss": "TRAVEL",
+  "english": [
+   "travel"
+  ],
+  "duration": 1.88,
+  "quality": 0.117
+ },
+ {
+  "id": "drive",
+  "gloss": "DRIVE",
+  "english": [
+   "drive"
+  ],
+  "duration": 3.4,
+  "quality": 0.188
+ },
+ {
+  "id": "wake",
+  "gloss": "WAKE",
+  "english": [
+   "wake"
+  ],
+  "duration": 1.84,
+  "quality": 0.022
+ },
+ {
+  "id": "smile",
+  "gloss": "SMILE",
+  "english": [
+   "smile"
+  ],
+  "duration": 1.56,
+  "quality": 0.077
+ },
+ {
+  "id": "cry",
+  "gloss": "CRY",
+  "english": [
+   "cry",
+   "crying"
+  ],
+  "duration": 1.96,
+  "quality": 0.245
+ },
+ {
+  "id": "laugh",
+  "gloss": "LAUGH",
+  "english": [
+   "laugh",
+   "laughing"
+  ],
+  "duration": 1.56,
+  "quality": 0.051
+ },
+ {
+  "id": "worry",
+  "gloss": "WORRY",
+  "english": [
+   "worry",
+   "worried",
+   "tension"
+  ],
+  "duration": 1.16,
+  "quality": 0.086
+ },
+ {
+  "id": "fear",
+  "gloss": "FEAR",
+  "english": [
+   "fear",
+   "afraid",
+   "scared"
+  ],
+  "duration": 2.2,
+  "quality": 0.318
+ },
+ {
+  "id": "angry",
+  "gloss": "ANGRY",
+  "english": [
+   "angry",
+   "anger"
+  ],
+  "duration": 2.5,
+  "quality": 0.16
+ },
+ {
+  "id": "hope",
+  "gloss": "HOPE",
+  "english": [
+   "hope"
+  ],
+  "duration": 3.0,
+  "quality": 0.444
+ },
+ {
+  "id": "believe",
+  "gloss": "BELIEVE",
+  "english": [
+   "believe"
+  ],
+  "duration": 1.24,
+  "quality": 0.339
+ },
+ {
+  "id": "agree",
+  "gloss": "AGREE",
+  "english": [
+   "agree"
+  ],
+  "duration": 2.8,
+  "quality": 0.1
+ },
+ {
+  "id": "pray",
+  "gloss": "PRAY",
+  "english": [
+   "pray"
+  ],
+  "duration": 2.24,
+  "quality": 0.054
+ },
+ {
+  "id": "hear",
+  "gloss": "HEAR",
+  "english": [
+   "hear",
+   "heard"
+  ],
+  "duration": 2.97,
+  "quality": 0.247
+ },
+ {
+  "id": "listen",
+  "gloss": "LISTEN",
+  "english": [
+   "listen"
+  ],
+  "duration": 1.92,
+  "quality": 0.042
+ },
+ {
+  "id": "touch",
+  "gloss": "TOUCH",
+  "english": [
+   "touch"
+  ],
+  "duration": 2.6,
+  "quality": 0.069
+ },
+ {
+  "id": "push",
+  "gloss": "PUSH",
+  "english": [
+   "push"
+  ],
+  "duration": 0.68,
+  "quality": 0.176
+ },
+ {
+  "id": "pull",
+  "gloss": "PULL",
+  "english": [
+   "pull"
+  ],
+  "duration": 0.88,
+  "quality": 0.182
+ },
+ {
+  "id": "throw",
+  "gloss": "THROW",
+  "english": [
+   "throw"
+  ],
+  "duration": 0.88,
+  "quality": 0.182
+ },
+ {
+  "id": "move",
+  "gloss": "MOVE",
+  "english": [
+   "move"
+  ],
+  "duration": 3.08,
+  "quality": 0.227
+ },
+ {
+  "id": "turn",
+  "gloss": "TURN",
+  "english": [
+   "turn"
+  ],
+  "duration": 1.84,
+  "quality": 0.109
+ },
+ {
+  "id": "beautiful",
+  "gloss": "BEAUTIFUL",
+  "english": [
+   "beautiful"
+  ],
+  "duration": 1.28,
+  "quality": 0.062
+ },
+ {
+  "id": "easy",
+  "gloss": "EASY",
+  "english": [
+   "easy"
+  ],
+  "duration": 0.72,
+  "quality": 0.222
+ },
+ {
+  "id": "difficult",
+  "gloss": "DIFFICULT",
+  "english": [
+   "difficult",
+   "hard"
+  ],
+  "duration": 0.92,
+  "quality": 0.087
+ },
+ {
+  "id": "important",
+  "gloss": "IMPORTANT",
+  "english": [
+   "important"
+  ],
+  "duration": 2.47,
+  "quality": 0.716
+ },
+ {
+  "id": "ready",
+  "gloss": "READY",
+  "english": [
+   "ready"
+  ],
+  "duration": 1.68,
+  "quality": 0.226
+ },
+ {
+  "id": "busy",
+  "gloss": "BUSY",
+  "english": [
+   "busy"
+  ],
+  "duration": 2.12,
+  "quality": 0.104
+ },
+ {
+  "id": "wrong",
+  "gloss": "WRONG",
+  "english": [
+   "wrong",
+   "incorrect",
+   "mistake"
+  ],
+  "duration": 1.12,
+  "quality": 0.554
+ },
+ {
+  "id": "true",
+  "gloss": "TRUE",
+  "english": [
+   "true",
+   "correct",
+   "right answer"
+  ],
+  "duration": 1.76,
+  "quality": 0.045
+ },
+ {
+  "id": "same",
+  "gloss": "SAME",
+  "english": [
+   "same"
+  ],
+  "duration": 1.4,
+  "quality": 0.057
+ },
+ {
+  "id": "different",
+  "gloss": "DIFFERENT",
+  "english": [
+   "different"
+  ],
+  "duration": 1.2,
+  "quality": 0.1
+ },
+ {
+  "id": "more",
+  "gloss": "MORE",
+  "english": [
+   "more"
+  ],
+  "duration": 0.8,
+  "quality": 0.15
+ },
+ {
+  "id": "less",
+  "gloss": "LESS",
+  "english": [
+   "less"
+  ],
+  "duration": 0.88,
+  "quality": 0.136
+ },
+ {
+  "id": "few",
+  "gloss": "FEW",
+  "english": [
+   "few"
+  ],
+  "duration": 1.8,
+  "quality": 0.067
+ },
+ {
+  "id": "all",
+  "gloss": "ALL",
+  "english": [
+   "all"
+  ],
+  "duration": 1.48,
+  "quality": 0.081
+ },
+ {
+  "id": "some",
+  "gloss": "SOME",
+  "english": [
+   "some"
+  ],
+  "duration": 1.72,
+  "quality": 0.07
+ },
+ {
+  "id": "enough",
+  "gloss": "ENOUGH",
+  "english": [
+   "enough"
+  ],
+  "duration": 2.0,
+  "quality": 0.02
+ },
+ {
+  "id": "full",
+  "gloss": "FULL",
+  "english": [
+   "full"
+  ],
+  "duration": 1.4,
+  "quality": 0.1
+ },
+ {
+  "id": "empty",
+  "gloss": "EMPTY",
+  "english": [
+   "empty"
+  ],
+  "duration": 1.04,
+  "quality": 0.135
+ },
+ {
+  "id": "late",
+  "gloss": "LATE",
+  "english": [
+   "late"
+  ],
+  "duration": 2.0,
+  "quality": 0.08
+ },
+ {
+  "id": "safe",
+  "gloss": "SAFE",
+  "english": [
+   "safe"
+  ],
+  "duration": 1.48,
+  "quality": 0.068
+ },
+ {
+  "id": "dangerous",
+  "gloss": "DANGEROUS",
+  "english": [
+   "dangerous",
+   "danger"
+  ],
+  "duration": 1.16,
+  "quality": 0.086
+ },
+ {
+  "id": "alone",
+  "gloss": "ALONE",
+  "english": [
+   "alone"
+  ],
+  "duration": 1.36,
+  "quality": 0.059
+ },
+ {
+  "id": "together",
+  "gloss": "TOGETHER",
+  "english": [
+   "together"
+  ],
+  "duration": 1.48,
+  "quality": 0.108
+ },
+ {
+  "id": "heavy",
+  "gloss": "HEAVY",
+  "english": [
+   "heavy"
+  ],
+  "duration": 1.04,
+  "quality": 0.308
+ },
+ {
+  "id": "short",
+  "gloss": "SHORT",
+  "english": [
+   "short"
+  ],
+  "duration": 1.56,
+  "quality": 0.205
+ },
+ {
+  "id": "high",
+  "gloss": "HIGH",
+  "english": [
+   "high"
+  ],
+  "duration": 1.32,
+  "quality": 0.03
+ },
+ {
+  "id": "low",
+  "gloss": "LOW",
+  "english": [
+   "low"
+  ],
+  "duration": 0.6,
+  "quality": 0.133
+ },
+ {
+  "id": "near",
+  "gloss": "NEAR",
+  "english": [
+   "near"
+  ],
+  "duration": 1.44,
+  "quality": 0.333
+ },
+ {
+  "id": "far",
+  "gloss": "FAR",
+  "english": [
+   "far"
+  ],
+  "duration": 1.4,
+  "quality": 0.086
+ },
+ {
+  "id": "left",
+  "gloss": "LEFT",
+  "english": [
+   "left",
+   "left side"
+  ],
+  "duration": 1.36,
+  "quality": 0.294
+ },
+ {
+  "id": "up",
+  "gloss": "UP",
+  "english": [
+   "up",
+   "upstairs"
+  ],
+  "duration": 0.84,
+  "quality": 0.048
+ },
+ {
+  "id": "down",
+  "gloss": "DOWN",
+  "english": [
+   "down",
+   "downstairs"
+  ],
+  "duration": 0.72,
+  "quality": 0.056
+ },
+ {
+  "id": "outside",
+  "gloss": "OUTSIDE",
+  "english": [
+   "outside",
+   "out"
+  ],
+  "duration": 1.28,
+  "quality": 0.094
+ },
+ {
+  "id": "warm",
+  "gloss": "WARM",
+  "english": [
+   "warm"
+  ],
+  "duration": 3.8,
+  "quality": 0.042
+ },
+ {
+  "id": "wet",
+  "gloss": "WET",
+  "english": [
+   "wet"
+  ],
+  "duration": 2.04,
+  "quality": 0.137
+ },
+ {
+  "id": "dry",
+  "gloss": "DRY",
+  "english": [
+   "dry"
+  ],
+  "duration": 1.52,
+  "quality": 0.092
+ },
+ {
+  "id": "strong",
+  "gloss": "STRONG",
+  "english": [
+   "strong"
+  ],
+  "duration": 1.64,
+  "quality": 0.098
+ },
+ {
+  "id": "quiet",
+  "gloss": "QUIET",
+  "english": [
+   "quiet"
+  ],
+  "duration": 2.08,
+  "quality": 0.154
+ },
+ {
+  "id": "clear",
+  "gloss": "CLEAR",
+  "english": [
+   "clear"
+  ],
+  "duration": 1.48,
+  "quality": 0.068
+ },
+ {
+  "id": "head",
+  "gloss": "HEAD",
+  "english": [
+   "head"
+  ],
+  "duration": 3.27,
+  "quality": 0.296
+ },
+ {
+  "id": "eye",
+  "gloss": "EYE",
+  "english": [
+   "eye"
+  ],
+  "duration": 1.2,
+  "quality": 0.067
+ },
+ {
+  "id": "ear",
+  "gloss": "EAR",
+  "english": [
+   "ear"
+  ],
+  "duration": 1.68,
+  "quality": 0.048
+ },
+ {
+  "id": "nose",
+  "gloss": "NOSE",
+  "english": [
+   "nose"
+  ],
+  "duration": 1.72,
+  "quality": 0.023
+ },
+ {
+  "id": "mouth",
+  "gloss": "MOUTH",
+  "english": [
+   "mouth"
+  ],
+  "duration": 2.6,
+  "quality": 0.015
+ },
+ {
+  "id": "tooth",
+  "gloss": "TOOTH",
+  "english": [
+   "tooth",
+   "teeth"
+  ],
+  "duration": 1.2,
+  "quality": 0.517
+ },
+ {
+  "id": "hand",
+  "gloss": "HAND",
+  "english": [
+   "hand"
+  ],
+  "duration": 2.33,
+  "quality": 0.243
+ },
+ {
+  "id": "leg",
+  "gloss": "LEG",
+  "english": [
+   "leg"
+  ],
+  "duration": 4.0,
+  "quality": 0.7
+ },
+ {
+  "id": "foot",
+  "gloss": "FOOT",
+  "english": [
+   "foot"
+  ],
+  "duration": 2.7,
+  "quality": 0.512
+ },
+ {
+  "id": "heart",
+  "gloss": "HEART",
+  "english": [
+   "heart"
+  ],
+  "duration": 2.4,
+  "quality": 0.514
+ },
+ {
+  "id": "chest",
+  "gloss": "CHEST",
+  "english": [
+   "chest"
+  ],
+  "duration": 2.8,
+  "quality": 0.601
+ },
+ {
+  "id": "throat",
+  "gloss": "THROAT",
+  "english": [
+   "throat"
+  ],
+  "duration": 2.0,
+  "quality": 0.54
+ },
+ {
+  "id": "skin",
+  "gloss": "SKIN",
+  "english": [
+   "skin"
+  ],
+  "duration": 1.8,
+  "quality": 0.056
+ },
+ {
+  "id": "bone",
+  "gloss": "BONE",
+  "english": [
+   "bone"
+  ],
+  "duration": 2.8,
+  "quality": 0.25
+ },
+ {
+  "id": "arm",
+  "gloss": "ARM",
+  "english": [
+   "arm"
+  ],
+  "duration": 2.16,
+  "quality": 0.241
+ },
+ {
+  "id": "neck",
+  "gloss": "NECK",
+  "english": [
+   "neck"
+  ],
+  "duration": 1.72,
+  "quality": 0.047
+ },
+ {
+  "id": "tongue",
+  "gloss": "TONGUE",
+  "english": [
+   "tongue"
+  ],
+  "duration": 1.67,
+  "quality": 0.16
+ },
+ {
+  "id": "body",
+  "gloss": "BODY",
+  "english": [
+   "body"
+  ],
+  "duration": 1.07,
+  "quality": 0.109
+ },
+ {
+  "id": "diabetes",
+  "gloss": "DIABETES",
+  "english": [
+   "diabetes",
+   "sugar problem"
+  ],
+  "duration": 3.24,
+  "quality": 0.191
+ },
+ {
+  "id": "pressure",
+  "gloss": "PRESSURE",
+  "english": [
+   "pressure",
+   "blood pressure",
+   "bp"
+  ],
+  "duration": 1.6,
+  "quality": 0.75
+ },
+ {
+  "id": "sugar",
+  "gloss": "SUGAR",
+  "english": [
+   "sugar"
+  ],
+  "duration": 1.56,
+  "quality": 0.103
+ },
+ {
+  "id": "cancer",
+  "gloss": "CANCER",
+  "english": [
+   "cancer"
+  ],
+  "duration": 2.53,
+  "quality": 0.0
+ },
+ {
+  "id": "accident",
+  "gloss": "ACCIDENT",
+  "english": [
+   "accident"
+  ],
+  "duration": 2.44,
+  "quality": 0.164
+ },
+ {
+  "id": "operation",
+  "gloss": "OPERATION",
+  "english": [
+   "operation",
+   "surgery"
+  ],
+  "duration": 3.96,
+  "quality": 0.056
+ },
+ {
+  "id": "born",
+  "gloss": "BORN",
+  "english": [
+   "born",
+   "birth"
+  ],
+  "duration": 2.2,
+  "quality": 0.1
+ },
+ {
+  "id": "weight",
+  "gloss": "WEIGHT",
+  "english": [
+   "weight"
+  ],
+  "duration": 2.76,
+  "quality": 0.087
+ },
+ {
+  "id": "infection",
+  "gloss": "INFECTION",
+  "english": [
+   "infection"
+  ],
+  "duration": 12.76,
+  "quality": 0.111
+ },
+ {
+  "id": "burn",
+  "gloss": "BURN",
+  "english": [
+   "burn",
+   "burnt",
+   "burned"
+  ],
+  "duration": 1.6,
+  "quality": 0.325
+ },
+ {
+  "id": "bandage",
+  "gloss": "BANDAGE",
+  "english": [
+   "bandage"
+  ],
+  "duration": 1.92,
+  "quality": 0.312
+ },
+ {
+  "id": "report",
+  "gloss": "REPORT",
+  "english": [
+   "report",
+   "test report",
+   "results"
+  ],
+  "duration": 1.56,
+  "quality": 0.128
+ },
+ {
+  "id": "sample",
+  "gloss": "SAMPLE",
+  "english": [
+   "sample"
+  ],
+  "duration": 3.47,
+  "quality": 0.933
+ },
+ {
+  "id": "insurance",
+  "gloss": "INSURANCE",
+  "english": [
+   "insurance"
+  ],
+  "duration": 1.96,
+  "quality": 0.061
+ },
+ {
+  "id": "discharge",
+  "gloss": "DISCHARGE",
+  "english": [
+   "discharge"
+  ],
+  "duration": 1.6,
+  "quality": 0.031
+ },
+ {
+  "id": "person",
+  "gloss": "PERSON",
+  "english": [
+   "person",
+   "someone",
+   "somebody"
+  ],
+  "duration": 1.2,
+  "quality": 0.0
+ },
+ {
+  "id": "people",
+  "gloss": "PEOPLE",
+  "english": [
+   "people",
+   "everyone",
+   "everybody"
+  ],
+  "duration": 1.6,
+  "quality": 0.175
+ },
+ {
+  "id": "guard",
+  "gloss": "GUARD",
+  "english": [
+   "guard"
+  ],
+  "duration": 2.08,
+  "quality": 0.519
+ },
+ {
+  "id": "soon",
+  "gloss": "SOON",
+  "english": [
+   "soon",
+   "shortly"
+  ],
+  "duration": 2.12,
+  "quality": 0.217
+ },
+ {
+  "id": "after",
+  "gloss": "AFTER",
+  "english": [
+   "after"
+  ],
+  "duration": 1.0,
+  "quality": 0.04
+ },
+ {
+  "id": "before",
+  "gloss": "BEFORE",
+  "english": [
+   "before"
+  ],
+  "duration": 0.92,
+  "quality": 0.087
+ },
+ {
+  "id": "always",
+  "gloss": "ALWAYS",
+  "english": [
+   "always",
+   "every time"
+  ],
+  "duration": 1.16,
+  "quality": 0.069
+ },
+ {
+  "id": "sometimes",
+  "gloss": "SOMETIMES",
+  "english": [
+   "sometimes",
+   "occasionally"
+  ],
+  "duration": 1.84,
+  "quality": 0.033
+ },
+ {
+  "id": "once",
+  "gloss": "ONCE",
+  "english": [
+   "once",
+   "one time"
+  ],
+  "duration": 2.2,
+  "quality": 0.464
+ },
+ {
+  "id": "day",
+  "gloss": "DAY",
+  "english": [
+   "day",
+   "days"
+  ],
+  "duration": 0.97,
+  "quality": 0.328
+ },
+ {
+  "id": "lift",
+  "gloss": "LIFT",
+  "english": [
+   "lift",
+   "elevator"
+  ],
+  "duration": 2.08,
+  "quality": 0.115
+ },
+ {
+  "id": "stairs",
+  "gloss": "STAIRS",
+  "english": [
+   "stairs",
+   "steps",
+   "staircase"
+  ],
+  "duration": 1.52,
+  "quality": 0.132
+ },
+ {
+  "id": "floor",
+  "gloss": "FLOOR",
+  "english": [
+   "floor",
+   "storey"
+  ],
+  "duration": 3.87,
+  "quality": 0.797
+ },
+ {
+  "id": "reception",
+  "gloss": "RECEPTION",
+  "english": [
+   "reception",
+   "front desk"
+  ],
+  "duration": 12.24,
+  "quality": 0.15
+ },
+ {
+  "id": "counter",
+  "gloss": "COUNTER",
+  "english": [
+   "counter"
+  ],
+  "duration": 3.6,
+  "quality": 0.245
+ },
+ {
+  "id": "gate",
+  "gloss": "GATE",
+  "english": [
+   "gate"
+  ],
+  "duration": 2.36,
+  "quality": 0.093
+ },
+ {
+  "id": "parking",
+  "gloss": "PARKING",
+  "english": [
+   "parking"
+  ],
+  "duration": 2.32,
+  "quality": 0.052
+ },
+ {
+  "id": "village",
+  "gloss": "VILLAGE",
+  "english": [
+   "village"
+  ],
+  "duration": 1.8,
+  "quality": 0.056
+ },
+ {
+  "id": "city",
+  "gloss": "CITY",
+  "english": [
+   "city"
+  ],
+  "duration": 1.84,
+  "quality": 0.022
+ },
+ {
+  "id": "very",
+  "gloss": "VERY",
+  "english": [
+   "very",
+   "really",
+   "so",
+   "extremely"
+  ],
+  "duration": 0.96,
+  "quality": 0.062
+ },
+ {
+  "id": "wish",
+  "gloss": "WISH",
+  "english": [
+   "wish",
+   "hope that",
+   "may you"
+  ],
+  "duration": 1.6,
+  "quality": 0.05
+ },
+ {
+  "id": "hate",
+  "gloss": "HATE",
+  "english": [
+   "hate",
+   "hatred",
+   "dislike"
+  ],
+  "duration": 1.48,
+  "quality": 0.027
+ },
+ {
+  "id": "eleven",
+  "gloss": "ELEVEN",
+  "english": [
+   "eleven",
+   "11"
+  ],
+  "duration": 1.16,
+  "quality": 0.103
+ },
+ {
+  "id": "twelve",
+  "gloss": "TWELVE",
+  "english": [
+   "twelve",
+   "12"
+  ],
+  "duration": 1.24,
+  "quality": 0.129
+ },
+ {
+  "id": "thirteen",
+  "gloss": "THIRTEEN",
+  "english": [
+   "thirteen",
+   "13"
+  ],
+  "duration": 1.44,
+  "quality": 0.083
+ },
+ {
+  "id": "fourteen",
+  "gloss": "FOURTEEN",
+  "english": [
+   "fourteen",
+   "14"
+  ],
+  "duration": 1.44,
+  "quality": 0.194
+ },
+ {
+  "id": "sixteen",
+  "gloss": "SIXTEEN",
+  "english": [
+   "sixteen",
+   "16"
+  ],
+  "duration": 1.6,
+  "quality": 0.1
+ },
+ {
+  "id": "seventeen",
+  "gloss": "SEVENTEEN",
+  "english": [
+   "seventeen",
+   "17"
+  ],
+  "duration": 1.84,
+  "quality": 0.065
+ },
+ {
+  "id": "eighteen",
+  "gloss": "EIGHTEEN",
+  "english": [
+   "eighteen",
+   "18"
+  ],
+  "duration": 1.84,
+  "quality": 0.087
+ },
+ {
+  "id": "nineteen",
+  "gloss": "NINETEEN",
+  "english": [
+   "nineteen",
+   "19"
+  ],
+  "duration": 1.92,
+  "quality": 0.104
+ },
+ {
+  "id": "twenty",
+  "gloss": "TWENTY",
+  "english": [
+   "twenty",
+   "20"
+  ],
+  "duration": 1.44,
+  "quality": 0.111
+ },
+ {
+  "id": "thirty",
+  "gloss": "THIRTY",
+  "english": [
+   "thirty",
+   "30"
+  ],
+  "duration": 2.24,
+  "quality": 0.107
+ },
+ {
+  "id": "sixty",
+  "gloss": "SIXTY",
+  "english": [
+   "sixty",
+   "60"
+  ],
+  "duration": 2.32,
+  "quality": 0.103
+ },
+ {
+  "id": "seventy",
+  "gloss": "SEVENTY",
+  "english": [
+   "seventy",
+   "70"
+  ],
+  "duration": 1.6,
+  "quality": 0.125
+ },
+ {
+  "id": "third",
+  "gloss": "THIRD",
+  "english": [
+   "third",
+   "3rd"
+  ],
+  "duration": 2.0,
+  "quality": 0.08
+ },
+ {
+  "id": "half",
+  "gloss": "HALF",
+  "english": [
+   "half",
+   "1/2"
+  ],
+  "duration": 1.36,
+  "quality": 0.103
  }
 ]

@@ -345,7 +345,7 @@
     "id": "bad",
     "word": "bad",
     "gloss": "BAD",
-    "english": ["bad", "worse"]
+    "english": ["bad", "worse", "worst", "horrible", "terrible", "awful"]
   },
   {
     "id": "sick",
@@ -1074,6 +1074,1266 @@
     "word": "die",
     "gloss": "DIE",
     "english": ["die", "died", "dying", "death", "dead"],
+    "source": "cislr"
+  },
+  {
+    "id": "zero",
+    "word": "zero",
+    "gloss": "ZERO",
+    "english": ["zero", "0"],
+    "source": "cislr"
+  },
+  {
+    "id": "one",
+    "word": "one",
+    "gloss": "ONE",
+    "english": ["one", "1"],
+    "source": "cislr"
+  },
+  {
+    "id": "two",
+    "word": "two",
+    "gloss": "TWO",
+    "english": ["two", "2"],
+    "source": "cislr"
+  },
+  {
+    "id": "three",
+    "word": "three",
+    "gloss": "THREE",
+    "english": ["three", "3"],
+    "source": "cislr"
+  },
+  {
+    "id": "four",
+    "word": "four",
+    "gloss": "FOUR",
+    "english": ["four", "4"],
+    "source": "cislr"
+  },
+  {
+    "id": "five",
+    "word": "five",
+    "gloss": "FIVE",
+    "english": ["five", "5"],
+    "source": "cislr"
+  },
+  {
+    "id": "six",
+    "word": "six",
+    "gloss": "SIX",
+    "english": ["six", "6"],
+    "source": "cislr"
+  },
+  {
+    "id": "seven",
+    "word": "seven",
+    "gloss": "SEVEN",
+    "english": ["seven", "7"],
+    "source": "cislr"
+  },
+  {
+    "id": "eight",
+    "word": "eight",
+    "gloss": "EIGHT",
+    "english": ["eight", "8"],
+    "source": "cislr"
+  },
+  {
+    "id": "nine",
+    "word": "nine",
+    "gloss": "NINE",
+    "english": ["nine", "9"],
+    "source": "cislr"
+  },
+  {
+    "id": "ten",
+    "word": "ten",
+    "gloss": "TEN",
+    "english": ["ten", "10"],
+    "source": "cislr"
+  },
+  {
+    "id": "hundred",
+    "word": "hundred",
+    "gloss": "HUNDRED",
+    "english": ["hundred", "100"],
+    "source": "cislr"
+  },
+  {
+    "id": "thousand",
+    "word": "thousand",
+    "gloss": "THOUSAND",
+    "english": ["thousand", "1000"],
+    "source": "cislr"
+  },
+  {
+    "id": "goodbye",
+    "word": "goodbye",
+    "gloss": "GOODBYE",
+    "english": ["goodbye", "bye", "see you"],
+    "source": "cislr"
+  },
+  {
+    "id": "congratulations",
+    "word": "congratulations",
+    "gloss": "CONGRATULATIONS",
+    "english": ["congratulations", "congrats"],
+    "source": "cislr"
+  },
+  {
+    "id": "maybe",
+    "word": "maybe",
+    "gloss": "MAYBE",
+    "english": ["maybe"],
+    "source": "cislr"
+  },
+  {
+    "id": "like",
+    "word": "like",
+    "gloss": "LIKE",
+    "english": ["like"],
+    "source": "cislr"
+  },
+  {
+    "id": "love",
+    "word": "love",
+    "gloss": "LOVE",
+    "english": ["love"],
+    "source": "cislr"
+  },
+  {
+    "id": "feel",
+    "word": "feel",
+    "gloss": "FEEL",
+    "english": ["feel", "felt", "feeling"],
+    "source": "cislr"
+  },
+  {
+    "id": "think",
+    "word": "think",
+    "gloss": "THINK",
+    "english": ["think", "thought"],
+    "source": "cislr"
+  },
+  {
+    "id": "live",
+    "word": "live",
+    "gloss": "LIVE",
+    "english": ["live"],
+    "source": "cislr"
+  },
+  {
+    "id": "stay",
+    "word": "stay",
+    "gloss": "STAY",
+    "english": ["stay"],
+    "source": "cislr"
+  },
+  {
+    "id": "bring",
+    "word": "bring",
+    "gloss": "BRING",
+    "english": ["bring", "brought"],
+    "source": "cislr"
+  },
+  {
+    "id": "buy",
+    "word": "buy",
+    "gloss": "BUY",
+    "english": ["buy", "bought", "purchase"],
+    "source": "cislr"
+  },
+  {
+    "id": "sell",
+    "word": "sell",
+    "gloss": "SELL",
+    "english": ["sell"],
+    "source": "cislr"
+  },
+  {
+    "id": "make",
+    "word": "make",
+    "gloss": "MAKE",
+    "english": ["make"],
+    "source": "cislr"
+  },
+  {
+    "id": "lose",
+    "word": "lose",
+    "gloss": "LOSE",
+    "english": ["lose", "lost"],
+    "source": "cislr"
+  },
+  {
+    "id": "forget",
+    "word": "forget",
+    "gloss": "FORGET",
+    "english": ["forget", "forgot"],
+    "source": "cislr"
+  },
+  {
+    "id": "remember",
+    "word": "remember",
+    "gloss": "REMEMBER",
+    "english": ["remember"],
+    "source": "cislr"
+  },
+  {
+    "id": "learn",
+    "word": "learn",
+    "gloss": "LEARN",
+    "english": ["learn", "learnt"],
+    "source": "cislr"
+  },
+  {
+    "id": "teach",
+    "word": "teach",
+    "gloss": "TEACH",
+    "english": ["teach", "taught"],
+    "source": "cislr"
+  },
+  {
+    "id": "play",
+    "word": "play",
+    "gloss": "PLAY",
+    "english": ["play"],
+    "source": "cislr"
+  },
+  {
+    "id": "start",
+    "word": "start",
+    "gloss": "START",
+    "english": ["start"],
+    "source": "cislr"
+  },
+  {
+    "id": "finish",
+    "word": "finish",
+    "gloss": "FINISH",
+    "english": ["finish"],
+    "source": "cislr"
+  },
+  {
+    "id": "change",
+    "word": "change",
+    "gloss": "CHANGE",
+    "english": ["change"],
+    "source": "cislr"
+  },
+  {
+    "id": "try",
+    "word": "try",
+    "gloss": "TRY",
+    "english": ["try"],
+    "source": "cislr"
+  },
+  {
+    "id": "show",
+    "word": "show",
+    "gloss": "SHOW",
+    "english": ["show"],
+    "source": "cislr"
+  },
+  {
+    "id": "meet",
+    "word": "meet",
+    "gloss": "MEET",
+    "english": ["meet"],
+    "source": "cislr"
+  },
+  {
+    "id": "wash",
+    "word": "wash",
+    "gloss": "WASH",
+    "english": ["wash"],
+    "source": "cislr"
+  },
+  {
+    "id": "cook",
+    "word": "cook",
+    "gloss": "COOK",
+    "english": ["cook"],
+    "source": "cislr"
+  },
+  {
+    "id": "clean",
+    "word": "clean",
+    "gloss": "CLEAN",
+    "english": ["clean"],
+    "source": "cislr"
+  },
+  {
+    "id": "wear",
+    "word": "wear",
+    "gloss": "WEAR",
+    "english": ["wear", "wore"],
+    "source": "cislr"
+  },
+  {
+    "id": "carry",
+    "word": "carry",
+    "gloss": "CARRY",
+    "english": ["carry"],
+    "source": "cislr"
+  },
+  {
+    "id": "send",
+    "word": "send",
+    "gloss": "SEND",
+    "english": ["send", "sent"],
+    "source": "cislr"
+  },
+  {
+    "id": "receive",
+    "word": "receive",
+    "gloss": "RECEIVE",
+    "english": ["receive"],
+    "source": "cislr"
+  },
+  {
+    "id": "cut",
+    "word": "cut",
+    "gloss": "CUT",
+    "english": ["cut"],
+    "source": "cislr"
+  },
+  {
+    "id": "fall",
+    "word": "fall",
+    "gloss": "FALL",
+    "english": ["fall", "fell", "fallen"],
+    "source": "cislr"
+  },
+  {
+    "id": "break",
+    "word": "break",
+    "gloss": "BREAK",
+    "english": ["break", "broke", "broken"],
+    "source": "cislr"
+  },
+  {
+    "id": "hold",
+    "word": "hold",
+    "gloss": "HOLD",
+    "english": ["hold"],
+    "source": "cislr"
+  },
+  {
+    "id": "keep",
+    "word": "keep",
+    "gloss": "KEEP",
+    "english": ["keep"],
+    "source": "cislr"
+  },
+  {
+    "id": "return",
+    "word": "return",
+    "gloss": "RETURN",
+    "english": ["return"],
+    "source": "cislr"
+  },
+  {
+    "id": "travel",
+    "word": "travel",
+    "gloss": "TRAVEL",
+    "english": ["travel"],
+    "source": "cislr"
+  },
+  {
+    "id": "drive",
+    "word": "drive",
+    "gloss": "DRIVE",
+    "english": ["drive"],
+    "source": "cislr"
+  },
+  {
+    "id": "wake",
+    "word": "wake",
+    "gloss": "WAKE",
+    "english": ["wake"],
+    "source": "cislr"
+  },
+  {
+    "id": "smile",
+    "word": "smile",
+    "gloss": "SMILE",
+    "english": ["smile"],
+    "source": "cislr"
+  },
+  {
+    "id": "cry",
+    "word": "cry",
+    "gloss": "CRY",
+    "english": ["cry", "crying"],
+    "source": "cislr"
+  },
+  {
+    "id": "laugh",
+    "word": "laugh",
+    "gloss": "LAUGH",
+    "english": ["laugh", "laughing"],
+    "source": "cislr"
+  },
+  {
+    "id": "worry",
+    "word": "worry",
+    "gloss": "WORRY",
+    "english": ["worry", "worried", "tension"],
+    "source": "cislr"
+  },
+  {
+    "id": "fear",
+    "word": "fear",
+    "gloss": "FEAR",
+    "english": ["fear", "afraid", "scared"],
+    "source": "cislr"
+  },
+  {
+    "id": "angry",
+    "word": "angry",
+    "gloss": "ANGRY",
+    "english": ["angry", "anger"],
+    "source": "cislr"
+  },
+  {
+    "id": "hope",
+    "word": "hope",
+    "gloss": "HOPE",
+    "english": ["hope"],
+    "source": "cislr"
+  },
+  {
+    "id": "believe",
+    "word": "believe",
+    "gloss": "BELIEVE",
+    "english": ["believe"],
+    "source": "cislr"
+  },
+  {
+    "id": "agree",
+    "word": "agree",
+    "gloss": "AGREE",
+    "english": ["agree"],
+    "source": "cislr"
+  },
+  {
+    "id": "pray",
+    "word": "pray",
+    "gloss": "PRAY",
+    "english": ["pray"],
+    "source": "cislr"
+  },
+  {
+    "id": "hear",
+    "word": "hear",
+    "gloss": "HEAR",
+    "english": ["hear", "heard"],
+    "source": "cislr"
+  },
+  {
+    "id": "listen",
+    "word": "listen",
+    "gloss": "LISTEN",
+    "english": ["listen"],
+    "source": "cislr"
+  },
+  {
+    "id": "touch",
+    "word": "touch",
+    "gloss": "TOUCH",
+    "english": ["touch"],
+    "source": "cislr"
+  },
+  {
+    "id": "push",
+    "word": "push",
+    "gloss": "PUSH",
+    "english": ["push"],
+    "source": "cislr"
+  },
+  {
+    "id": "pull",
+    "word": "pull",
+    "gloss": "PULL",
+    "english": ["pull"],
+    "source": "cislr"
+  },
+  {
+    "id": "throw",
+    "word": "throw",
+    "gloss": "THROW",
+    "english": ["throw"],
+    "source": "cislr"
+  },
+  {
+    "id": "move",
+    "word": "move",
+    "gloss": "MOVE",
+    "english": ["move"],
+    "source": "cislr"
+  },
+  {
+    "id": "turn",
+    "word": "turn",
+    "gloss": "TURN",
+    "english": ["turn"],
+    "source": "cislr"
+  },
+  {
+    "id": "beautiful",
+    "word": "beautiful",
+    "gloss": "BEAUTIFUL",
+    "english": ["beautiful"],
+    "source": "cislr"
+  },
+  {
+    "id": "easy",
+    "word": "easy",
+    "gloss": "EASY",
+    "english": ["easy"],
+    "source": "cislr"
+  },
+  {
+    "id": "difficult",
+    "word": "difficult",
+    "gloss": "DIFFICULT",
+    "english": ["difficult", "hard"],
+    "source": "cislr"
+  },
+  {
+    "id": "important",
+    "word": "important",
+    "gloss": "IMPORTANT",
+    "english": ["important"],
+    "source": "cislr"
+  },
+  {
+    "id": "ready",
+    "word": "ready",
+    "gloss": "READY",
+    "english": ["ready"],
+    "source": "cislr"
+  },
+  {
+    "id": "busy",
+    "word": "busy",
+    "gloss": "BUSY",
+    "english": ["busy"],
+    "source": "cislr"
+  },
+  {
+    "id": "wrong",
+    "word": "wrong",
+    "gloss": "WRONG",
+    "english": ["wrong", "incorrect", "mistake"],
+    "source": "cislr"
+  },
+  {
+    "id": "true",
+    "word": "true",
+    "gloss": "TRUE",
+    "english": ["true", "correct", "right answer"],
+    "source": "cislr"
+  },
+  {
+    "id": "same",
+    "word": "same",
+    "gloss": "SAME",
+    "english": ["same"],
+    "source": "cislr"
+  },
+  {
+    "id": "different",
+    "word": "different",
+    "gloss": "DIFFERENT",
+    "english": ["different"],
+    "source": "cislr"
+  },
+  {
+    "id": "more",
+    "word": "more",
+    "gloss": "MORE",
+    "english": ["more"],
+    "source": "cislr"
+  },
+  {
+    "id": "less",
+    "word": "less",
+    "gloss": "LESS",
+    "english": ["less"],
+    "source": "cislr"
+  },
+  {
+    "id": "few",
+    "word": "few",
+    "gloss": "FEW",
+    "english": ["few"],
+    "source": "cislr"
+  },
+  {
+    "id": "all",
+    "word": "all",
+    "gloss": "ALL",
+    "english": ["all"],
+    "source": "cislr"
+  },
+  {
+    "id": "some",
+    "word": "some",
+    "gloss": "SOME",
+    "english": ["some"],
+    "source": "cislr"
+  },
+  {
+    "id": "enough",
+    "word": "enough",
+    "gloss": "ENOUGH",
+    "english": ["enough"],
+    "source": "cislr"
+  },
+  {
+    "id": "full",
+    "word": "full",
+    "gloss": "FULL",
+    "english": ["full"],
+    "source": "cislr"
+  },
+  {
+    "id": "empty",
+    "word": "empty",
+    "gloss": "EMPTY",
+    "english": ["empty"],
+    "source": "cislr"
+  },
+  {
+    "id": "late",
+    "word": "late",
+    "gloss": "LATE",
+    "english": ["late"],
+    "source": "cislr"
+  },
+  {
+    "id": "safe",
+    "word": "safe",
+    "gloss": "SAFE",
+    "english": ["safe"],
+    "source": "cislr"
+  },
+  {
+    "id": "dangerous",
+    "word": "dangerous",
+    "gloss": "DANGEROUS",
+    "english": ["dangerous", "danger"],
+    "source": "cislr"
+  },
+  {
+    "id": "alone",
+    "word": "alone",
+    "gloss": "ALONE",
+    "english": ["alone"],
+    "source": "cislr"
+  },
+  {
+    "id": "together",
+    "word": "together",
+    "gloss": "TOGETHER",
+    "english": ["together"],
+    "source": "cislr"
+  },
+  {
+    "id": "heavy",
+    "word": "heavy",
+    "gloss": "HEAVY",
+    "english": ["heavy"],
+    "source": "cislr"
+  },
+  {
+    "id": "short",
+    "word": "short",
+    "gloss": "SHORT",
+    "english": ["short"],
+    "source": "cislr"
+  },
+  {
+    "id": "high",
+    "word": "high",
+    "gloss": "HIGH",
+    "english": ["high"],
+    "source": "cislr"
+  },
+  {
+    "id": "low",
+    "word": "low",
+    "gloss": "LOW",
+    "english": ["low"],
+    "source": "cislr"
+  },
+  {
+    "id": "near",
+    "word": "near",
+    "gloss": "NEAR",
+    "english": ["near"],
+    "source": "cislr"
+  },
+  {
+    "id": "far",
+    "word": "far",
+    "gloss": "FAR",
+    "english": ["far"],
+    "source": "cislr"
+  },
+  {
+    "id": "left",
+    "word": "left",
+    "gloss": "LEFT",
+    "english": ["left", "left side"],
+    "source": "cislr"
+  },
+  {
+    "id": "up",
+    "word": "up",
+    "gloss": "UP",
+    "english": ["up", "upstairs"],
+    "source": "cislr"
+  },
+  {
+    "id": "down",
+    "word": "down",
+    "gloss": "DOWN",
+    "english": ["down", "downstairs"],
+    "source": "cislr"
+  },
+  {
+    "id": "outside",
+    "word": "outside",
+    "gloss": "OUTSIDE",
+    "english": ["outside", "out"],
+    "source": "cislr"
+  },
+  {
+    "id": "warm",
+    "word": "warm",
+    "gloss": "WARM",
+    "english": ["warm"],
+    "source": "cislr"
+  },
+  {
+    "id": "wet",
+    "word": "wet",
+    "gloss": "WET",
+    "english": ["wet"],
+    "source": "cislr"
+  },
+  {
+    "id": "dry",
+    "word": "dry",
+    "gloss": "DRY",
+    "english": ["dry"],
+    "source": "cislr"
+  },
+  {
+    "id": "strong",
+    "word": "strong",
+    "gloss": "STRONG",
+    "english": ["strong"],
+    "source": "cislr"
+  },
+  {
+    "id": "quiet",
+    "word": "quiet",
+    "gloss": "QUIET",
+    "english": ["quiet"],
+    "source": "cislr"
+  },
+  {
+    "id": "clear",
+    "word": "clear",
+    "gloss": "CLEAR",
+    "english": ["clear"],
+    "source": "cislr"
+  },
+  {
+    "id": "head",
+    "word": "head",
+    "gloss": "HEAD",
+    "english": ["head"],
+    "source": "cislr"
+  },
+  {
+    "id": "eye",
+    "word": "eye",
+    "gloss": "EYE",
+    "english": ["eye"],
+    "source": "cislr"
+  },
+  {
+    "id": "ear",
+    "word": "ear",
+    "gloss": "EAR",
+    "english": ["ear"],
+    "source": "cislr"
+  },
+  {
+    "id": "nose",
+    "word": "nose",
+    "gloss": "NOSE",
+    "english": ["nose"],
+    "source": "cislr"
+  },
+  {
+    "id": "mouth",
+    "word": "mouth",
+    "gloss": "MOUTH",
+    "english": ["mouth"],
+    "source": "cislr"
+  },
+  {
+    "id": "tooth",
+    "word": "tooth",
+    "gloss": "TOOTH",
+    "english": ["tooth", "teeth"],
+    "source": "cislr"
+  },
+  {
+    "id": "hand",
+    "word": "hand",
+    "gloss": "HAND",
+    "english": ["hand"],
+    "source": "cislr"
+  },
+  {
+    "id": "leg",
+    "word": "leg",
+    "gloss": "LEG",
+    "english": ["leg"],
+    "source": "cislr"
+  },
+  {
+    "id": "foot",
+    "word": "foot",
+    "gloss": "FOOT",
+    "english": ["foot"],
+    "source": "cislr"
+  },
+  {
+    "id": "heart",
+    "word": "heart",
+    "gloss": "HEART",
+    "english": ["heart"],
+    "source": "cislr"
+  },
+  {
+    "id": "chest",
+    "word": "chest",
+    "gloss": "CHEST",
+    "english": ["chest"],
+    "source": "cislr"
+  },
+  {
+    "id": "throat",
+    "word": "throat",
+    "gloss": "THROAT",
+    "english": ["throat"],
+    "source": "cislr"
+  },
+  {
+    "id": "skin",
+    "word": "skin",
+    "gloss": "SKIN",
+    "english": ["skin"],
+    "source": "cislr"
+  },
+  {
+    "id": "bone",
+    "word": "bone",
+    "gloss": "BONE",
+    "english": ["bone"],
+    "source": "cislr"
+  },
+  {
+    "id": "arm",
+    "word": "arm",
+    "gloss": "ARM",
+    "english": ["arm"],
+    "source": "cislr"
+  },
+  {
+    "id": "neck",
+    "word": "neck",
+    "gloss": "NECK",
+    "english": ["neck"],
+    "source": "cislr"
+  },
+  {
+    "id": "tongue",
+    "word": "tongue",
+    "gloss": "TONGUE",
+    "english": ["tongue"],
+    "source": "cislr"
+  },
+  {
+    "id": "body",
+    "word": "body",
+    "gloss": "BODY",
+    "english": ["body"],
+    "source": "cislr"
+  },
+  {
+    "id": "diabetes",
+    "word": "diabetes",
+    "gloss": "DIABETES",
+    "english": ["diabetes", "sugar problem"],
+    "source": "cislr"
+  },
+  {
+    "id": "pressure",
+    "word": "pressure",
+    "gloss": "PRESSURE",
+    "english": ["pressure", "blood pressure", "bp"],
+    "source": "cislr"
+  },
+  {
+    "id": "sugar",
+    "word": "sugar",
+    "gloss": "SUGAR",
+    "english": ["sugar"],
+    "source": "cislr"
+  },
+  {
+    "id": "cancer",
+    "word": "cancer",
+    "gloss": "CANCER",
+    "english": ["cancer"],
+    "source": "cislr"
+  },
+  {
+    "id": "accident",
+    "word": "accident",
+    "gloss": "ACCIDENT",
+    "english": ["accident"],
+    "source": "cislr"
+  },
+  {
+    "id": "operation",
+    "word": "operation",
+    "gloss": "OPERATION",
+    "english": ["operation", "surgery"],
+    "source": "cislr"
+  },
+  {
+    "id": "born",
+    "word": "born",
+    "gloss": "BORN",
+    "english": ["born", "birth"],
+    "source": "cislr"
+  },
+  {
+    "id": "weight",
+    "word": "weight",
+    "gloss": "WEIGHT",
+    "english": ["weight"],
+    "source": "cislr"
+  },
+  {
+    "id": "infection",
+    "word": "infection",
+    "gloss": "INFECTION",
+    "english": ["infection"],
+    "source": "cislr"
+  },
+  {
+    "id": "burn",
+    "word": "burn",
+    "gloss": "BURN",
+    "english": ["burn", "burnt", "burned"],
+    "source": "cislr"
+  },
+  {
+    "id": "bandage",
+    "word": "bandage",
+    "gloss": "BANDAGE",
+    "english": ["bandage"],
+    "source": "cislr"
+  },
+  {
+    "id": "report",
+    "word": "report",
+    "gloss": "REPORT",
+    "english": ["report", "test report", "results"],
+    "source": "cislr"
+  },
+  {
+    "id": "sample",
+    "word": "sample",
+    "gloss": "SAMPLE",
+    "english": ["sample"],
+    "source": "cislr"
+  },
+  {
+    "id": "insurance",
+    "word": "insurance",
+    "gloss": "INSURANCE",
+    "english": ["insurance"],
+    "source": "cislr"
+  },
+  {
+    "id": "discharge",
+    "word": "discharge",
+    "gloss": "DISCHARGE",
+    "english": ["discharge"],
+    "source": "cislr"
+  },
+  {
+    "id": "person",
+    "word": "person",
+    "gloss": "PERSON",
+    "english": ["person", "someone", "somebody"],
+    "source": "cislr"
+  },
+  {
+    "id": "people",
+    "word": "people",
+    "gloss": "PEOPLE",
+    "english": ["people", "everyone", "everybody"],
+    "source": "cislr"
+  },
+  {
+    "id": "guard",
+    "word": "guard",
+    "gloss": "GUARD",
+    "english": ["guard"],
+    "source": "cislr"
+  },
+  {
+    "id": "soon",
+    "word": "soon",
+    "gloss": "SOON",
+    "english": ["soon", "shortly"],
+    "source": "cislr"
+  },
+  {
+    "id": "after",
+    "word": "after",
+    "gloss": "AFTER",
+    "english": ["after"],
+    "source": "cislr"
+  },
+  {
+    "id": "before",
+    "word": "before",
+    "gloss": "BEFORE",
+    "english": ["before"],
+    "source": "cislr"
+  },
+  {
+    "id": "always",
+    "word": "always",
+    "gloss": "ALWAYS",
+    "english": ["always", "every time"],
+    "source": "cislr"
+  },
+  {
+    "id": "sometimes",
+    "word": "sometimes",
+    "gloss": "SOMETIMES",
+    "english": ["sometimes", "occasionally"],
+    "source": "cislr"
+  },
+  {
+    "id": "once",
+    "word": "once",
+    "gloss": "ONCE",
+    "english": ["once", "one time"],
+    "source": "cislr"
+  },
+  {
+    "id": "day",
+    "word": "day",
+    "gloss": "DAY",
+    "english": ["day", "days"],
+    "source": "cislr"
+  },
+  {
+    "id": "lift",
+    "word": "lift",
+    "gloss": "LIFT",
+    "english": ["lift", "elevator"],
+    "source": "cislr"
+  },
+  {
+    "id": "stairs",
+    "word": "stairs",
+    "gloss": "STAIRS",
+    "english": ["stairs", "steps", "staircase"],
+    "source": "cislr"
+  },
+  {
+    "id": "floor",
+    "word": "floor",
+    "gloss": "FLOOR",
+    "english": ["floor", "storey"],
+    "source": "cislr"
+  },
+  {
+    "id": "reception",
+    "word": "reception",
+    "gloss": "RECEPTION",
+    "english": ["reception", "front desk"],
+    "source": "cislr"
+  },
+  {
+    "id": "counter",
+    "word": "counter",
+    "gloss": "COUNTER",
+    "english": ["counter"],
+    "source": "cislr"
+  },
+  {
+    "id": "gate",
+    "word": "gate",
+    "gloss": "GATE",
+    "english": ["gate"],
+    "source": "cislr"
+  },
+  {
+    "id": "parking",
+    "word": "parking",
+    "gloss": "PARKING",
+    "english": ["parking"],
+    "source": "cislr"
+  },
+  {
+    "id": "village",
+    "word": "village",
+    "gloss": "VILLAGE",
+    "english": ["village"],
+    "source": "cislr"
+  },
+  {
+    "id": "city",
+    "word": "city",
+    "gloss": "CITY",
+    "english": ["city"],
+    "source": "cislr"
+  },
+  {
+    "id": "very",
+    "word": "very",
+    "gloss": "VERY",
+    "english": ["very", "really", "so", "extremely"],
+    "source": "cislr"
+  },
+  {
+    "id": "wish",
+    "word": "wish",
+    "gloss": "WISH",
+    "english": ["wish", "hope that", "may you"],
+    "source": "cislr"
+  },
+  {
+    "id": "hate",
+    "word": "hate",
+    "gloss": "HATE",
+    "english": ["hate", "hatred", "dislike"],
+    "source": "cislr"
+  },
+  {
+    "id": "eleven",
+    "word": "eleven",
+    "gloss": "ELEVEN",
+    "english": ["eleven", "11"],
+    "source": "cislr"
+  },
+  {
+    "id": "twelve",
+    "word": "twelve",
+    "gloss": "TWELVE",
+    "english": ["twelve", "12"],
+    "source": "cislr"
+  },
+  {
+    "id": "thirteen",
+    "word": "thirteen",
+    "gloss": "THIRTEEN",
+    "english": ["thirteen", "13"],
+    "source": "cislr"
+  },
+  {
+    "id": "fourteen",
+    "word": "fourteen",
+    "gloss": "FOURTEEN",
+    "english": ["fourteen", "14"],
+    "source": "cislr"
+  },
+  {
+    "id": "sixteen",
+    "word": "sixteen",
+    "gloss": "SIXTEEN",
+    "english": ["sixteen", "16"],
+    "source": "cislr"
+  },
+  {
+    "id": "seventeen",
+    "word": "seventeen",
+    "gloss": "SEVENTEEN",
+    "english": ["seventeen", "17"],
+    "source": "cislr"
+  },
+  {
+    "id": "eighteen",
+    "word": "eighteen",
+    "gloss": "EIGHTEEN",
+    "english": ["eighteen", "18"],
+    "source": "cislr"
+  },
+  {
+    "id": "nineteen",
+    "word": "nineteen",
+    "gloss": "NINETEEN",
+    "english": ["nineteen", "19"],
+    "source": "cislr"
+  },
+  {
+    "id": "twenty",
+    "word": "twenty",
+    "gloss": "TWENTY",
+    "english": ["twenty", "20"],
+    "source": "cislr"
+  },
+  {
+    "id": "thirty",
+    "word": "thirty",
+    "gloss": "THIRTY",
+    "english": ["thirty", "30"],
+    "source": "cislr"
+  },
+  {
+    "id": "sixty",
+    "word": "sixty",
+    "gloss": "SIXTY",
+    "english": ["sixty", "60"],
+    "source": "cislr"
+  },
+  {
+    "id": "seventy",
+    "word": "seventy",
+    "gloss": "SEVENTY",
+    "english": ["seventy", "70"],
+    "source": "cislr"
+  },
+  {
+    "id": "third",
+    "word": "third",
+    "gloss": "THIRD",
+    "english": ["third", "3rd"],
+    "source": "cislr"
+  },
+  {
+    "id": "half",
+    "word": "half",
+    "gloss": "HALF",
+    "english": ["half", "1/2"],
     "source": "cislr"
   }
 ]

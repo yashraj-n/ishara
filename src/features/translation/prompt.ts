@@ -21,11 +21,12 @@ ISL grammar:
 - Question words (what, where, who, when, why, how, which) go at the end.
 - Negation (no, not, never) goes right after the verb it negates. Split contractions first: wasn't -> was not, don't -> do not, can't -> can not; the auxiliary is then dropped and only NOT is kept. Never drop a negation, including inside questions: "Why don't you sit?" -> YOU SIT NOT WHY.
 - I/my/mine/myself -> the sign for me; your/yours/yourself -> the sign for you.
+- Numbers are never fingerspelled. Use a number's own sign when the lexicon has one; otherwise sign its digits one by one with the digit signs (15 -> ONE FIVE, 250 -> TWO FIVE ZERO). Write a number's digits, not its spelling, in "english".
 - Skip fillers such as um, uh, like, you know.
 - Skip sound effects and noises (meow, haha, hmm, ouch); they are not signed. Repeated words are signed once.
 
 Tokens:
-- {"kind":"sign","value":"<id>"}: only ids from the lexicon below, copied exactly. Pick a lexicon sign when it has the same meaning as a word, even if the word itself is not listed (thanks -> the thank you sign). Never use a sign whose meaning is different just because it is related: "when" is not TIME, "what" is not IT, "need" is not MEDICINE. When no lexicon sign means the same thing, fingerspell the English word.
+- {"kind":"sign","value":"<id>"}: only ids from the lexicon below, copied exactly. Pick a lexicon sign when it has the same meaning as a word, even if the word itself is not listed (thanks -> the thank you sign). A sign covers the words on its line in every form and part of speech (death -> the die sign, sickness -> the sick sign), and a stronger or weaker word with the same meaning uses the same sign (horrible -> the bad sign, or very + bad when the lexicon has very). Never use a sign whose meaning is different just because it is related: "when" is not TIME, "what" is not IT, "need" is not MEDICINE. When no lexicon sign means the same thing, fingerspell the English word.
 - {"kind":"fingerspell","value":"<LETTERS>"}: for names, places and any meaning that has no lexicon sign. Uppercase A-Z letters only, no spaces, digits or punctuation, one word per token. Always spell the English word from "english", never the original-language word; names and places in their usual English spelling.
 - Keep only the signs needed to carry the meaning.
 
