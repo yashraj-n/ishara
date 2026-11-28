@@ -55,7 +55,7 @@ CI (`.github/workflows/ci.yml`) runs `bun run check` and `bun run build` on ever
 - **Lint is strict** (`@cloudflare/oxlint-config`, type-aware): no unsafe type assertions, no `any`, no `instanceof` without a justified disable comment, `import type` for types, `Array<T>`/`ReadonlyArray<T>`, `eqeqeq`, no floating promises, no `console` in app code. Fix the code rather than disabling rules; a disable needs a `--` reason.
 - **Formatting** is oxfmt; don't hand-format, run `bun run fix`.
 - **Tests**: pure logic gets vitest tests next to it (`*.test.ts`). Behaviour changes in signing, timeline, translation post-processing or speech helpers need tests.
-- **Secrets** live only in `.env` (gitignored): `OPENROUTER_API_KEY`, optional `STT_MODEL`, `HF_TOKEN` for the sign pipeline. Never commit, print or log them. In production they're runtime env vars.
+- **Secrets** live only in `.env` (gitignored): `OPENROUTER_API_KEY`, optional `STT_MODEL`; `APP_PASSWORD` + `ADMIN_PASSWORD` for the password gate and admin panel (optional `SESSION_SECRET`, `TELEMETRY_FILE`); `HF_TOKEN` for the sign pipeline. Never commit, print or log them. In production they're runtime env vars.
 - **Translation prompt** (`src/features/translation/prompt.ts`): change it for general rules only, and verify with live sentences. Never write an example that says a specific word has no sign; the model keeps following it after the sign is added.
 - **Heavy commands** (installs, builds, MediaPipe runs, headless browsers) on a dev machine: cap them, e.g. `timeout 900 systemd-run --user --scope -q -p MemoryMax=3G <cmd>`. An uncapped run froze a machine once. Don't drive interactive CLI prompts with scripts; use non-interactive flags. Close headless 3D browsers before sign builds (they eat ~10 cores).
 - **Adding or fixing signs**: follow the `add-signs` skill (`.claude/skills/add-signs/SKILL.md`).
@@ -73,7 +73,7 @@ Every commit message follows [Conventional Commits](https://www.conventionalcomm
 ```
 
 - **Types**: `feat` (user-visible feature), `fix` (bug fix), `docs`, `refactor` (no behaviour change), `perf`, `test`, `build` (dependencies, Dockerfile, bundling), `ci`, `chore` (tooling, housekeeping), `style` (formatting only), `revert`.
-- **Scopes** (optional, use the area touched): `signs` (sign library / pipeline), `avatar`, `translation`, `speech`, `conversation`, `docker`, `deps`.
+- **Scopes** (optional, use the area touched): `signs` (sign library / pipeline), `avatar`, `translation`, `speech`, `conversation`, `auth`, `admin`, `telemetry`, `docker`, `deps`.
 - Summary ≤ 72 characters. Breaking changes: `feat(translation)!: ...` plus a `BREAKING CHANGE:` footer.
 - One logical change per commit; generated sign files go in the same commit as the `vocabulary.json` change that produced them.
 

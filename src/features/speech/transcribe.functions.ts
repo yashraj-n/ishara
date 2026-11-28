@@ -1,6 +1,10 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
+import { ensureSessionId } from "@/features/auth/auth.server.ts";
+import { requireUser } from "@/features/auth/middleware.ts";
+import { recordEvent } from "@/features/telemetry/collect.server.ts";
+
 import { transcribeWav } from "./transcribe.server.ts";
 import { MAX_AUDIO_SECONDS, TARGET_SAMPLE_RATE } from "./worklet-protocol.ts";
 
@@ -14,7 +18,13 @@ export const transcribeInputSchema = z.object({
 
 /** Speech (any language) -> text, via OpenRouter. The API key stays on the server. */
 export const transcribeSpeech = createServerFn({ method: "POST" })
+  .middleware([requireUser])
   .validator(transcribeInputSchema)
-  .handler(async ({ data }): Promise<{ readonly text: string }> => ({
-    text: await transcribeWav(data.wavBase64),
-  }));
+  .handler(async ({ data }): Promise<{ readonly text: string }> => {
+    const sessionId = ensureSessionId();
+    const text = await transcribeWav(data.wavBase64);
+
+    recordEvent(sessionId, { at: Date.now(), type: "transcribe", detail: text });
+
+    return { text };
+  });

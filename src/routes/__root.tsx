@@ -1,10 +1,27 @@
 import { TanStackDevtools } from "@tanstack/react-devtools";
-import { HeadContent, Scripts, createRootRoute } from "@tanstack/react-router";
+import { HeadContent, Scripts, createRootRoute, redirect } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
+
+import { checkAccess } from "@/features/auth/auth.functions.ts";
 
 import appCss from "../styles.css?url";
 
 export const Route = createRootRoute({
+  // Runs on every navigation: records the visit (telemetry) and gates the app behind the password.
+  beforeLoad: async ({ location }) => {
+    const path = location.pathname;
+    const state = await checkAccess({ data: { path } });
+
+    // /login is always reachable; /admin guards itself with the admin password.
+    if (path === "/login" || path.startsWith("/admin")) {
+      return;
+    }
+
+    if (!state.user) {
+      // oxlint-disable-next-line typescript/only-throw-error -- TanStack redirect is thrown by design.
+      throw redirect({ to: "/login" });
+    }
+  },
   head: () => ({
     meta: [
       {

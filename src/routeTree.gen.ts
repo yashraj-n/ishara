@@ -10,12 +10,24 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as DevSignsRouteImport } from './routes/dev.signs'
 import { Route as DevSpeechRouteImport } from './routes/dev.speech'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DevSignsRoute = DevSignsRouteImport.update({
@@ -31,30 +43,38 @@ const DevSpeechRoute = DevSpeechRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/login': typeof LoginRoute
   '/dev/signs': typeof DevSignsRoute
   '/dev/speech': typeof DevSpeechRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/login': typeof LoginRoute
   '/dev/signs': typeof DevSignsRoute
   '/dev/speech': typeof DevSpeechRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/login': typeof LoginRoute
   '/dev/signs': typeof DevSignsRoute
   '/dev/speech': typeof DevSpeechRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dev/signs' | '/dev/speech'
+  fullPaths: '/' | '/admin' | '/login' | '/dev/signs' | '/dev/speech'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dev/signs' | '/dev/speech'
-  id: '__root__' | '/' | '/dev/signs' | '/dev/speech'
+  to: '/' | '/admin' | '/login' | '/dev/signs' | '/dev/speech'
+  id: '__root__' | '/' | '/admin' | '/login' | '/dev/signs' | '/dev/speech'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
+  LoginRoute: typeof LoginRoute
   DevSignsRoute: typeof DevSignsRoute
   DevSpeechRoute: typeof DevSpeechRoute
 }
@@ -66,6 +86,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dev/signs': {
@@ -87,6 +121,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
+  LoginRoute: LoginRoute,
   DevSignsRoute: DevSignsRoute,
   DevSpeechRoute: DevSpeechRoute,
 }

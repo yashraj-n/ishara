@@ -23,6 +23,8 @@ Without keys the app still works: typed messages are translated by simple word m
 | `/`           | The conversation screen: hold to speak (or type), the avatar signs each sentence |
 | `/dev/signs`  | Plays individual signs; `?sign=hello,doctor&at=1.2` freezes a frame              |
 | `/dev/speech` | Speech and translation playground, shows raw translation JSON                    |
+| `/login`      | Password gate (only when `APP_PASSWORD` is set)                                  |
+| `/admin`      | Admin panel: live session list + per-session telemetry (needs `ADMIN_PASSWORD`)  |
 
 ## Deploy (Docker / Dokploy)
 
@@ -31,12 +33,20 @@ The [`Dockerfile`](Dockerfile) builds the app and serves it with Bun on port **6
 In Dokploy:
 
 1. Create an **Application**, source: this GitHub repo, branch `main`, build type **Dockerfile**.
-2. **Environment**: `OPENROUTER_API_KEY=...` (and optionally `STT_MODEL=...`). Secrets are read at runtime, never baked into the image.
+2. **Environment**: `OPENROUTER_API_KEY=...` (and optionally `STT_MODEL=...`). To require a password on every route set `APP_PASSWORD=...`, and for the admin panel a different `ADMIN_PASSWORD=...`. Secrets are read at runtime, never baked into the image. (To keep telemetry across redeploys, mount a volume and set `TELEMETRY_FILE` to a path on it.)
 3. **Domains**: add your domain with **container port 6002** and HTTPS on. Don't add a port mapping under Advanced → Ports.
 
 HTTPS is required in practice: browsers only allow microphone access on secure origins.
 
 Locally: `docker build -t ishara . && docker run --rm --env-file .env -p 127.0.0.1:6002:6002 ishara` (the `-p` is only for testing on your machine).
+
+## Access control & admin
+
+- Set `APP_PASSWORD` to gate the whole app: every page redirects to `/login` until the password is entered, and the translate/transcribe server functions reject unauthenticated calls. Leave it unset for an open app (handy in dev). Static assets (JS, the avatar, sign data) stay public so the login page can load.
+- Set a **different** `ADMIN_PASSWORD` to open `/admin`: a live list of sessions with each visitor's IP (the forwarded client IP behind the proxy), language, user agent and a timeline of what they did and sent (each message and how it was signed), with timestamps. Telemetry is collected silently; there is no consent banner.
+- Telemetry is kept in memory and mirrored to `TELEMETRY_FILE` (a temp file by default) so it survives a restart.
+
+> Note: messages can contain personal or medical details, and telemetry records them with the visitor's IP without notifying them. That is fine for a private, password-gated demo you run; before using it more widely, add a privacy notice and check what your local data-protection rules require.
 
 ## How it works
 
