@@ -78,7 +78,17 @@ function sttDevProxy(): Plugin {
 
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
-  plugins: [sttDevProxy(), devtools(), tailwindcss(), tanstackStart(), viteReact()],
+  plugins: [
+    sttDevProxy(),
+    // The devtools stamp a data-tsd-source prop on every JSX element; React Three Fiber tries to
+    // set it on three.js objects and throws, so leave the 3D avatar's files alone.
+    devtools({
+      injectSource: { enabled: true, ignore: { files: [/\/src\/features\/avatar\//u] } },
+    }),
+    tailwindcss(),
+    tanstackStart(),
+    viteReact(),
+  ],
 });
 
 export default config;
