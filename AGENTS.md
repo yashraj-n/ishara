@@ -32,6 +32,7 @@ bun run fix          # autofix lint + format
 bun run test         # vitest
 bun run build        # production build (dist/)
 docker build -t ishara .   # production image, serves on internal port 6002
+docker compose -f docker-compose.dev.yml up   # dev server in Docker (no local bun), port 3000
 ```
 
 CI (`.github/workflows/ci.yml`) runs `bun run check` and `bun run build` on every push to `main`.
@@ -50,6 +51,7 @@ CI (`.github/workflows/ci.yml`) runs `bun run check` and `bun run build` on ever
 | `public/signs/`              | Generated sign clips + `index.json` (do not hand-edit; built by the pipeline)                                         |
 | `scripts/sign-data/`         | Sign pipeline (`vocabulary.json` is the list of words)                                                                |
 | `serve.js`, `Dockerfile`     | Production server and image                                                                                           |
+| `docker-compose.dev.yml`     | Dev server in Docker for contributors without bun (publishes port 3000; not used by Dokploy)                          |
 
 ## Conventions
 

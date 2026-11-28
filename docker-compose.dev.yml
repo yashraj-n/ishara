@@ -1,0 +1,43 @@
+# Local development in Docker: you only need Docker (no bun, Node or Python on your machine).
+#
+#   cp .env.example .env                        # add keys; the app also runs without them
+#   docker compose -f docker-compose.dev.yml up
+#   open http://localhost:3000                  # DEV_PORT=3100 docker compose ... to change it
+#
+# The repo is mounted into the container, so edits hot-reload. Dependencies are installed into
+# a Docker volume (your own node_modules, if any, is ignored). Run other commands in the same
+# container, for example:
+#
+#   docker compose -f docker-compose.dev.yml exec app bun run check
+#   docker compose -f docker-compose.dev.yml exec app bun add some-package
+#
+# On SELinux hosts where containers are confined (Fedora/RHEL with podman, or docker with
+# --selinux-enabled), add ":z" to the ".:/app" mount if the app cannot read the files.
+#
+# Development only. Production (Dokploy) uses the Dockerfile, which does not publish a port.
+
+name: ishara-dev
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile_inline: |
+        # Keep the version in step with the Dockerfile.
+        FROM oven/bun:1.4.4
+        WORKDIR /app
+        # Owned by the image's non-root "bun" user (uid 1000) so the dependency volume mounted at
+        # node_modules is writable and files the dev server writes into the repo stay yours.
+        RUN mkdir -p node_modules && chown -R bun:bun /app
+        USER bun
+    # Installs (fast once the volume is warm), then serves on all interfaces inside the container.
+    command: sh -c "bun install --frozen-lockfile && exec bun run dev --host 0.0.0.0"
+    init: true
+    ports:
+      - "${DEV_PORT:-3000}:3000"
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+
+volumes:
+  node_modules:

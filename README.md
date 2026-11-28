@@ -16,6 +16,14 @@ cp .env.example .env   # add OPENROUTER_API_KEY (one key covers speech and trans
 bun run dev            # http://localhost:3000
 ```
 
+No bun or Node on your machine? Run the same dev server in Docker, with hot reload (dependencies go in a Docker volume):
+
+```sh
+cp .env.example .env
+docker compose -f docker-compose.dev.yml up            # http://localhost:3000 (DEV_PORT=3100 to change)
+docker compose -f docker-compose.dev.yml exec app bun run check
+```
+
 Without keys the app still works: typed messages are translated by simple word matching instead of the LLM, and the microphone shows a clear error.
 
 | Page          | What it is                                                                      |
