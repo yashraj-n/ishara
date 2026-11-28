@@ -4398,7 +4398,8 @@
   "id": "road",
   "gloss": "ROAD",
   "english": [
-   "road"
+   "road",
+   "street"
   ],
   "duration": 2.2,
   "quality": 0.236
@@ -4758,7 +4759,8 @@
   "id": "gold",
   "gloss": "GOLD",
   "english": [
-   "gold"
+   "gold",
+   "golden"
   ],
   "duration": 1.44,
   "quality": 0.056
@@ -5383,5 +5385,159 @@
   ],
   "duration": 1.72,
   "quality": 0.058
+ },
+ {
+  "id": "cat",
+  "gloss": "CAT",
+  "english": [
+   "cat",
+   "kitten"
+  ],
+  "duration": 1.97,
+  "quality": 0.008
+ },
+ {
+  "id": "sing",
+  "gloss": "SING",
+  "english": [
+   "sing",
+   "song"
+  ],
+  "duration": 1.72,
+  "quality": 0.14
+ },
+ {
+  "id": "mall",
+  "gloss": "MALL",
+  "english": [
+   "mall",
+   "shopping mall"
+  ],
+  "duration": 2.6,
+  "quality": 0.062
+ },
+ {
+  "id": "cure",
+  "gloss": "CURE",
+  "english": [
+   "cure",
+   "heal"
+  ],
+  "duration": 1.83,
+  "quality": 0.127
+ },
+ {
+  "id": "many",
+  "gloss": "MANY",
+  "english": [
+   "many",
+   "a lot",
+   "lots",
+   "plenty"
+  ],
+  "duration": 1.0,
+  "quality": 0.06
+ },
+ {
+  "id": "unlucky",
+  "gloss": "UNLUCKY",
+  "english": [
+   "unlucky",
+   "unfortunate",
+   "unfortunately",
+   "bad luck"
+  ],
+  "duration": 1.64,
+  "quality": 0.146
+ },
+ {
+  "id": "monday",
+  "gloss": "MONDAY",
+  "english": [
+   "monday"
+  ],
+  "duration": 0.83,
+  "quality": 0.14
+ },
+ {
+  "id": "tuesday",
+  "gloss": "TUESDAY",
+  "english": [
+   "tuesday"
+  ],
+  "duration": 1.84,
+  "quality": 0.054
+ },
+ {
+  "id": "wednesday",
+  "gloss": "WEDNESDAY",
+  "english": [
+   "wednesday"
+  ],
+  "duration": 2.08,
+  "quality": 0.038
+ },
+ {
+  "id": "thursday",
+  "gloss": "THURSDAY",
+  "english": [
+   "thursday"
+  ],
+  "duration": 0.73,
+  "quality": 0.091
+ },
+ {
+  "id": "friday",
+  "gloss": "FRIDAY",
+  "english": [
+   "friday"
+  ],
+  "duration": 1.17,
+  "quality": 0.057
+ },
+ {
+  "id": "saturday",
+  "gloss": "SATURDAY",
+  "english": [
+   "saturday"
+  ],
+  "duration": 1.92,
+  "quality": 0.094
+ },
+ {
+  "id": "sunday",
+  "gloss": "SUNDAY",
+  "english": [
+   "sunday"
+  ],
+  "duration": 1.1,
+  "quality": 0.242
+ },
+ {
+  "id": "knee",
+  "gloss": "KNEE",
+  "english": [
+   "knee"
+  ],
+  "duration": 2.37,
+  "quality": 0.211
+ },
+ {
+  "id": "hair",
+  "gloss": "HAIR",
+  "english": [
+   "hair"
+  ],
+  "duration": 1.96,
+  "quality": 0.082
+ },
+ {
+  "id": "computer",
+  "gloss": "COMPUTER",
+  "english": [
+   "computer"
+  ],
+  "duration": 2.2,
+  "quality": 0.091
  }
 ]
