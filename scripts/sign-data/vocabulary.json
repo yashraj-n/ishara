@@ -3110,7 +3110,7 @@
     "id": "road",
     "word": "road",
     "gloss": "ROAD",
-    "english": ["road"],
+    "english": ["road", "street"],
     "source": "cislr"
   },
   {
@@ -3390,7 +3390,7 @@
     "id": "gold",
     "word": "gold",
     "gloss": "GOLD",
-    "english": ["gold"],
+    "english": ["gold", "golden"],
     "source": "cislr"
   },
   {
@@ -3874,6 +3874,118 @@
     "word": "election",
     "gloss": "ELECTION",
     "english": ["election"],
+    "source": "cislr"
+  },
+  {
+    "id": "cat",
+    "word": "cat",
+    "gloss": "CAT",
+    "english": ["cat", "kitten"],
+    "source": "cislr"
+  },
+  {
+    "id": "sing",
+    "word": "sing",
+    "gloss": "SING",
+    "english": ["sing", "song"],
+    "source": "cislr"
+  },
+  {
+    "id": "mall",
+    "word": "mall",
+    "gloss": "MALL",
+    "english": ["mall", "shopping mall"],
+    "source": "cislr"
+  },
+  {
+    "id": "cure",
+    "word": "cure",
+    "gloss": "CURE",
+    "english": ["cure", "heal"],
+    "source": "cislr"
+  },
+  {
+    "id": "many",
+    "word": "a lot",
+    "gloss": "MANY",
+    "english": ["many", "a lot", "lots", "plenty"],
+    "source": "cislr"
+  },
+  {
+    "id": "unlucky",
+    "word": "unlucky",
+    "gloss": "UNLUCKY",
+    "english": ["unlucky", "unfortunate", "unfortunately", "bad luck"],
+    "source": "cislr"
+  },
+  {
+    "id": "monday",
+    "word": "monday",
+    "gloss": "MONDAY",
+    "english": ["monday"],
+    "source": "cislr"
+  },
+  {
+    "id": "tuesday",
+    "word": "tuesday",
+    "gloss": "TUESDAY",
+    "english": ["tuesday"],
+    "source": "cislr"
+  },
+  {
+    "id": "wednesday",
+    "word": "wednesday",
+    "gloss": "WEDNESDAY",
+    "english": ["wednesday"],
+    "source": "cislr"
+  },
+  {
+    "id": "thursday",
+    "word": "thursday",
+    "gloss": "THURSDAY",
+    "english": ["thursday"],
+    "source": "cislr"
+  },
+  {
+    "id": "friday",
+    "word": "friday",
+    "gloss": "FRIDAY",
+    "english": ["friday"],
+    "source": "cislr"
+  },
+  {
+    "id": "saturday",
+    "word": "saturday",
+    "gloss": "SATURDAY",
+    "english": ["saturday"],
+    "source": "cislr"
+  },
+  {
+    "id": "sunday",
+    "word": "sunday",
+    "gloss": "SUNDAY",
+    "english": ["sunday"],
+    "source": "cislr"
+  },
+  {
+    "id": "knee",
+    "word": "knee",
+    "gloss": "KNEE",
+    "english": ["knee"],
+    "source": "cislr"
+  },
+  {
+    "id": "hair",
+    "word": "hair",
+    "gloss": "HAIR",
+    "english": ["hair"],
+    "source": "cislr"
+  },
+  {
+    "id": "computer",
+    "word": "computer",
+    "gloss": "COMPUTER",
+    "english": ["computer"],
     "source": "cislr"
   }
 ]
