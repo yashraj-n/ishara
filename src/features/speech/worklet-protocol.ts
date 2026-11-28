@@ -1,7 +1,9 @@
 /** Speech-to-text works on 16 kHz mono 16-bit PCM. */
 export const TARGET_SAMPLE_RATE = 16_000;
-/** The worklet hands audio to the main thread in one-second packets. */
+/** The worklet hands audio to the main thread in one-second packets (batch transcription). */
 export const PACKET_SAMPLES = 16_000;
+/** Streaming frame: ~100 ms, under Sarvam's 500 ms per-frame cap, for low-latency live transcription. */
+export const STREAM_FRAME_SAMPLES = 1600;
 export const PACKET_SECONDS = PACKET_SAMPLES / TARGET_SAMPLE_RATE;
 /** Level meter / silence detection frame. */
 export const LEVEL_FRAME_SAMPLES = 800;

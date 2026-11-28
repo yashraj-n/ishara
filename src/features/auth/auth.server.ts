@@ -1,6 +1,16 @@
-import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { randomBytes } from "node:crypto";
 
 import { deleteCookie, getCookie, setCookie } from "@tanstack/react-start/server";
+
+import {
+  ADMIN_COOKIE,
+  MAX_AGE_SECONDS,
+  USER_COOKIE,
+  authEnabled,
+  constantEquals,
+  makeToken,
+  verifyToken,
+} from "../../../server/session-token.ts";
 
 /**
  * Password gate and signed session cookies. One shared app password (`APP_PASSWORD`) opens every
@@ -8,80 +18,15 @@ import { deleteCookie, getCookie, setCookie } from "@tanstack/react-start/server
  * is open (handy for local dev); the admin panel always needs `ADMIN_PASSWORD`.
  */
 export const SID_COOKIE = "ishara_sid";
-const USER_COOKIE = "ishara_app";
-const ADMIN_COOKIE = "ishara_admin";
-const MAX_AGE_SECONDS = 60 * 60 * 24 * 7;
-
-type Role = "user" | "admin";
 
 function env(name: string): string {
   return process.env[name]?.trim() ?? "";
 }
 
-export function authEnabled(): boolean {
-  return env("APP_PASSWORD") !== "";
-}
+export { authEnabled };
 
 export function adminEnabled(): boolean {
   return env("ADMIN_PASSWORD") !== "";
-}
-
-function secret(): string {
-  return env("SESSION_SECRET") || `${env("APP_PASSWORD")}:${env("ADMIN_PASSWORD")}:ishara-session`;
-}
-
-function sign(payload: string): Buffer {
-  return createHmac("sha256", secret()).update(payload).digest();
-}
-
-function constantEquals(a: string, b: string): boolean {
-  const left = Buffer.from(a);
-  const right = Buffer.from(b);
-
-  return left.length === right.length && timingSafeEqual(left, right);
-}
-
-function makeToken(role: Role): string {
-  const payload = `${role}.${Date.now()}`;
-
-  return `${Buffer.from(payload).toString("base64url")}.${sign(payload).toString("base64url")}`;
-}
-
-function verifyToken(token: string | undefined, role: Role): boolean {
-  if (token === undefined) {
-    return false;
-  }
-
-  const [encodedPayload, encodedSignature] = token.split(".");
-
-  if (encodedPayload === undefined || encodedSignature === undefined) {
-    return false;
-  }
-
-  let payload: string;
-  let signature: Buffer;
-
-  try {
-    payload = Buffer.from(encodedPayload, "base64url").toString();
-    signature = Buffer.from(encodedSignature, "base64url");
-  } catch {
-    return false;
-  }
-
-  const [tokenRole, issuedAt] = payload.split(".");
-  const issued = Number(issuedAt);
-
-  if (
-    tokenRole !== role ||
-    !Number.isFinite(issued) ||
-    Date.now() - issued > MAX_AGE_SECONDS * 1000
-  ) {
-    return false;
-  }
-
-  const expected = sign(payload);
-
-  return signature.length === expected.length && timingSafeEqual(signature, expected);
 }
 
 function cookieOptions() {

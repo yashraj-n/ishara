@@ -1,7 +1,8 @@
 # Speak to sign: TanStack Start app served by Bun on port 6002.
 # The port is only used inside the container network: put Dokploy's domain (Traefik) in front
 # of it instead of publishing it. Configure OPENROUTER_API_KEY (and optionally STT_MODEL), and the
-# password gate APP_PASSWORD / ADMIN_PASSWORD, as runtime environment variables; no secrets are
+# password gate APP_PASSWORD / ADMIN_PASSWORD, and SARVAM_API_KEY (realtime speech), as runtime
+# environment variables; no secrets are
 # baked into the image. Set TELEMETRY_FILE to a mounted volume path to keep telemetry across deploys.
 
 ARG BUN_VERSION=1.4.4
@@ -29,6 +30,7 @@ COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile --production --ignore-scripts && rm -rf /root/.bun/install/cache
 COPY --from=build /app/dist ./dist
 COPY serve.js ./
+COPY server ./server
 USER bun
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
   CMD ["bun", "-e", "fetch('http://127.0.0.1:' + (process.env.PORT ?? 6002) + '/signs/index.json').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]

@@ -3,6 +3,8 @@ import type { PlaybackRequest } from "@/features/avatar/SignAvatar.tsx";
 export interface QueuedSentence {
   readonly utteranceId: number;
   readonly request: PlaybackRequest;
+  /** What is being signed, shown as the caption while it plays. */
+  readonly caption: string;
 }
 
 export interface SignQueueState {

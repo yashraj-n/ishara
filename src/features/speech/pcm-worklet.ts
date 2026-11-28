@@ -18,22 +18,29 @@ import {
 
 // AudioWorkletGlobalScope members, which TypeScript's DOM lib does not declare.
 declare const sampleRate: number;
+
+interface PcmProcessorOptions {
+  readonly processorOptions?: { readonly frameSamples?: number };
+}
+
 declare abstract class AudioWorkletProcessor {
+  constructor(options?: PcmProcessorOptions);
   readonly port: MessagePort;
 }
 declare function registerProcessor(
   name: string,
-  processorCtor: new () => AudioWorkletProcessor,
+  processorCtor: new (options?: PcmProcessorOptions) => AudioWorkletProcessor,
 ): void;
 
 class PcmProcessor extends AudioWorkletProcessor {
   private readonly resampler = createResampler(sampleRate, TARGET_SAMPLE_RATE);
-  private readonly chunker = createChunker(PACKET_SAMPLES);
+  private readonly chunker: ReturnType<typeof createChunker>;
   private readonly levelFrame = new Float32Array(LEVEL_FRAME_SAMPLES);
   private levelFilled = 0;
 
-  constructor() {
-    super();
+  constructor(options?: PcmProcessorOptions) {
+    super(options);
+    this.chunker = createChunker(options?.processorOptions?.frameSamples ?? PACKET_SAMPLES);
     this.port.addEventListener("message", (event: MessageEvent<unknown>) => {
       if (isFlushRequest(event.data)) {
         const samples = this.chunker.flush();

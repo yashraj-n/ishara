@@ -9,6 +9,7 @@ import { EMPTY_QUEUE, signQueueReducer } from "./sign-queue.ts";
 const sentence = (utteranceId: number): QueuedSentence => ({
   utteranceId,
   request: { id: utteranceId * 10, timeline: buildTimeline([], REST_POSE, { transition: 0.3 }) },
+  caption: `sentence ${utteranceId}`,
 });
 
 describe("signQueueReducer", () => {

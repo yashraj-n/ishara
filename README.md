@@ -18,13 +18,13 @@ bun run dev            # http://localhost:3000
 
 Without keys the app still works: typed messages are translated by simple word matching instead of the LLM, and the microphone shows a clear error.
 
-| Page          | What it is                                                                       |
-| ------------- | -------------------------------------------------------------------------------- |
-| `/`           | The conversation screen: hold to speak (or type), the avatar signs each sentence |
-| `/dev/signs`  | Plays individual signs; `?sign=hello,doctor&at=1.2` freezes a frame              |
-| `/dev/speech` | Speech and translation playground, shows raw translation JSON                    |
-| `/login`      | Password gate (only when `APP_PASSWORD` is set)                                  |
-| `/admin`      | Admin panel: live session list + per-session telemetry (needs `ADMIN_PASSWORD`)  |
+| Page          | What it is                                                                      |
+| ------------- | ------------------------------------------------------------------------------- |
+| `/`           | The conversation screen: tap to talk (or type), the avatar signs as you speak   |
+| `/dev/signs`  | Plays individual signs; `?sign=hello,doctor&at=1.2` freezes a frame             |
+| `/dev/speech` | Speech and translation playground, shows raw translation JSON                   |
+| `/login`      | Password gate (only when `APP_PASSWORD` is set)                                 |
+| `/admin`      | Admin panel: live session list + per-session telemetry (needs `ADMIN_PASSWORD`) |
 
 ## Deploy (Docker / Dokploy)
 
@@ -33,7 +33,7 @@ The [`Dockerfile`](Dockerfile) builds the app and serves it with Bun on port **6
 In Dokploy:
 
 1. Create an **Application**, source: this GitHub repo, branch `main`, build type **Dockerfile**.
-2. **Environment**: `OPENROUTER_API_KEY=...` (and optionally `STT_MODEL=...`). To require a password on every route set `APP_PASSWORD=...`, and for the admin panel a different `ADMIN_PASSWORD=...`. Secrets are read at runtime, never baked into the image. (To keep telemetry across redeploys, mount a volume and set `TELEMETRY_FILE` to a path on it.)
+2. **Environment**: `OPENROUTER_API_KEY=...` (and optionally `SARVAM_API_KEY=...` for realtime speech, `STT_MODEL=...`). To require a password on every route set `APP_PASSWORD=...`, and for the admin panel a different `ADMIN_PASSWORD=...`. Secrets are read at runtime, never baked into the image. (To keep telemetry across redeploys, mount a volume and set `TELEMETRY_FILE` to a path on it.)
 3. **Domains**: add your domain with **container port 6002** and HTTPS on. Don't add a port mapping under Advanced → Ports.
 
 HTTPS is required in practice: browsers only allow microphone access on secure origins.
@@ -50,7 +50,7 @@ Locally: `docker build -t ishara . && docker run --rm --env-file .env -p 127.0.0
 
 ## How it works
 
-- **Speech to text** (`src/features/speech/`): the browser records each utterance as 16 kHz PCM in an AudioWorklet (hold to talk, or it stops on a pause), wraps it as WAV and sends it to a server function, which calls OpenRouter's `/audio/transcriptions` endpoint (`elevenlabs/scribe-v2` by default, 90+ languages, auto-detected; set `STT_MODEL` to change it). The API key never reaches the browser.
+- **Speech to text** (`src/features/speech/`): when `SARVAM_API_KEY` is set, the browser streams 16 kHz PCM (AudioWorklet) over a WebSocket to a server relay (`server/stt-relay.ts`, which adds the key) that proxies to **Sarvam's realtime API** — auto-detecting 22 Indian languages and code-mixing, with live partial transcripts and a final per sentence. Every few settled words of the live transcript (`src/features/conversation/live-chunker.ts`) go to the LLM translator right away, so the avatar signs **as you speak** in any language, about a second behind; pieces translate in parallel but sign in spoken order. The relay sits behind the same password gate as the pages. Without a Sarvam key it falls back to batch transcription via OpenRouter's `/audio/transcriptions` (`elevenlabs/scribe-v2`, `STT_MODEL` to change). The key never reaches the browser.
 - **Text to ISL order** (`src/features/translation/`): a server function asks `deepseek/deepseek-v4.1-flash` on OpenRouter for structured JSON: sign ids from our lexicon in ISL grammar (time first, subject-object-verb, question words last, negation after the verb), fingerspelling for anything else, and question/negation markers. Output is validated; unknown ids fall back to fingerspelling.
 - **Signs** (`public/signs/`, built by `scripts/sign-data/`): MediaPipe Holistic tracks the signer's body, hands and face in ISL videos from INCLUDE and the ISLRTC dictionary (via CISLR). Clips store the tracked 3D points, so they work with any avatar; arms that take no part in a sign stay at rest.
 - **Retargeting** (`src/features/signing/retarget/`): in the browser, each frame's points become joint rotations for the loaded avatar: arms with the elbow bending in its natural plane, full palm orientation, every finger joint, and head movement.

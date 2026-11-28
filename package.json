@@ -37,6 +37,7 @@
     "runeicons-react": "^0.1.1",
     "tailwindcss": "^4.1.18",
     "three": "0.187.0",
+    "ws": "^8.23.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -46,6 +47,7 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@types/three": "0.187.0",
+    "@types/ws": "^8.18.2",
     "@vitejs/plugin-react": "^6.0.1",
     "oxfmt": "0.80.0",
     "oxlint": "1.95.0",

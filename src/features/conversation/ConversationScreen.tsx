@@ -1,6 +1,6 @@
 import { cn } from "cn";
 import { RotateCcw } from "lucide-react";
-import { Suspense, lazy, useCallback, useReducer, useRef, useState } from "react";
+import { Suspense, lazy, useCallback, useMemo, useReducer, useRef, useState } from "react";
 
 import { Button } from "@/components/ui/button.tsx";
 import { createPlaybackRequest } from "@/features/avatar/playback.ts";
@@ -9,9 +9,11 @@ import type { SignEntry, SignLibrary } from "@/features/signing/library.ts";
 import { createSignLibrary } from "@/features/signing/library.ts";
 import type { RestRig } from "@/features/signing/retarget/rig.ts";
 import { translateToSigns } from "@/features/translation/translate.functions.ts";
-import type { SignToken, Translation } from "@/features/translation/types.ts";
+import type { SignLexiconEntry, SignToken, Translation } from "@/features/translation/types.ts";
 
 import { composeUtterance } from "./compose.ts";
+import type { LiveChunker } from "./live-chunker.ts";
+import { createLiveChunker } from "./live-chunker.ts";
 import { EMPTY_QUEUE, signQueueReducer } from "./sign-queue.ts";
 import type { UtteranceOrigin } from "./TalkPanel.tsx";
 import { TalkPanel } from "./TalkPanel.tsx";
@@ -21,19 +23,36 @@ const SignStage = lazy(() => import("@/features/avatar/SignStage.tsx"));
 const AVATAR_URL = "/avatars/sample.vrm";
 const SPEEDS = [0.75, 1, 1.25, 1.5, 1.75, 2, 3] as const;
 
-type Utterance = {
+/** One translated piece of an utterance (a typed message, or a few words of live speech). */
+interface SignedPart {
+  readonly translation: Translation;
+  readonly clips: ReadonlyArray<SignClip>;
+}
+
+interface Utterance {
   readonly id: number;
+  /** The live transcript while it is being spoken, then the final text. */
   readonly text: string;
   readonly origin: UtteranceOrigin;
-} & (
-  | { readonly state: "translating" }
-  | {
-      readonly state: "ready";
-      readonly translation: Translation;
-      readonly clips: ReadonlyArray<SignClip>;
-    }
-  | { readonly state: "failed"; readonly error: string }
-);
+  /** Still being spoken. */
+  readonly live: boolean;
+  /** Pieces sent for translation that have not come back yet. */
+  readonly pending: number;
+  /** Translated pieces, in the order they were spoken. */
+  readonly parts: ReadonlyArray<SignedPart>;
+  readonly error: string | null;
+}
+
+interface LiveSpeech {
+  readonly utteranceId: number;
+  readonly chunker: LiveChunker;
+}
+
+function englishOf(parts: ReadonlyArray<SignedPart>): string {
+  return parts
+    .flatMap((part) => (part.translation.english === "" ? [] : [part.translation.english]))
+    .join(" ");
+}
 
 function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
@@ -84,13 +103,21 @@ export default function ConversationScreen() {
   const [speed, setSpeed] = useState<number>(1);
   const [loadError, setLoadError] = useState<string | null>(null);
   const nextId = useRef(0);
+  const liveSpeech = useRef<LiveSpeech | null>(null);
+  // Pieces translate in parallel; this chain makes them sign in the order they were spoken.
+  const signingOrder = useRef<Promise<void>>(Promise.resolve());
 
   const glossById: ReadonlyMap<string, string> = new Map(
     signs.map((sign) => [sign.id, sign.gloss]),
   );
-  const playing = utterances.find((item) => item.id === queue.current?.utteranceId);
-  const lastReady = utterances.find((item) => item.state === "ready");
-  const usingFallback = lastReady?.state === "ready" && lastReady.translation.source === "fallback";
+  const lexicon = useMemo(
+    (): ReadonlyArray<SignLexiconEntry> =>
+      signs.map(({ id, gloss: signGloss, english }) => ({ id, gloss: signGloss, english })),
+    [signs],
+  );
+  const lastTranslated = utterances.find((item) => item.parts.length > 0)?.parts.at(-1);
+  const usingFallback = lastTranslated?.translation.source === "fallback";
+  const liveText = utterances.find((item) => item.live)?.text ?? null;
 
   const handleRigReady = useCallback((rig: RestRig) => {
     const signLibrary = createSignLibrary(rig);
@@ -105,58 +132,150 @@ export default function ConversationScreen() {
     dispatch({ type: "finished", requestId });
   }, []);
 
-  const addUtterance = useCallback(
-    (text: string, origin: UtteranceOrigin) => {
+  const updateUtterance = useCallback((id: number, change: (item: Utterance) => Utterance) => {
+    setUtterances((list) => list.map((item) => (item.id === id ? change(item) : item)));
+  }, []);
+
+  const createUtterance = useCallback(
+    (text: string, origin: UtteranceOrigin, live: boolean): number => {
+      nextId.current += 1;
+      const id = nextId.current;
+
+      setUtterances((list) => [
+        { id, text, origin, live, pending: 0, parts: [], error: null },
+        ...list,
+      ]);
+
+      return id;
+    },
+    [],
+  );
+
+  /** Translates a piece (any language) with the LLM and queues its signs behind earlier pieces. */
+  const signPiece = useCallback(
+    (utteranceId: number, text: string) => {
       if (library === null) {
         return;
       }
 
-      nextId.current += 1;
-      const id = nextId.current;
-      const settle = (next: Utterance) => {
-        setUtterances((list) => list.map((item) => (item.id === id ? next : item)));
-      };
+      updateUtterance(utteranceId, (item) => ({ ...item, pending: item.pending + 1 }));
 
-      setUtterances((list) => [{ id, text, origin, state: "translating" }, ...list]);
+      const translated = translateToSigns({ data: { text, lexicon } }).then(
+        async (translation): Promise<SignedPart> => ({
+          translation,
+          clips: await composeUtterance(translation, library),
+        }),
+      );
 
-      const lexicon = signs.map(({ id: signId, gloss: signGloss, english }) => ({
-        id: signId,
-        gloss: signGloss,
-        english,
-      }));
+      signingOrder.current = signingOrder.current.then(() =>
+        translated.then(
+          (part) => {
+            updateUtterance(utteranceId, (item) => ({
+              ...item,
+              pending: item.pending - 1,
+              parts: [...item.parts, part],
+            }));
 
-      translateToSigns({ data: { text, lexicon } })
-        .then(async (translation) => {
-          const clips = await composeUtterance(translation, library);
-
-          settle({ id, text, origin, state: "ready", translation, clips });
-          dispatch({
-            type: "enqueue",
-            sentence: { utteranceId: id, request: createPlaybackRequest(clips) },
-          });
-        })
-        .catch((error: unknown) => {
-          settle({ id, text, origin, state: "failed", error: errorMessage(error) });
-        });
+            if (part.clips.length > 0) {
+              dispatch({
+                type: "enqueue",
+                sentence: {
+                  utteranceId,
+                  request: createPlaybackRequest(part.clips),
+                  caption: part.translation.english === "" ? text : part.translation.english,
+                },
+              });
+            }
+          },
+          (error: unknown) => {
+            updateUtterance(utteranceId, (item) => ({
+              ...item,
+              pending: item.pending - 1,
+              error: errorMessage(error),
+            }));
+          },
+        ),
+      );
     },
-    [library, signs],
+    [library, lexicon, updateUtterance],
+  );
+
+  /** Live transcript of the sentence being spoken: sign each settled chunk right away. */
+  const handlePartial = useCallback(
+    (text: string) => {
+      const transcript = text.trim();
+
+      if (transcript === "" || library === null) {
+        return;
+      }
+
+      let live = liveSpeech.current;
+
+      if (live === null) {
+        live = {
+          utteranceId: createUtterance(transcript, "speech", true),
+          chunker: createLiveChunker(),
+        };
+        liveSpeech.current = live;
+      } else {
+        updateUtterance(live.utteranceId, (item) => ({ ...item, text: transcript }));
+      }
+
+      for (const chunk of live.chunker.push(transcript, Date.now())) {
+        signPiece(live.utteranceId, chunk);
+      }
+    },
+    [library, createUtterance, updateUtterance, signPiece],
+  );
+
+  /** The spoken sentence is complete: sign whatever was not signed live yet. */
+  const handleSpeechFinal = useCallback(
+    (text: string) => {
+      const live = liveSpeech.current;
+
+      liveSpeech.current = null;
+
+      if (live === null) {
+        // No live transcript (batch transcription): sign the whole sentence at once.
+        signPiece(createUtterance(text, "speech", false), text);
+
+        return;
+      }
+
+      updateUtterance(live.utteranceId, (item) => ({ ...item, text, live: false }));
+
+      const rest = live.chunker.finish(text);
+
+      if (rest !== null) {
+        signPiece(live.utteranceId, rest);
+      }
+    },
+    [createUtterance, updateUtterance, signPiece],
+  );
+
+  const handleTyped = useCallback(
+    (text: string) => {
+      signPiece(createUtterance(text, "typed", false), text);
+    },
+    [createUtterance, signPiece],
   );
 
   const replay = (utterance: Utterance) => {
-    if (utterance.state === "ready") {
+    const clips = utterance.parts.flatMap((part) => part.clips);
+
+    if (clips.length > 0) {
       dispatch({
         type: "playNow",
-        sentence: { utteranceId: utterance.id, request: createPlaybackRequest(utterance.clips) },
+        sentence: {
+          utteranceId: utterance.id,
+          request: createPlaybackRequest(clips),
+          caption: englishOf(utterance.parts) || utterance.text,
+        },
       });
     }
   };
 
-  const caption =
-    playing === undefined
-      ? null
-      : playing.state === "ready" && playing.translation.english !== ""
-        ? playing.translation.english
-        : playing.text;
+  const caption = queue.current?.caption ?? null;
 
   return (
     <div className="mx-auto grid min-h-screen max-w-6xl gap-6 px-4 py-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-10 lg:py-10">
@@ -198,6 +317,11 @@ export default function ConversationScreen() {
             </span>
           )}
         </p>
+        {liveText === null ? null : (
+          <p className="mx-auto -mt-2 max-w-md text-center text-sm text-muted-foreground">
+            {liveText}
+          </p>
+        )}
 
         <div
           className="mx-auto flex flex-wrap items-center justify-center gap-1 rounded-lg border p-1"
@@ -232,7 +356,12 @@ export default function ConversationScreen() {
           </p>
         </header>
 
-        <TalkPanel disabled={library === null} onUtterance={addUtterance} />
+        <TalkPanel
+          disabled={library === null}
+          onPartial={handlePartial}
+          onSpeechFinal={handleSpeechFinal}
+          onTyped={handleTyped}
+        />
 
         {usingFallback ? (
           <p className="rounded-lg bg-muted px-3 py-2 text-xs text-muted-foreground">
@@ -245,48 +374,52 @@ export default function ConversationScreen() {
           aria-label="Conversation"
           className="-mx-1 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-1 pb-4"
         >
-          {utterances.map((utterance) => (
-            <li
-              key={utterance.id}
-              className={cn(
-                "flex flex-col gap-2 rounded-xl border p-3",
-                utterance.id === queue.current?.utteranceId && "border-primary",
-              )}
-            >
-              <div className="flex items-start justify-between gap-2">
-                <p className="text-sm">{utterance.text}</p>
-                {utterance.state === "ready" ? (
-                  <Button
-                    size="icon-sm"
-                    variant="ghost"
-                    aria-label="Sign again"
-                    onClick={() => {
-                      replay(utterance);
-                    }}
-                  >
-                    <RotateCcw />
-                  </Button>
-                ) : null}
-              </div>
-              {utterance.state === "translating" ? (
-                <p className="text-xs text-muted-foreground">Translating…</p>
-              ) : null}
-              {utterance.state === "failed" ? (
-                <p className="text-xs text-destructive">{utterance.error}</p>
-              ) : null}
-              {utterance.state === "ready" ? (
-                <>
-                  {utterance.translation.english !== "" &&
-                  utterance.translation.english.toLowerCase() !== utterance.text.toLowerCase() ? (
-                    <p className="text-xs text-muted-foreground">
-                      “{utterance.translation.english}”
-                    </p>
+          {utterances.map((utterance) => {
+            const english = englishOf(utterance.parts);
+            const tokens = utterance.parts.flatMap((part) => part.translation.tokens);
+
+            return (
+              <li
+                key={utterance.id}
+                className={cn(
+                  "flex flex-col gap-2 rounded-xl border p-3",
+                  utterance.id === queue.current?.utteranceId && "border-primary",
+                )}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <p className={cn("text-sm", utterance.live && "text-muted-foreground")}>
+                    {utterance.text}
+                  </p>
+                  {!utterance.live && utterance.pending === 0 && tokens.length > 0 ? (
+                    <Button
+                      size="icon-sm"
+                      variant="ghost"
+                      aria-label="Sign again"
+                      onClick={() => {
+                        replay(utterance);
+                      }}
+                    >
+                      <RotateCcw />
+                    </Button>
                   ) : null}
-                  <TokenChips tokens={utterance.translation.tokens} glossById={glossById} />
-                </>
-              ) : null}
-            </li>
-          ))}
+                </div>
+                {utterance.live || utterance.pending > 0 ? (
+                  <p className="text-xs text-muted-foreground">
+                    {utterance.live ? "Listening, signing as you speak…" : "Translating…"}
+                  </p>
+                ) : null}
+                {utterance.error === null ? null : (
+                  <p className="text-xs text-destructive">{utterance.error}</p>
+                )}
+                {english !== "" && english.toLowerCase() !== utterance.text.toLowerCase() ? (
+                  <p className="text-xs text-muted-foreground">“{english}”</p>
+                ) : null}
+                {tokens.length > 0 || (!utterance.live && utterance.pending === 0) ? (
+                  <TokenChips tokens={tokens} glossById={glossById} />
+                ) : null}
+              </li>
+            );
+          })}
         </ol>
       </aside>
     </div>
