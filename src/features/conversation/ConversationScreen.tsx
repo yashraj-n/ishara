@@ -19,7 +19,7 @@ import { TalkPanel } from "./TalkPanel.tsx";
 const SignStage = lazy(() => import("@/features/avatar/SignStage.tsx"));
 
 const AVATAR_URL = "/avatars/sample.vrm";
-const SPEEDS = [0.75, 1, 1.25] as const;
+const SPEEDS = [0.75, 1, 1.25, 1.5, 1.75, 2, 3] as const;
 
 type Utterance = {
   readonly id: number;
@@ -200,7 +200,7 @@ export default function ConversationScreen() {
         </p>
 
         <div
-          className="mx-auto flex items-center gap-1 rounded-lg border p-1"
+          className="mx-auto flex flex-wrap items-center justify-center gap-1 rounded-lg border p-1"
           role="group"
           aria-label="Signing speed"
         >
