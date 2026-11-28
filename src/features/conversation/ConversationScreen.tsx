@@ -1,27 +1,45 @@
 import { cn } from "cn";
 import { RotateCcw } from "lucide-react";
-import { Suspense, lazy, useCallback, useMemo, useReducer, useRef, useState } from "react";
+import type { ReactNode } from "react";
+import {
+  Suspense,
+  lazy,
+  useCallback,
+  useEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+} from "react";
+import { createPortal } from "react-dom";
 
 import { Button } from "@/components/ui/button.tsx";
 import { createPlaybackRequest } from "@/features/avatar/playback.ts";
+import { openFloatingWindow } from "@/features/meeting/floating-window.ts";
+import { meetingModeSupported } from "@/features/meeting/tab-audio.ts";
 import type { SignClip } from "@/features/signing/clip.ts";
 import type { SignEntry, SignLibrary } from "@/features/signing/library.ts";
 import { createSignLibrary } from "@/features/signing/library.ts";
 import type { RestRig } from "@/features/signing/retarget/rig.ts";
+import { useLiveDictation } from "@/features/speech/useLiveDictation.ts";
 import { translateToSigns } from "@/features/translation/translate.functions.ts";
 import type { SignLexiconEntry, SignToken, Translation } from "@/features/translation/types.ts";
 
 import { composeUtterance } from "./compose.ts";
+import { createLevelSignal } from "./level-signal.ts";
 import type { LiveChunker } from "./live-chunker.ts";
 import { createLiveChunker } from "./live-chunker.ts";
-import { EMPTY_QUEUE, signQueueReducer } from "./sign-queue.ts";
-import type { UtteranceOrigin } from "./TalkPanel.tsx";
+import { EMPTY_QUEUE, catchUpRate, signQueueReducer } from "./sign-queue.ts";
+import type { MeetingControls, UtteranceOrigin } from "./TalkPanel.tsx";
 import { TalkPanel } from "./TalkPanel.tsx";
 
 const SignStage = lazy(() => import("@/features/avatar/SignStage.tsx"));
 
 const AVATAR_URL = "/avatars/sample.vrm";
 const SPEEDS = [0.75, 1, 1.25, 1.5, 1.75, 2, 3] as const;
+/** Initial size of the floating avatar window in Meeting mode (the person can resize it). */
+const FLOATING_WIDTH = 320;
+const FLOATING_HEIGHT = 440;
 
 /** One translated piece of an utterance (a typed message, or a few words of live speech). */
 interface SignedPart {
@@ -94,6 +112,46 @@ function TokenChips({
   );
 }
 
+function GlossLabel({ gloss }: { readonly gloss: string | null }) {
+  return (
+    <p
+      aria-hidden="true"
+      className={cn(
+        "absolute inset-x-0 bottom-4 mx-auto w-fit rounded-lg bg-background/90 px-3 py-1 text-lg font-semibold tracking-wide shadow-sm transition-opacity",
+        gloss === null ? "opacity-0" : "opacity-100",
+      )}
+    >
+      {gloss}
+    </p>
+  );
+}
+
+/** The always-on-top window Meeting mode shows over the meeting: avatar plus caption. */
+function FloatingAvatar({
+  stage,
+  gloss,
+  caption,
+}: {
+  readonly stage: ReactNode;
+  readonly gloss: string | null;
+  readonly caption: string | null;
+}) {
+  return (
+    <div className="flex h-screen w-screen flex-col bg-muted">
+      <div className="relative min-h-0 flex-1">
+        {stage}
+        <GlossLabel gloss={gloss} />
+      </div>
+      <p
+        aria-live="polite"
+        className="min-h-14 bg-background px-3 py-2 text-center text-base leading-snug font-medium text-balance"
+      >
+        {caption ?? <span className="text-sm text-muted-foreground">Waiting for speech…</span>}
+      </p>
+    </div>
+  );
+}
+
 export default function ConversationScreen() {
   const [library, setLibrary] = useState<SignLibrary | null>(null);
   const [signs, setSigns] = useState<ReadonlyArray<SignEntry>>([]);
@@ -102,6 +160,10 @@ export default function ConversationScreen() {
   const [gloss, setGloss] = useState<string | null>(null);
   const [speed, setSpeed] = useState<number>(1);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [meetingError, setMeetingError] = useState<string | null>(null);
+  /** The floating avatar window while Meeting mode runs. */
+  const [floating, setFloating] = useState<Window | null>(null);
+  const level = useMemo(() => createLevelSignal(), []);
   const nextId = useRef(0);
   const liveSpeech = useRef<LiveSpeech | null>(null);
   // Pieces translate in parallel; this chain makes them sign in the order they were spoken.
@@ -153,7 +215,7 @@ export default function ConversationScreen() {
 
   /** Translates a piece (any language) with the LLM and queues its signs behind earlier pieces. */
   const signPiece = useCallback(
-    (utteranceId: number, text: string) => {
+    (utteranceId: number, text: string, live: boolean) => {
       if (library === null) {
         return;
       }
@@ -183,6 +245,7 @@ export default function ConversationScreen() {
                   utteranceId,
                   request: createPlaybackRequest(part.clips),
                   caption: part.translation.english === "" ? text : part.translation.english,
+                  live,
                 },
               });
             }
@@ -222,7 +285,7 @@ export default function ConversationScreen() {
       }
 
       for (const chunk of live.chunker.push(transcript, Date.now())) {
-        signPiece(live.utteranceId, chunk);
+        signPiece(live.utteranceId, chunk, true);
       }
     },
     [library, createUtterance, updateUtterance, signPiece],
@@ -237,7 +300,7 @@ export default function ConversationScreen() {
 
       if (live === null) {
         // No live transcript (batch transcription): sign the whole sentence at once.
-        signPiece(createUtterance(text, "speech", false), text);
+        signPiece(createUtterance(text, "speech", false), text, true);
 
         return;
       }
@@ -247,7 +310,7 @@ export default function ConversationScreen() {
       const rest = live.chunker.finish(text);
 
       if (rest !== null) {
-        signPiece(live.utteranceId, rest);
+        signPiece(live.utteranceId, rest, true);
       }
     },
     [createUtterance, updateUtterance, signPiece],
@@ -255,7 +318,7 @@ export default function ConversationScreen() {
 
   const handleTyped = useCallback(
     (text: string) => {
-      signPiece(createUtterance(text, "typed", false), text);
+      signPiece(createUtterance(text, "typed", false), text, false);
     },
     [createUtterance, signPiece],
   );
@@ -270,42 +333,105 @@ export default function ConversationScreen() {
           utteranceId: utterance.id,
           request: createPlaybackRequest(clips),
           caption: englishOf(utterance.parts) || utterance.text,
+          live: false,
         },
       });
     }
   };
 
+  const dictation = useLiveDictation({
+    onPartial: handlePartial,
+    onFinal: handleSpeechFinal,
+    onLevel: level.emit,
+  });
+  const { start: startDictation, stop: stopDictation } = dictation;
+  const meetingActive = dictation.source === "tab";
+
+  const startMeeting = () => {
+    setMeetingError(null);
+    // Both browser prompts need this click: the tab picker opens first, then the floating window.
+    startDictation("tab");
+    openFloatingWindow(FLOATING_WIDTH, FLOATING_HEIGHT).then(
+      (window) => {
+        // Closing the floating window ends Meeting mode.
+        window.addEventListener(
+          "pagehide",
+          () => {
+            setFloating(null);
+            stopDictation();
+          },
+          { once: true },
+        );
+        setFloating(window);
+      },
+      (error: unknown) => {
+        stopDictation();
+        setMeetingError(errorMessage(error));
+      },
+    );
+  };
+
+  const stopMeeting = () => {
+    stopDictation();
+    floating?.close();
+  };
+
+  // The share ended (Stop sharing, picker cancelled, an error): close the floating window too.
+  useEffect(() => {
+    if (floating !== null && !meetingActive) {
+      floating.close();
+    }
+  }, [floating, meetingActive]);
+
+  const meeting: MeetingControls = {
+    supported: meetingModeSupported(),
+    active: meetingActive,
+    start: startMeeting,
+    stop: stopMeeting,
+  };
+
   const caption = queue.current?.caption ?? null;
+  const stage = (
+    <Suspense fallback={null}>
+      <SignStage
+        avatarUrl={AVATAR_URL}
+        request={queue.current?.request ?? null}
+        speed={speed * catchUpRate(queue)}
+        onGlossChange={setGloss}
+        onRigReady={handleRigReady}
+        onFinished={handleFinished}
+        frameWindow={floating}
+      />
+    </Suspense>
+  );
 
   return (
     <div className="mx-auto grid min-h-screen max-w-6xl gap-6 px-4 py-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-10 lg:py-10">
       <section aria-label="Signing avatar" className="flex flex-col gap-4">
         <div className="relative mx-auto aspect-[3/4] w-full max-w-md overflow-hidden rounded-2xl border bg-muted lg:max-h-[72vh]">
-          <Suspense fallback={null}>
-            <SignStage
-              avatarUrl={AVATAR_URL}
-              request={queue.current?.request ?? null}
-              speed={speed}
-              onGlossChange={setGloss}
-              onRigReady={handleRigReady}
-              onFinished={handleFinished}
-            />
-          </Suspense>
-          {library === null ? (
-            <p className="absolute inset-0 grid place-items-center text-sm text-muted-foreground">
-              Loading avatar…
+          {floating === null ? (
+            <>
+              {stage}
+              {library === null ? (
+                <p className="absolute inset-0 grid place-items-center text-sm text-muted-foreground">
+                  Loading avatar…
+                </p>
+              ) : null}
+              <GlossLabel gloss={gloss} />
+            </>
+          ) : (
+            <p className="absolute inset-0 grid place-items-center p-8 text-center text-sm text-balance text-muted-foreground">
+              The avatar is floating over your meeting. Drag its window to any corner; close it to
+              stop Meeting mode.
             </p>
-          ) : null}
-          <p
-            aria-hidden="true"
-            className={cn(
-              "absolute inset-x-0 bottom-4 mx-auto w-fit rounded-lg bg-background/90 px-3 py-1 text-lg font-semibold tracking-wide shadow-sm transition-opacity",
-              gloss === null ? "opacity-0" : "opacity-100",
-            )}
-          >
-            {gloss}
-          </p>
+          )}
         </div>
+        {floating === null
+          ? null
+          : createPortal(
+              <FloatingAvatar stage={stage} gloss={gloss} caption={caption} />,
+              floating.document.body,
+            )}
 
         <p
           aria-live="polite"
@@ -358,10 +484,13 @@ export default function ConversationScreen() {
 
         <TalkPanel
           disabled={library === null}
-          onPartial={handlePartial}
-          onSpeechFinal={handleSpeechFinal}
+          dictation={dictation}
+          level={level}
+          meeting={meeting}
           onTyped={handleTyped}
         />
+
+        {meetingError === null ? null : <p className="text-sm text-destructive">{meetingError}</p>}
 
         {usingFallback ? (
           <p className="rounded-lg bg-muted px-3 py-2 text-xs text-muted-foreground">

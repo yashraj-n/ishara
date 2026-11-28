@@ -1,37 +1,59 @@
 import { cn } from "cn";
-import { Mic, Send, Square } from "lucide-react";
-import { useState } from "react";
+import { Mic, PictureInPicture2, Send, Square } from "lucide-react";
+import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button.tsx";
 import { Input } from "@/components/ui/input.tsx";
-import { useLiveDictation } from "@/features/speech/useLiveDictation.ts";
+import type { LiveDictation } from "@/features/speech/useLiveDictation.ts";
+
+import type { LevelSignal } from "./level-signal.ts";
 
 export type UtteranceOrigin = "speech" | "typed";
 
+export interface MeetingControls {
+  /** Tab audio capture + floating windows exist (Chrome or Edge on a computer). */
+  readonly supported: boolean;
+  readonly active: boolean;
+  readonly start: () => void;
+  readonly stop: () => void;
+}
+
 interface TalkPanelProps {
   readonly disabled: boolean;
-  /** Live interim transcript while speaking (streaming mode). */
-  readonly onPartial: (text: string) => void;
-  /** A completed spoken sentence. */
-  readonly onSpeechFinal: (text: string) => void;
+  readonly dictation: LiveDictation;
+  readonly level: LevelSignal;
+  readonly meeting: MeetingControls;
   /** A typed message. */
   readonly onTyped: (text: string) => void;
 }
 
-/** The hearing person's side: speak (any language) or type. */
-export function TalkPanel({ disabled, onPartial, onSpeechFinal, onTyped }: TalkPanelProps) {
-  const [level, setLevel] = useState(0);
+function LevelMeter({ level, active }: { readonly level: LevelSignal; readonly active: boolean }) {
+  const [rms, setRms] = useState(0);
+
+  useEffect(() => level.subscribe(setRms), [level]);
+
+  return (
+    <div className="h-1.5 overflow-hidden rounded-full bg-muted">
+      <div
+        className="h-full bg-primary transition-[width] duration-75"
+        style={{ width: `${active ? Math.min(100, rms * 400) : 0}%` }}
+      />
+    </div>
+  );
+}
+
+/** The hearing side: speak (any language) or type, or sign a meeting from another tab. */
+export function TalkPanel({ disabled, dictation, level, meeting, onTyped }: TalkPanelProps) {
   const [typed, setTyped] = useState("");
-  const { status, partialText, error, streaming, start, stop } = useLiveDictation({
-    onPartial,
-    onFinal: onSpeechFinal,
-    onLevel: setLevel,
-  });
-  const active = status === "connecting" || status === "listening";
+  const { status, partialText, error, streaming, source, start, stop } = dictation;
+  const busy = status === "connecting" || status === "listening";
+  const micActive = busy && source === "microphone";
 
   const statusLine = (): string => {
     if (status === "connecting") {
-      return "Starting microphone…";
+      return meeting.active
+        ? "Pick the meeting's tab and keep its audio on…"
+        : "Starting microphone…";
     }
 
     if (status === "finishing") {
@@ -43,6 +65,10 @@ export function TalkPanel({ disabled, onPartial, onSpeechFinal, onTyped }: TalkP
         return partialText;
       }
 
+      if (meeting.active) {
+        return "Listening to the meeting. The avatar floats on top; drag it to any corner.";
+      }
+
       return streaming ? "Listening — signing as you speak." : "Listening…";
     }
 
@@ -51,36 +77,37 @@ export function TalkPanel({ disabled, onPartial, onSpeechFinal, onTyped }: TalkP
       : "Tap to talk. Any language.";
   };
 
-  const toggle = () => {
-    if (active) {
-      stop();
-    } else {
-      start();
-    }
-  };
+  const meetingHint = !meeting.supported
+    ? "Needs Chrome or Edge on a computer."
+    : streaming
+      ? "Signs a meeting running in another tab. Share that tab with its audio; the avatar floats over it."
+      : "Needs realtime speech (SARVAM_API_KEY on the server).";
 
   return (
     <section aria-label="Speak or type" className="flex flex-col gap-4">
       <div className="flex items-center gap-4">
         <Button
           size="lg"
-          aria-label={active ? "Stop listening" : "Start listening"}
-          className={cn("size-16 shrink-0 rounded-full", active && "ring-4 ring-primary/30")}
-          variant={active ? "destructive" : "default"}
-          disabled={disabled || status === "finishing"}
-          onClick={toggle}
+          aria-label={micActive ? "Stop listening" : "Start listening"}
+          className={cn("size-16 shrink-0 rounded-full", micActive && "ring-4 ring-primary/30")}
+          variant={micActive ? "destructive" : "default"}
+          disabled={disabled || status === "finishing" || meeting.active}
+          onClick={() => {
+            if (micActive) {
+              stop();
+            } else {
+              start("microphone");
+            }
+          }}
         >
-          {active ? <Square className="size-6" /> : <Mic className="size-7" />}
+          {micActive ? <Square className="size-6" /> : <Mic className="size-7" />}
         </Button>
 
         <div className="flex min-w-0 flex-1 flex-col gap-2">
-          <p className="text-sm font-medium">{active ? "Listening" : "Microphone"}</p>
-          <div className="h-1.5 overflow-hidden rounded-full bg-muted">
-            <div
-              className="h-full bg-primary transition-[width] duration-75"
-              style={{ width: `${active ? Math.min(100, level * 400) : 0}%` }}
-            />
-          </div>
+          <p className="text-sm font-medium">
+            {meeting.active ? "Meeting" : micActive ? "Listening" : "Microphone"}
+          </p>
+          <LevelMeter level={level} active={busy} />
           <p aria-live="polite" className="min-h-5 text-sm text-muted-foreground">
             {statusLine()}
           </p>
@@ -88,6 +115,28 @@ export function TalkPanel({ disabled, onPartial, onSpeechFinal, onTyped }: TalkP
       </div>
 
       {error === null ? null : <p className="text-sm text-destructive">{error}</p>}
+
+      <div className="flex items-center gap-3 rounded-xl border p-3">
+        <PictureInPicture2 aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
+        <div className="min-w-0 flex-1">
+          <p className="text-sm font-medium">Meeting mode</p>
+          <p className="text-xs text-muted-foreground">{meetingHint}</p>
+        </div>
+        <Button
+          size="sm"
+          variant={meeting.active ? "destructive" : "outline"}
+          disabled={
+            disabled ||
+            !meeting.supported ||
+            !streaming ||
+            status === "finishing" ||
+            (busy && !meeting.active)
+          }
+          onClick={meeting.active ? meeting.stop : meeting.start}
+        >
+          {meeting.active ? "Stop" : "Start"}
+        </Button>
+      </div>
 
       <form
         className="flex gap-2"

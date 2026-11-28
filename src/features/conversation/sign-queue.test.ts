@@ -4,13 +4,20 @@ import { REST_POSE } from "@/features/signing/clips/rest.ts";
 import { buildTimeline } from "@/features/signing/timeline.ts";
 
 import type { QueuedSentence } from "./sign-queue.ts";
-import { EMPTY_QUEUE, signQueueReducer } from "./sign-queue.ts";
+import { EMPTY_QUEUE, MAX_LIVE_WAITING, catchUpRate, signQueueReducer } from "./sign-queue.ts";
 
-const sentence = (utteranceId: number): QueuedSentence => ({
+const sentence = (utteranceId: number, live = false): QueuedSentence => ({
   utteranceId,
   request: { id: utteranceId * 10, timeline: buildTimeline([], REST_POSE, { transition: 0.3 }) },
   caption: `sentence ${utteranceId}`,
+  live,
 });
+
+const enqueueAll = (items: ReadonlyArray<QueuedSentence>) =>
+  items.reduce(
+    (state, item) => signQueueReducer(state, { type: "enqueue", sentence: item }),
+    EMPTY_QUEUE,
+  );
 
 describe("signQueueReducer", () => {
   it("plays the first sentence immediately and queues the rest", () => {
@@ -51,5 +58,35 @@ describe("signQueueReducer", () => {
 
     expect(state.current?.utteranceId).toBe(3);
     expect(state.waiting).toEqual([]);
+  });
+
+  it("skips the oldest waiting live pieces so signing stays close to the speaker", () => {
+    const state = enqueueAll([1, 2, 3, 4, 5, 6].map((id) => sentence(id, true)));
+
+    expect(state.current?.utteranceId).toBe(1);
+    expect(state.waiting.map((item) => item.utteranceId)).toEqual([4, 5, 6]);
+    expect(state.waiting).toHaveLength(MAX_LIVE_WAITING);
+  });
+
+  it("never skips typed messages", () => {
+    const state = enqueueAll([
+      sentence(1, true),
+      sentence(2),
+      sentence(3, true),
+      sentence(4, true),
+      sentence(5, true),
+      sentence(6, true),
+    ]);
+
+    expect(state.waiting.map((item) => item.utteranceId)).toEqual([2, 4, 5, 6]);
+  });
+
+  it("speeds up while live pieces wait, up to double speed", () => {
+    expect(catchUpRate(EMPTY_QUEUE)).toBe(1);
+    expect(catchUpRate(enqueueAll([sentence(1, true), sentence(2, true)]))).toBe(1.25);
+    expect(catchUpRate(enqueueAll([sentence(1), sentence(2), sentence(3)]))).toBe(1);
+    expect(
+      catchUpRate(enqueueAll([1, 2, 3, 4, 5, 6, 7].map((id) => sentence(id, true)))),
+    ).toBeLessThanOrEqual(2);
   });
 });

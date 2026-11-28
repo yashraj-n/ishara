@@ -44,6 +44,7 @@ CI (`.github/workflows/ci.yml`) runs `bun run check` and `bun run build` on ever
 | `src/routes/`                | Pages: `/` conversation screen, `/dev/signs` sign player, `/dev/speech` speech playground                             |
 | `src/features/conversation/` | Main screen: talk panel, live speech chunking, sign queue, composing clips                                            |
 | `src/features/speech/`       | Mic capture (AudioWorklet, 16 kHz); realtime streaming to Sarvam via the `/api/stt` WS proxy, plus batch WAV fallback |
+| `src/features/meeting/`      | Meeting mode: shared-tab audio capture and the floating (Document Picture-in-Picture) avatar window                   |
 | `server/stt-relay.ts`        | WebSocket relay that adds the Sarvam key (used by serve.js in prod and the Vite plugin in dev)                        |
 | `src/features/translation/`  | Text → ISL sign order (prompt, structured output, rule-based fallback)                                                |
 | `src/features/signing/`      | Poses, clips, timeline, fingerspelling, facial grammar, retargeting solver                                            |

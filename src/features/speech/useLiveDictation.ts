@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { captureTabAudio } from "@/features/meeting/tab-audio.ts";
+
 import type { DictationStatus, RecordingSession } from "./recording-session.ts";
 import { startRecording } from "./recording-session.ts";
 import { DEFAULT_SILENCE_OPTIONS } from "./silence.ts";
@@ -9,6 +11,9 @@ import { sttStreamingAvailable } from "./stt.functions.ts";
 import { transcribeSpeech } from "./transcribe.functions.ts";
 
 export type { DictationStatus } from "./recording-session.ts";
+
+/** Where the speech comes from: the person's microphone, or a shared meeting tab (Meeting mode). */
+export type AudioSource = "microphone" | "tab";
 
 export interface UseLiveDictationOptions {
   /** A completed sentence. In streaming mode this fires per sentence while you keep talking. */
@@ -26,7 +31,10 @@ export interface LiveDictation {
   readonly error: string | null;
   /** True once realtime streaming is confirmed available. */
   readonly streaming: boolean;
-  readonly start: () => void;
+  /** The source being listened to, or null when idle. */
+  readonly source: AudioSource | null;
+  /** Starts listening; call from a click (a shared tab needs the browser's picker). */
+  readonly start: (source?: AudioSource) => void;
   readonly stop: () => void;
 }
 
@@ -46,6 +54,7 @@ export function useLiveDictation(options: UseLiveDictationOptions = {}): LiveDic
   const [partialText, setPartialText] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [streaming, setStreaming] = useState(false);
+  const [source, setSource] = useState<AudioSource | null>(null);
 
   const optionsRef = useRef(options);
   const streamRef = useRef<StreamSession | null>(null);
@@ -86,6 +95,7 @@ export function useLiveDictation(options: UseLiveDictationOptions = {}): LiveDic
 
           if ((next === "idle" || next === "error") && batchRef.current === session) {
             batchRef.current = null;
+            setSource(null);
           }
         },
         onFinal: (text) => {
@@ -102,56 +112,79 @@ export function useLiveDictation(options: UseLiveDictationOptions = {}): LiveDic
     batchRef.current = session;
   }, []);
 
-  const start = useCallback(() => {
-    if (streamRef.current !== null || batchRef.current !== null) {
-      return;
-    }
+  const start = useCallback(
+    (from: AudioSource = "microphone") => {
+      if (streamRef.current !== null || batchRef.current !== null) {
+        return;
+      }
 
-    setError(null);
-    setPartialText("");
+      setError(null);
+      setPartialText("");
 
-    if (!streamingRef.current) {
-      startBatch();
+      if (!streamingRef.current) {
+        if (from === "tab") {
+          setError("Meeting mode needs realtime speech: set SARVAM_API_KEY on the server.");
 
-      return;
-    }
-
-    const session = startStreaming({
-      onStatus: (next) => {
-        setStatus(next);
-
-        if ((next === "idle" || next === "error") && streamRef.current === session) {
-          streamRef.current = null;
+          return;
         }
-      },
-      onPartial: (text) => {
-        setPartialText(text);
-        optionsRef.current.onPartial?.(text);
-      },
-      onFinal: (text) => {
-        setPartialText("");
-        optionsRef.current.onFinal?.(text);
-      },
-      onLevel: (rms) => {
-        optionsRef.current.onLevel?.(rms);
-      },
-      onError: setError,
-      onUnavailable: () => {
-        // The server has no key after all; drop to batch for this and future attempts.
-        streamingRef.current = false;
-        setStreaming(false);
-        streamRef.current = null;
-        startBatch();
-      },
-    });
 
-    streamRef.current = session;
-  }, [startBatch]);
+        setSource("microphone");
+        startBatch();
+
+        return;
+      }
+
+      setSource(from);
+
+      const session = startStreaming(
+        {
+          onStatus: (next) => {
+            setStatus(next);
+
+            if ((next === "idle" || next === "error") && streamRef.current === session) {
+              streamRef.current = null;
+              setSource(null);
+            }
+          },
+          onPartial: (text) => {
+            setPartialText(text);
+            optionsRef.current.onPartial?.(text);
+          },
+          onFinal: (text) => {
+            setPartialText("");
+            optionsRef.current.onFinal?.(text);
+          },
+          onLevel: (rms) => {
+            optionsRef.current.onLevel?.(rms);
+          },
+          onError: setError,
+          onUnavailable: () => {
+            // The server has no key after all; drop to batch for this and future attempts.
+            streamingRef.current = false;
+            setStreaming(false);
+            streamRef.current = null;
+
+            if (from === "tab") {
+              setSource(null);
+              setStatus("error");
+              setError("Meeting mode needs realtime speech: set SARVAM_API_KEY on the server.");
+            } else {
+              startBatch();
+            }
+          },
+        },
+        from === "tab" ? { openAudio: captureTabAudio, sourceName: "Tab audio" } : {},
+      );
+
+      streamRef.current = session;
+    },
+    [startBatch],
+  );
 
   const stop = useCallback(() => {
     streamRef.current?.stop();
     batchRef.current?.stop();
   }, []);
 
-  return { status, partialText, error, streaming, start, stop };
+  return { status, partialText, error, streaming, source, start, stop };
 }

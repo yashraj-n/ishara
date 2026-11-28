@@ -20,6 +20,27 @@ export interface StreamHandlers {
   readonly onUnavailable: () => void;
 }
 
+export interface StreamOptions {
+  /**
+   * Opens the audio to transcribe. Defaults to the microphone; Meeting mode passes a shared tab.
+   * Called synchronously, so a picker that needs the user gesture still gets it.
+   */
+  readonly openAudio?: () => Promise<MediaStream>;
+  /** Names the audio source in error messages. */
+  readonly sourceName?: string;
+}
+
+function openMicrophone(): Promise<MediaStream> {
+  return navigator.mediaDevices.getUserMedia({
+    audio: {
+      channelCount: { ideal: 1 },
+      echoCancellation: true,
+      noiseSuppression: true,
+      autoGainControl: true,
+    },
+  });
+}
+
 export interface StreamSession {
   /** Stop listening; waits briefly for the last final transcript, then closes. */
   stop(): void;
@@ -78,7 +99,10 @@ function parseMessage(data: string): SarvamMessage | null {
  * transcripts and a final per spoken sentence (Sarvam segments by voice activity), so the caller
  * can translate and sign each sentence while the person keeps talking. Call from a user gesture.
  */
-export function startStreaming(handlers: StreamHandlers): StreamSession {
+export function startStreaming(
+  handlers: StreamHandlers,
+  { openAudio = openMicrophone, sourceName = "Microphone" }: StreamOptions = {},
+): StreamSession {
   let phase: "starting" | "listening" | "finishing" | "closed" = "starting";
   let audio: AudioGraph | undefined;
   let socketOpen = false;
@@ -257,21 +281,14 @@ export function startStreaming(handlers: StreamHandlers): StreamSession {
 
   async function startAudio(): Promise<void> {
     const [microphone, worklet, resumed] = await Promise.allSettled([
-      navigator.mediaDevices.getUserMedia({
-        audio: {
-          channelCount: { ideal: 1 },
-          echoCancellation: true,
-          noiseSuppression: true,
-          autoGainControl: true,
-        },
-      }),
+      openAudio(),
       context.audioWorklet.addModule(pcmWorkletUrl),
       context.resume(),
     ]);
 
     if (microphone.status === "rejected") {
       close();
-      handlers.onError(`Microphone unavailable: ${describeError(microphone.reason)}`);
+      handlers.onError(`${sourceName} unavailable: ${describeError(microphone.reason)}`);
       handlers.onStatus("error");
 
       return;
@@ -279,7 +296,10 @@ export function startStreaming(handlers: StreamHandlers): StreamSession {
 
     const stream = microphone.value;
 
-    if (phase === "closed" || worklet.status === "rejected" || resumed.status === "rejected") {
+    // Stopped or cancelled while the picker or permission prompt was open.
+    const stopped = phase !== "starting" && phase !== "listening";
+
+    if (stopped || worklet.status === "rejected" || resumed.status === "rejected") {
       for (const track of stream.getTracks()) {
         track.stop();
       }
@@ -300,6 +320,11 @@ export function startStreaming(handlers: StreamHandlers): StreamSession {
     node.port.onmessage = onWorkletMessage;
     source.connect(node).connect(context.destination);
     audio = { stream, source, node };
+
+    // The source went away (e.g. "Stop sharing" on a shared tab): finish like a stop.
+    for (const track of stream.getTracks()) {
+      track.addEventListener("ended", stop, { once: true });
+    }
   }
 
   handlers.onStatus("connecting");
@@ -309,23 +334,22 @@ export function startStreaming(handlers: StreamHandlers): StreamSession {
     handlers.onStatus("error");
   });
 
-  return {
-    stop() {
-      if (phase !== "listening" && phase !== "starting") {
-        return;
-      }
+  function stop(): void {
+    if (phase !== "listening" && phase !== "starting") {
+      return;
+    }
 
-      phase = "finishing";
-      handlers.onStatus("finishing");
-      teardownAudio();
-      send({ event: "end" });
-      // Close even if the final never arrives.
-      graceTimer = setTimeout(() => {
-        flushPartial();
-        close();
-        handlers.onStatus("idle");
-      }, FINAL_GRACE_MS);
-    },
-    cancel: close,
-  };
+    phase = "finishing";
+    handlers.onStatus("finishing");
+    teardownAudio();
+    send({ event: "end" });
+    // Close even if the final never arrives.
+    graceTimer = setTimeout(() => {
+      flushPartial();
+      close();
+      handlers.onStatus("idle");
+    }, FINAL_GRACE_MS);
+  }
+
+  return { stop, cancel: close };
 }
