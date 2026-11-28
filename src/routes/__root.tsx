@@ -2,6 +2,7 @@ import { TanStackDevtools } from "@tanstack/react-devtools";
 import { HeadContent, Scripts, createRootRoute, redirect } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 
+import { AnalyticsInit } from "@/features/analytics/AnalyticsInit.tsx";
 import { checkAccess } from "@/features/auth/auth.functions.ts";
 
 import appCss from "../styles.css?url";
@@ -66,6 +67,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        <AnalyticsInit />
         {children}
         <TanStackDevtools
           config={{

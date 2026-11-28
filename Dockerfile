@@ -10,6 +10,12 @@ FROM oven/bun:${BUN_VERSION} AS build
 WORKDIR /app
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
+# PostHog is a public client key inlined into the browser bundle, so it is passed at build time.
+# In Dokploy set these as build args (Advanced -> Build args), not runtime env.
+ARG VITE_POSTHOG_PROJECT_TOKEN=""
+ARG VITE_POSTHOG_HOST="https://us.i.posthog.com"
+ENV VITE_POSTHOG_PROJECT_TOKEN=$VITE_POSTHOG_PROJECT_TOKEN \
+    VITE_POSTHOG_HOST=$VITE_POSTHOG_HOST
 COPY . .
 RUN bun run build
 
