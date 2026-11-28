@@ -3,7 +3,7 @@ import { useState } from "react";
 
 import { Button } from "@/components/ui/button.tsx";
 import { Input } from "@/components/ui/input.tsx";
-import { appLogin } from "@/features/auth/auth.functions.ts";
+import { appLogin, devLogin } from "@/features/auth/auth.functions.ts";
 
 export const Route = createFileRoute("/login")({
   head: () => ({ meta: [{ title: "Sign in" }] }),
@@ -39,6 +39,21 @@ function Login() {
     }
   };
 
+  const devSignIn = async () => {
+    setBusy(true);
+
+    try {
+      await devLogin({ data: {} });
+
+      if (typeof window !== "undefined") {
+        window.location.assign("/");
+      }
+    } catch {
+      setError("Dev sign-in failed.");
+      setBusy(false);
+    }
+  };
+
   return (
     <main className="grid min-h-screen place-items-center px-4">
       <form
@@ -69,6 +84,19 @@ function Login() {
         <Button type="submit" disabled={busy || password === ""}>
           {busy ? "Checking…" : "Continue"}
         </Button>
+
+        {import.meta.env.DEV ? (
+          <Button
+            type="button"
+            variant="outline"
+            disabled={busy}
+            onClick={() => {
+              void devSignIn();
+            }}
+          >
+            Dev sign in (no password)
+          </Button>
+        ) : null}
       </form>
     </main>
   );

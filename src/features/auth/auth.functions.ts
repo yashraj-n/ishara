@@ -7,6 +7,8 @@ import {
   access,
   adminEnabled,
   authEnabled,
+  devLoginAdmin,
+  devLoginUser,
   ensureSessionId,
   loginAdmin,
   loginUser,
@@ -58,6 +60,24 @@ export const adminLogin = createServerFn({ method: "POST" })
       type: ok ? "admin-login" : "login-failed",
       detail: ok ? undefined : "admin",
     });
+
+    return { ok };
+  });
+
+/** Dev-only one-click sign-in. Inert in production (returns `{ ok: false }`, sets no cookie). */
+export const devLogin = createServerFn({ method: "POST" })
+  .validator(z.object({ admin: z.boolean().optional() }))
+  .handler(async ({ data }): Promise<{ readonly ok: boolean }> => {
+    const sessionId = ensureSessionId();
+    const ok = data.admin === true ? devLoginAdmin() : devLoginUser();
+
+    if (ok) {
+      recordEvent(sessionId, {
+        at: Date.now(),
+        type: data.admin === true ? "admin-login" : "login",
+        detail: "dev bypass",
+      });
+    }
 
     return { ok };
   });

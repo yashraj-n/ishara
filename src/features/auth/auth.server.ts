@@ -156,3 +156,30 @@ export function logout(): void {
   deleteCookie(USER_COOKIE, { path: "/" });
   deleteCookie(ADMIN_COOKIE, { path: "/" });
 }
+
+/** True only outside production, so the dev sign-in shortcut can never run on a deployed server. */
+export function devBypassEnabled(): boolean {
+  return process.env.NODE_ENV !== "production";
+}
+
+/** Dev shortcut: sign in without the password. Guarded by {@link devBypassEnabled}. */
+export function devLoginUser(): boolean {
+  if (!devBypassEnabled()) {
+    return false;
+  }
+
+  setCookie(USER_COOKIE, makeToken("user"), cookieOptions());
+
+  return true;
+}
+
+export function devLoginAdmin(): boolean {
+  if (!devBypassEnabled()) {
+    return false;
+  }
+
+  setCookie(ADMIN_COOKIE, makeToken("admin"), cookieOptions());
+  setCookie(USER_COOKIE, makeToken("user"), cookieOptions());
+
+  return true;
+}

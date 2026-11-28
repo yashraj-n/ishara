@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button.tsx";
 import { Input } from "@/components/ui/input.tsx";
-import { adminLogin } from "@/features/auth/auth.functions.ts";
+import { adminLogin, devLogin } from "@/features/auth/auth.functions.ts";
 import type { Session, SessionSummary, TelemetryEvent } from "@/features/telemetry/store.ts";
 
 import { adminSession, adminSessions } from "./admin.functions.ts";
@@ -80,6 +80,22 @@ function LockScreen({ onUnlock }: { readonly onUnlock: () => void }) {
         <Button type="submit" disabled={busy || password === ""}>
           {busy ? "Checking…" : "Open admin"}
         </Button>
+
+        {import.meta.env.DEV ? (
+          <Button
+            type="button"
+            variant="outline"
+            disabled={busy}
+            onClick={() => {
+              setBusy(true);
+              void devLogin({ data: { admin: true } }).then(onUnlock, () => {
+                setBusy(false);
+              });
+            }}
+          >
+            Dev sign in (no password)
+          </Button>
+        ) : null}
       </form>
     </main>
   );
