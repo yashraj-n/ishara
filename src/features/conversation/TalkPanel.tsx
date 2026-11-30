@@ -119,7 +119,7 @@ export function TalkPanel({ disabled, dictation, level, meeting, onTyped }: Talk
 
       {error === null ? null : <p className="text-sm text-destructive">{error}</p>}
 
-      <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.05] p-3 backdrop-blur-md">
+      <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.05] p-3">
         <PictureInPicture2 aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
         <div className="min-w-0 flex-1">
           <p className="text-sm font-medium">Meeting mode</p>
@@ -156,7 +156,7 @@ export function TalkPanel({ disabled, dictation, level, meeting, onTyped }: Talk
       >
         <Input
           aria-label="Type a message"
-          className="h-10 rounded-xl border-white/15 bg-white/[0.05] backdrop-blur-md"
+          className="h-10 rounded-xl border-white/15 bg-white/[0.05]"
           placeholder="Or type a message"
           value={typed}
           disabled={disabled}

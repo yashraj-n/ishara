@@ -433,7 +433,7 @@ export default function ConversationScreen() {
       <div className="flex min-h-screen flex-col">
         <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 pt-5 pb-2">
           <div className="flex items-center gap-3">
-            <div className="grid size-9 place-items-center rounded-xl border border-sky-400/30 bg-sky-400/15 text-sky-300 shadow-sm shadow-sky-500/20 backdrop-blur-md">
+            <div className="grid size-9 place-items-center rounded-xl border border-sky-400/30 bg-sky-400/15 text-sky-300 shadow-sm shadow-sky-500/20">
               <Hand className="size-5" />
             </div>
             <div className="flex items-baseline gap-2">
@@ -449,7 +449,7 @@ export default function ConversationScreen() {
 
         <div className="mx-auto my-auto grid w-full max-w-5xl items-center gap-8 px-6 py-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-14">
           <section aria-label="Signing avatar" className="flex flex-col gap-4">
-            <div className="relative mx-auto aspect-[3/4] w-full max-w-md overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] shadow-2xl backdrop-blur-md lg:max-h-[66vh]">
+            <div className="relative mx-auto aspect-[3/4] w-full max-w-md overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] shadow-2xl lg:max-h-[66vh]">
               {floating === null ? (
                 <>
                   {stage}
@@ -491,7 +491,7 @@ export default function ConversationScreen() {
             )}
 
             <div
-              className="mx-auto flex flex-wrap items-center justify-center gap-1 rounded-full border border-white/10 bg-white/[0.05] p-1 backdrop-blur-md"
+              className="mx-auto flex flex-wrap items-center justify-center gap-1 rounded-full border border-white/10 bg-white/[0.05] p-1"
               role="group"
               aria-label="Signing speed"
             >
@@ -537,7 +537,7 @@ export default function ConversationScreen() {
             )}
 
             {usingFallback ? (
-              <p className="rounded-xl border border-white/10 bg-white/[0.05] px-3 py-2 text-xs text-muted-foreground backdrop-blur-md">
+              <p className="rounded-xl border border-white/10 bg-white/[0.05] px-3 py-2 text-xs text-muted-foreground">
                 Using simple word matching. Add an OpenRouter key for full translation and ISL word
                 order.
               </p>
@@ -555,7 +555,7 @@ export default function ConversationScreen() {
                   <li
                     key={utterance.id}
                     className={cn(
-                      "flex flex-col gap-2 rounded-xl border border-white/10 bg-white/[0.05] p-3 backdrop-blur-md transition-colors",
+                      "flex flex-col gap-2 rounded-xl border border-white/10 bg-white/[0.05] p-3 transition-colors",
                       utterance.id === queue.current?.utteranceId &&
                         "border-primary/70 bg-white/[0.08]",
                     )}

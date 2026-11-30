@@ -30,6 +30,19 @@ const OPACITY_MAP: Record<"subtle" | "medium" | "strong", number> = {
   strong: 1,
 };
 
+// Cost controls. The beams are soft blurry light, so they are drawn into a tiny canvas (1/8 of the
+// viewport per side, 1/64 of the pixels) and the browser's smooth upscaling does most of the
+// blurring. The old version blurred a full-resolution canvas every frame, blurred it again with
+// CSS, and put a full-screen backdrop blur on top, which made the whole page lag.
+/** Canvas pixels per CSS pixel. */
+const RESOLUTION = 1 / 8;
+/** Blur applied in the small canvas (canvas pixels); about the old 35px + 15px at full size. */
+const BLUR_PX = 6;
+/** Beams drift slowly; 30 frames a second looks the same as 60 for half the work. */
+const FRAME_MS = 1000 / 30;
+/** The original tuned speeds were "per frame at 60 fps". */
+const REFERENCE_FRAME_MS = 1000 / 60;
+
 function createBeam(width: number, height: number): Beam {
   const angle = -35 + Math.random() * 10;
 
@@ -45,6 +58,10 @@ function createBeam(width: number, height: number): Beam {
     pulse: Math.random() * Math.PI * 2,
     pulseSpeed: 0.02 + Math.random() * 0.03,
   };
+}
+
+function prefersReducedMotion(): boolean {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 export function BeamsBackground({
@@ -68,25 +85,6 @@ export function BeamsBackground({
     if (ctx === null) {
       return;
     }
-
-    const updateCanvasSize = () => {
-      const dpr = window.devicePixelRatio || 1;
-
-      canvas.width = window.innerWidth * dpr;
-      canvas.height = window.innerHeight * dpr;
-      canvas.style.width = `${window.innerWidth}px`;
-      canvas.style.height = `${window.innerHeight}px`;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const totalBeams = MINIMUM_BEAMS * 1.5;
-
-      beamsRef.current = Array.from({ length: totalBeams }, () =>
-        createBeam(window.innerWidth, window.innerHeight),
-      );
-    };
-
-    updateCanvasSize();
-    window.addEventListener("resize", updateCanvasSize);
 
     function resetBeam(beam: Beam, index: number, totalBeams: number): Beam {
       const column = index % 3;
@@ -124,31 +122,73 @@ export function BeamsBackground({
       context.restore();
     }
 
-    function animate() {
-      if (canvas === null || ctx === null) {
-        return;
-      }
-
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-      ctx.filter = "blur(35px)";
+    /** Draws one frame; `steps` is how many 60 fps frames of movement to apply (0 = none). */
+    function draw(context: CanvasRenderingContext2D, steps: number) {
+      // Clear in canvas pixels, then draw in CSS pixels scaled down to the small canvas.
+      context.setTransform(1, 0, 0, 1, 0, 0);
+      context.clearRect(0, 0, canvas?.width ?? 0, canvas?.height ?? 0);
+      context.setTransform(RESOLUTION, 0, 0, RESOLUTION, 0, 0);
+      context.filter = `blur(${BLUR_PX}px)`;
 
       const totalBeams = beamsRef.current.length;
 
       for (const [index, beam] of beamsRef.current.entries()) {
-        beam.y -= beam.speed;
-        beam.pulse += beam.pulseSpeed;
+        beam.y -= beam.speed * steps;
+        beam.pulse += beam.pulseSpeed * steps;
 
         if (beam.y + beam.length < -100) {
           resetBeam(beam, index, totalBeams);
         }
 
-        drawBeam(ctx, beam);
+        drawBeam(context, beam);
+      }
+    }
+
+    const still = prefersReducedMotion();
+
+    const updateCanvasSize = () => {
+      if (canvas === null || ctx === null) {
+        return;
+      }
+
+      canvas.width = Math.max(1, Math.ceil(window.innerWidth * RESOLUTION));
+      canvas.height = Math.max(1, Math.ceil(window.innerHeight * RESOLUTION));
+
+      const totalBeams = MINIMUM_BEAMS * 1.5;
+
+      beamsRef.current = Array.from({ length: totalBeams }, () =>
+        createBeam(window.innerWidth, window.innerHeight),
+      );
+
+      if (still) {
+        draw(ctx, 0);
+      }
+    };
+
+    updateCanvasSize();
+    window.addEventListener("resize", updateCanvasSize);
+
+    let lastDraw = 0;
+
+    function animate(now: number) {
+      if (ctx === null) {
+        return;
+      }
+
+      const elapsed = now - lastDraw;
+
+      if (lastDraw === 0 || elapsed >= FRAME_MS) {
+        // Cap the catch-up after a pause (hidden tab) so beams don't jump.
+        draw(ctx, lastDraw === 0 ? 0 : Math.min(elapsed, 4 * FRAME_MS) / REFERENCE_FRAME_MS);
+        lastDraw = now;
       }
 
       animationFrameRef.current = requestAnimationFrame(animate);
     }
 
-    animate();
+    if (!still) {
+      animationFrameRef.current = requestAnimationFrame(animate);
+    }
 
     return () => {
       window.removeEventListener("resize", updateCanvasSize);
@@ -164,16 +204,16 @@ export function BeamsBackground({
       <canvas
         ref={canvasRef}
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-0"
-        style={{ filter: "blur(15px)" }}
+        className="pointer-events-none fixed inset-0 z-0 size-full"
       />
 
+      {/* A slow darkening pulse. Opacity-only, so the compositor animates it for free (the old
+          full-screen 50px backdrop blur here re-blurred the whole page every frame). */}
       <motion.div
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-0 bg-neutral-950/5"
         animate={{ opacity: [0.05, 0.15, 0.05] }}
         transition={{ duration: 10, ease: "easeInOut", repeat: Number.POSITIVE_INFINITY }}
-        style={{ backdropFilter: "blur(50px)" }}
       />
 
       <div className="relative z-10 min-h-screen w-full">{children}</div>
