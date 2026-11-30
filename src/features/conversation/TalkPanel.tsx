@@ -89,7 +89,10 @@ export function TalkPanel({ disabled, dictation, level, meeting, onTyped }: Talk
         <Button
           size="lg"
           aria-label={micActive ? "Stop listening" : "Start listening"}
-          className={cn("size-16 shrink-0 rounded-full", micActive && "ring-4 ring-primary/30")}
+          className={cn(
+            "size-16 shrink-0 rounded-full shadow-lg transition-transform hover:scale-105",
+            micActive ? "ring-4 shadow-destructive/25 ring-destructive/30" : "shadow-primary/20",
+          )}
           variant={micActive ? "destructive" : "default"}
           disabled={disabled || status === "finishing" || meeting.active}
           onClick={() => {
@@ -116,7 +119,7 @@ export function TalkPanel({ disabled, dictation, level, meeting, onTyped }: Talk
 
       {error === null ? null : <p className="text-sm text-destructive">{error}</p>}
 
-      <div className="flex items-center gap-3 rounded-xl border p-3">
+      <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.05] p-3 backdrop-blur-md">
         <PictureInPicture2 aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
         <div className="min-w-0 flex-1">
           <p className="text-sm font-medium">Meeting mode</p>
@@ -124,7 +127,8 @@ export function TalkPanel({ disabled, dictation, level, meeting, onTyped }: Talk
         </div>
         <Button
           size="sm"
-          variant={meeting.active ? "destructive" : "outline"}
+          className="rounded-lg"
+          variant={meeting.active ? "destructive" : "secondary"}
           disabled={
             disabled ||
             !meeting.supported ||
@@ -152,7 +156,7 @@ export function TalkPanel({ disabled, dictation, level, meeting, onTyped }: Talk
       >
         <Input
           aria-label="Type a message"
-          className="h-10"
+          className="h-10 rounded-xl border-white/15 bg-white/[0.05] backdrop-blur-md"
           placeholder="Or type a message"
           value={typed}
           disabled={disabled}
@@ -160,7 +164,13 @@ export function TalkPanel({ disabled, dictation, level, meeting, onTyped }: Talk
             setTyped(event.target.value);
           }}
         />
-        <Button type="submit" size="lg" variant="outline" className="h-10" disabled={disabled}>
+        <Button
+          type="submit"
+          size="lg"
+          variant="secondary"
+          className="h-10 rounded-xl px-4"
+          disabled={disabled}
+        >
           <Send />
           Sign it
         </Button>

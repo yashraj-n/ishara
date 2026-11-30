@@ -261,7 +261,7 @@ export function AvatarPicker({ selectedUrl, onSelect }: AvatarPickerProps) {
         onClick={() => {
           setOpen(true);
         }}
-        className="gap-2"
+        className="gap-2 rounded-full border-white/15 bg-white/[0.06] px-3.5 backdrop-blur-md hover:bg-white/10"
       >
         <Menu className="size-4" />
         <span>{current.label}</span>
@@ -271,14 +271,14 @@ export function AvatarPicker({ selectedUrl, onSelect }: AvatarPickerProps) {
         <div className="fixed inset-0 z-50 flex">
           <div
             aria-hidden="true"
-            className="fixed inset-0 bg-black/40 backdrop-blur-[1px]"
+            className="fixed inset-0 bg-black/50 backdrop-blur-[2px]"
             onClick={() => {
               setOpen(false);
             }}
           />
           <aside
             aria-label="Avatar selection"
-            className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col border-r bg-background shadow-xl"
+            className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col border-r border-white/10 bg-neutral-950/90 shadow-2xl backdrop-blur-xl"
           >
             <div className="flex items-center justify-between border-b px-4 py-3">
               <h2 className="text-sm font-semibold">Choose avatar</h2>

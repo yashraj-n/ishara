@@ -1,5 +1,5 @@
 import { cn } from "cn";
-import { RotateCcw } from "lucide-react";
+import { Hand, RotateCcw } from "lucide-react";
 import type { ReactNode } from "react";
 import {
   Suspense,
@@ -13,6 +13,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 
+import { BeamsBackground } from "@/components/ui/beams-background.tsx";
 import { Button } from "@/components/ui/button.tsx";
 import { AvatarPicker, DEFAULT_AVATAR_URL } from "@/features/avatar/AvatarPicker.tsx";
 import { createPlaybackRequest } from "@/features/avatar/playback.ts";
@@ -428,154 +429,175 @@ export default function ConversationScreen() {
   );
 
   return (
-    <div className="mx-auto grid min-h-screen max-w-6xl gap-6 px-4 py-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-10 lg:py-10">
-      <section aria-label="Signing avatar" className="flex flex-col gap-4">
-        <div className="mx-auto flex w-full max-w-md items-center justify-start">
+    <BeamsBackground intensity="medium" className="dark text-foreground">
+      <div className="flex min-h-screen flex-col">
+        <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 pt-5 pb-2">
+          <div className="flex items-center gap-3">
+            <div className="grid size-9 place-items-center rounded-xl border border-sky-400/30 bg-sky-400/15 text-sky-300 shadow-sm shadow-sky-500/20 backdrop-blur-md">
+              <Hand className="size-5" />
+            </div>
+            <div className="flex items-baseline gap-2">
+              <span className="text-lg font-semibold tracking-tight text-white">Ishara</span>
+              <span className="hidden text-xs text-muted-foreground sm:inline">
+                Speak to sign · ISL
+              </span>
+            </div>
+          </div>
+
           <AvatarPicker selectedUrl={avatarUrl} onSelect={handleAvatarSelect} />
-        </div>
-        <div className="relative mx-auto aspect-[3/4] w-full max-w-md overflow-hidden rounded-2xl border bg-muted lg:max-h-[72vh]">
-          {floating === null ? (
-            <>
-              {stage}
-              {library === null ? (
-                <p className="absolute inset-0 grid place-items-center text-sm text-muted-foreground">
-                  Loading avatar…
-                </p>
-              ) : null}
-              <GlossLabel gloss={gloss} />
-            </>
-          ) : (
-            <p className="absolute inset-0 grid place-items-center p-8 text-center text-sm text-balance text-muted-foreground">
-              The avatar is floating over your meeting. Drag its window to any corner; close it to
-              stop Meeting mode.
-            </p>
-          )}
-        </div>
-        {floating === null
-          ? null
-          : createPortal(
-              <FloatingAvatar stage={stage} gloss={gloss} caption={caption} />,
-              floating.document.body,
-            )}
-
-        <p
-          aria-live="polite"
-          className="mx-auto min-h-14 max-w-md text-center text-2xl leading-snug font-medium text-balance"
-        >
-          {caption ?? (
-            <span className="text-base font-normal text-muted-foreground">
-              Messages from the speaking person will be signed here.
-            </span>
-          )}
-        </p>
-        {liveText === null ? null : (
-          <p className="mx-auto -mt-2 max-w-md text-center text-sm text-muted-foreground">
-            {liveText}
-          </p>
-        )}
-
-        <div
-          className="mx-auto flex flex-wrap items-center justify-center gap-1 rounded-lg border p-1"
-          role="group"
-          aria-label="Signing speed"
-        >
-          {SPEEDS.map((option) => (
-            <Button
-              key={option}
-              size="sm"
-              variant={speed === option ? "secondary" : "ghost"}
-              aria-pressed={speed === option}
-              onClick={() => {
-                setSpeed(option);
-              }}
-            >
-              {option}×
-            </Button>
-          ))}
-        </div>
-
-        {loadError === null ? null : (
-          <p className="text-center text-sm text-destructive">{loadError}</p>
-        )}
-      </section>
-
-      <aside className="flex flex-col gap-6 lg:sticky lg:top-10 lg:h-[calc(100vh-5rem)]">
-        <header>
-          <h1 className="text-xl font-semibold">Speak to sign</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Speech in any language, signed in Indian Sign Language.
-          </p>
         </header>
 
-        <TalkPanel
-          disabled={library === null}
-          dictation={dictation}
-          level={level}
-          meeting={meeting}
-          onTyped={handleTyped}
-        />
-
-        {meetingError === null ? null : <p className="text-sm text-destructive">{meetingError}</p>}
-
-        {usingFallback ? (
-          <p className="rounded-lg bg-muted px-3 py-2 text-xs text-muted-foreground">
-            Using simple word matching. Add an OpenRouter key for full translation and ISL word
-            order.
-          </p>
-        ) : null}
-
-        <ol
-          aria-label="Conversation"
-          className="-mx-1 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-1 pb-4"
-        >
-          {utterances.map((utterance) => {
-            const english = englishOf(utterance.parts);
-            const tokens = utterance.parts.flatMap((part) => part.translation.tokens);
-
-            return (
-              <li
-                key={utterance.id}
-                className={cn(
-                  "flex flex-col gap-2 rounded-xl border p-3",
-                  utterance.id === queue.current?.utteranceId && "border-primary",
-                )}
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <p className={cn("text-sm", utterance.live && "text-muted-foreground")}>
-                    {utterance.text}
-                  </p>
-                  {!utterance.live && utterance.pending === 0 && tokens.length > 0 ? (
-                    <Button
-                      size="icon-sm"
-                      variant="ghost"
-                      aria-label="Sign again"
-                      onClick={() => {
-                        replay(utterance);
-                      }}
-                    >
-                      <RotateCcw />
-                    </Button>
+        <div className="mx-auto my-auto grid w-full max-w-5xl items-center gap-8 px-6 py-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-14">
+          <section aria-label="Signing avatar" className="flex flex-col gap-4">
+            <div className="relative mx-auto aspect-[3/4] w-full max-w-md overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] shadow-2xl backdrop-blur-md lg:max-h-[66vh]">
+              {floating === null ? (
+                <>
+                  {stage}
+                  {library === null ? (
+                    <p className="absolute inset-0 grid place-items-center text-sm text-muted-foreground">
+                      Loading avatar…
+                    </p>
                   ) : null}
-                </div>
-                {utterance.live || utterance.pending > 0 ? (
-                  <p className="text-xs text-muted-foreground">
-                    {utterance.live ? "Listening, signing as you speak…" : "Translating…"}
-                  </p>
-                ) : null}
-                {utterance.error === null ? null : (
-                  <p className="text-xs text-destructive">{utterance.error}</p>
+                  <GlossLabel gloss={gloss} />
+                </>
+              ) : (
+                <p className="absolute inset-0 grid place-items-center p-8 text-center text-sm text-balance text-muted-foreground">
+                  The avatar is floating over your meeting. Drag its window to any corner; close it
+                  to stop Meeting mode.
+                </p>
+              )}
+            </div>
+            {floating === null
+              ? null
+              : createPortal(
+                  <FloatingAvatar stage={stage} gloss={gloss} caption={caption} />,
+                  floating.document.body,
                 )}
-                {english !== "" && english.toLowerCase() !== utterance.text.toLowerCase() ? (
-                  <p className="text-xs text-muted-foreground">“{english}”</p>
-                ) : null}
-                {tokens.length > 0 || (!utterance.live && utterance.pending === 0) ? (
-                  <TokenChips tokens={tokens} glossById={glossById} />
-                ) : null}
-              </li>
-            );
-          })}
-        </ol>
-      </aside>
-    </div>
+
+            <p
+              aria-live="polite"
+              className="mx-auto min-h-14 max-w-md text-center text-2xl leading-snug font-medium text-balance"
+            >
+              {caption ?? (
+                <span className="text-base font-normal text-muted-foreground">
+                  Messages from the speaking person will be signed here.
+                </span>
+              )}
+            </p>
+            {liveText === null ? null : (
+              <p className="mx-auto -mt-2 max-w-md text-center text-sm text-muted-foreground">
+                {liveText}
+              </p>
+            )}
+
+            <div
+              className="mx-auto flex flex-wrap items-center justify-center gap-1 rounded-full border border-white/10 bg-white/[0.05] p-1 backdrop-blur-md"
+              role="group"
+              aria-label="Signing speed"
+            >
+              {SPEEDS.map((option) => (
+                <Button
+                  key={option}
+                  size="sm"
+                  variant={speed === option ? "secondary" : "ghost"}
+                  className="rounded-full"
+                  aria-pressed={speed === option}
+                  onClick={() => {
+                    setSpeed(option);
+                  }}
+                >
+                  {option}×
+                </Button>
+              ))}
+            </div>
+
+            {loadError === null ? null : (
+              <p className="text-center text-sm text-destructive">{loadError}</p>
+            )}
+          </section>
+
+          <aside className="flex flex-col gap-6 lg:h-[66vh]">
+            <header>
+              <h1 className="text-xl font-semibold">Speak to sign</h1>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Speech in any language, signed in Indian Sign Language.
+              </p>
+            </header>
+
+            <TalkPanel
+              disabled={library === null}
+              dictation={dictation}
+              level={level}
+              meeting={meeting}
+              onTyped={handleTyped}
+            />
+
+            {meetingError === null ? null : (
+              <p className="text-sm text-destructive">{meetingError}</p>
+            )}
+
+            {usingFallback ? (
+              <p className="rounded-xl border border-white/10 bg-white/[0.05] px-3 py-2 text-xs text-muted-foreground backdrop-blur-md">
+                Using simple word matching. Add an OpenRouter key for full translation and ISL word
+                order.
+              </p>
+            ) : null}
+
+            <ol
+              aria-label="Conversation"
+              className="-mx-1 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-1 pb-4"
+            >
+              {utterances.map((utterance) => {
+                const english = englishOf(utterance.parts);
+                const tokens = utterance.parts.flatMap((part) => part.translation.tokens);
+
+                return (
+                  <li
+                    key={utterance.id}
+                    className={cn(
+                      "flex flex-col gap-2 rounded-xl border border-white/10 bg-white/[0.05] p-3 backdrop-blur-md transition-colors",
+                      utterance.id === queue.current?.utteranceId &&
+                        "border-primary/70 bg-white/[0.08]",
+                    )}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <p className={cn("text-sm", utterance.live && "text-muted-foreground")}>
+                        {utterance.text}
+                      </p>
+                      {!utterance.live && utterance.pending === 0 && tokens.length > 0 ? (
+                        <Button
+                          size="icon-sm"
+                          variant="ghost"
+                          aria-label="Sign again"
+                          onClick={() => {
+                            replay(utterance);
+                          }}
+                        >
+                          <RotateCcw />
+                        </Button>
+                      ) : null}
+                    </div>
+                    {utterance.live || utterance.pending > 0 ? (
+                      <p className="text-xs text-muted-foreground">
+                        {utterance.live ? "Listening, signing as you speak…" : "Translating…"}
+                      </p>
+                    ) : null}
+                    {utterance.error === null ? null : (
+                      <p className="text-xs text-destructive">{utterance.error}</p>
+                    )}
+                    {english !== "" && english.toLowerCase() !== utterance.text.toLowerCase() ? (
+                      <p className="text-xs text-muted-foreground">“{english}”</p>
+                    ) : null}
+                    {tokens.length > 0 || (!utterance.live && utterance.pending === 0) ? (
+                      <TokenChips tokens={tokens} glossById={glossById} />
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </BeamsBackground>
   );
 }
