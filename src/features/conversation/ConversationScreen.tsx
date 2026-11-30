@@ -1,5 +1,5 @@
 import { cn } from "cn";
-import { Hand, RotateCcw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import type { ReactNode } from "react";
 import {
   Suspense,
@@ -433,11 +433,11 @@ export default function ConversationScreen() {
       <div className="flex min-h-screen flex-col">
         <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 pt-5 pb-2">
           <div className="flex items-center gap-3">
-            <div className="grid size-9 place-items-center rounded-xl border border-sky-400/30 bg-sky-400/15 text-sky-300 shadow-sm shadow-sky-500/20">
-              <Hand className="size-5" />
-            </div>
+            <img src="/logo.png" alt="" width={36} height={36} className="size-9" />
             <div className="flex items-baseline gap-2">
-              <span className="text-lg font-semibold tracking-tight text-white">Ishara</span>
+              <span className="font-brand text-lg font-semibold tracking-tight text-white">
+                Ishara
+              </span>
               <span className="hidden text-xs text-muted-foreground sm:inline">
                 Speak to sign · ISL
               </span>
