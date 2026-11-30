@@ -1,9 +1,11 @@
+import { Quaternion, Vector3 } from "three";
 import { describe, expect, it } from "vitest";
 
 import type { SignClip } from "./clip.ts";
+import { REST_POSE } from "./clips/rest.ts";
 import { fingerspellClip } from "./fingerspell.ts";
 import { applyNonManual } from "./non-manual.ts";
-import { IDENTITY, angleBetweenDegrees } from "./pose.ts";
+import { IDENTITY, adaptPoseForRoot, angleBetweenDegrees } from "./pose.ts";
 
 const sign = (id: string): SignClip => ({
   id,
@@ -58,5 +60,25 @@ describe("applyNonManual", () => {
     const clips = [sign("hello")];
 
     expect(applyNonManual(clips, "none")).toEqual(clips);
+  });
+});
+
+describe("adaptPoseForRoot", () => {
+  it("leaves VRM 1.0 poses unchanged when rootRotation is identity", () => {
+    expect(adaptPoseForRoot(REST_POSE, IDENTITY)).toBe(REST_POSE);
+  });
+
+  it("drops VRM 0.x rest arms downward in world space instead of raising them", () => {
+    // VRM 0.x models have root rotated 180° around Y, so leftUpperArm points along -X locally.
+    const vrm0Root = [0, 1, 0, 0] as const;
+    const adapted = adaptPoseForRoot(REST_POSE, vrm0Root);
+    const leftArm = adapted.bones.leftUpperArm;
+
+    expect(leftArm).toBeDefined();
+    const worldDir = new Vector3(-1, 0, 0)
+      .applyQuaternion(new Quaternion(...(leftArm ?? IDENTITY)))
+      .applyQuaternion(new Quaternion(...vrm0Root));
+
+    expect(worldDir.y).toBeLessThan(-0.9);
   });
 });

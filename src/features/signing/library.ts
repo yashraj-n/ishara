@@ -35,6 +35,8 @@ export function createSignLibrary(rig: RestRig, baseUrl = "/signs") {
   }
 
   return {
+    rootRotation: rig.rootRotation,
+
     async index(): Promise<ReadonlyArray<SignEntry>> {
       return z.array(signEntrySchema).parse(await fetchJson("index.json"));
     },

@@ -61,6 +61,38 @@ export function mirror(rotation: Quat): Quat {
   return [rotation[0], -rotation[1], -rotation[2], rotation[3]];
 }
 
+/**
+ * Adapts a VRM 1.0 pose into a rig whose normalized root has `rootRotation`
+ * (e.g. 180° around Y for VRM 0.x models) via `root⁻¹ * q * root`.
+ */
+export function adaptPoseForRoot(pose: Pose, rootRotation: Quat): Pose {
+  if (
+    rootRotation[0] === 0 &&
+    rootRotation[1] === 0 &&
+    rootRotation[2] === 0 &&
+    Math.abs(rootRotation[3]) === 1
+  ) {
+    return pose;
+  }
+
+  const root = new Quaternion(...rootRotation);
+  const invRoot = root.clone().invert();
+  const q = new Quaternion();
+  const bones: BoneRotations = {};
+
+  for (const name of BONE_NAMES) {
+    const rotation = pose.bones[name];
+
+    if (rotation !== undefined) {
+      q.set(...rotation);
+      q.premultiply(invRoot).multiply(root);
+      bones[name] = [q.x, q.y, q.z, q.w];
+    }
+  }
+
+  return { bones, expressions: pose.expressions };
+}
+
 export function slerp(a: Quat, b: Quat, alpha: number): Quat {
   const out = [0, 0, 0, 1];
 

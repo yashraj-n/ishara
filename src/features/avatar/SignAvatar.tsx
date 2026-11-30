@@ -7,11 +7,13 @@ import {
 } from "@pixiv/three-vrm";
 import { useFrame, useLoader } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
+import { Vector3 } from "three";
 import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 
 import { REST_POSE } from "@/features/signing/clips/rest.ts";
 import type { Pose } from "@/features/signing/pose.ts";
+import { adaptPoseForRoot } from "@/features/signing/pose.ts";
 import type { RestRig } from "@/features/signing/retarget/rig.ts";
 import type { Timeline } from "@/features/signing/timeline.ts";
 import { sampleTimeline } from "@/features/signing/timeline.ts";
@@ -36,6 +38,8 @@ interface SignAvatarProps {
   readonly onFinished?: (requestId: number) => void;
   /** Playback rate; 1 is the original signer's speed. */
   readonly speed?: number;
+  /** Called with the head bone's world-Y after the VRM loads, so the camera can frame it. */
+  readonly onHeadY?: (y: number) => void;
 }
 
 const BLINK_INTERVAL = 4;
@@ -52,6 +56,7 @@ export function SignAvatar({
   onRigReady,
   onFinished,
   speed = 1,
+  onHeadY,
 }: SignAvatarProps) {
   const gltf = useLoader(GLTFLoader, url, (loader) => {
     loader.register((parser) => new VRMLoaderPlugin(parser));
@@ -60,14 +65,29 @@ export function SignAvatar({
   const playback = useRef<{ id: number; elapsed: number; finished: boolean } | null>(null);
   const lastGloss = useRef<string | null>(null);
   const rig = useMemo(() => extractRig(vrm), [vrm]);
+  const restPose = useMemo(() => adaptPoseForRoot(REST_POSE, rig.rootRotation), [rig.rootRotation]);
 
   useEffect(() => {
     onRigReady(rig);
   }, [rig, onRigReady]);
 
+  // Report the head bone Y so the stage can aim the camera correctly per-model.
+  useEffect(() => {
+    if (onHeadY === undefined) {
+      return;
+    }
+    const head = vrm.humanoid.getNormalizedBoneNode("head");
+    if (head === null) {
+      return;
+    }
+    vrm.scene.updateMatrixWorld(true);
+    const y = head.getWorldPosition(new Vector3()).y;
+    onHeadY(y);
+  }, [vrm, onHeadY]);
+
   useFrame((state, delta) => {
     const now = state.clock.elapsedTime;
-    let pose: Pose = REST_POSE;
+    let pose: Pose = restPose;
     let gloss: string | null = null;
 
     if (request !== null) {

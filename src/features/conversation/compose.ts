@@ -12,8 +12,8 @@ export async function composeTokens(
   return Promise.all(
     tokens.map((token) =>
       token.kind === "sign"
-        ? library.clip(token.id).catch(() => fingerspellClip(token.id))
-        : Promise.resolve(fingerspellClip(token.text)),
+        ? library.clip(token.id).catch(() => fingerspellClip(token.id, library.rootRotation))
+        : Promise.resolve(fingerspellClip(token.text, library.rootRotation)),
     ),
   );
 }

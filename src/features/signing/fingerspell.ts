@@ -1,6 +1,6 @@
 import type { SignClip, SignKeyframe } from "./clip.ts";
-import type { BoneRotations, Pose } from "./pose.ts";
-import { IDENTITY, combine, fromEulerDegrees } from "./pose.ts";
+import type { BoneRotations, Pose, Quat } from "./pose.ts";
+import { IDENTITY, adaptPoseForRoot, combine, fromEulerDegrees } from "./pose.ts";
 
 const SECONDS_PER_LETTER = 0.32;
 const MIN_SECONDS = 0.8;
@@ -38,7 +38,7 @@ const HAND_SHAPES: ReadonlyArray<BoneRotations> = [
  * A stand-in for ISL fingerspelling: the hand moves through one shape per letter while the
  * caption shows the letters. Real alphabet clips should replace this.
  */
-export function fingerspellClip(text: string): SignClip {
+export function fingerspellClip(text: string, rootRotation: Quat = IDENTITY): SignClip {
   const letters = text.toUpperCase().replaceAll(/[^A-Z]/g, "");
   const duration = Math.min(
     MAX_SECONDS,
@@ -48,10 +48,13 @@ export function fingerspellClip(text: string): SignClip {
   const keyframes: Array<SignKeyframe> = [];
 
   for (let step = 0; step <= steps; step += 1) {
-    const pose: Pose = {
-      bones: { ...SPELLING_ARM, ...HAND_SHAPES[step % HAND_SHAPES.length] },
-      expressions: {},
-    };
+    const pose: Pose = adaptPoseForRoot(
+      {
+        bones: { ...SPELLING_ARM, ...HAND_SHAPES[step % HAND_SHAPES.length] },
+        expressions: {},
+      },
+      rootRotation,
+    );
 
     keyframes.push({ time: (step / steps) * duration, pose });
   }

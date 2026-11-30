@@ -14,6 +14,7 @@ import {
 import { createPortal } from "react-dom";
 
 import { Button } from "@/components/ui/button.tsx";
+import { AvatarPicker, DEFAULT_AVATAR_URL } from "@/features/avatar/AvatarPicker.tsx";
 import { createPlaybackRequest } from "@/features/avatar/playback.ts";
 import { openFloatingWindow } from "@/features/meeting/floating-window.ts";
 import { meetingModeSupported } from "@/features/meeting/tab-audio.ts";
@@ -35,7 +36,6 @@ import { TalkPanel } from "./TalkPanel.tsx";
 
 const SignStage = lazy(() => import("@/features/avatar/SignStage.tsx"));
 
-const AVATAR_URL = "/avatars/sample.vrm";
 const SPEEDS = [0.75, 1, 1.25, 1.5, 1.75, 2, 3] as const;
 /** Initial size of the floating avatar window in Meeting mode (the person can resize it). */
 const FLOATING_WIDTH = 320;
@@ -153,6 +153,7 @@ function FloatingAvatar({
 }
 
 export default function ConversationScreen() {
+  const [avatarUrl, setAvatarUrl] = useState<string>(DEFAULT_AVATAR_URL);
   const [library, setLibrary] = useState<SignLibrary | null>(null);
   const [signs, setSigns] = useState<ReadonlyArray<SignEntry>>([]);
   const [utterances, setUtterances] = useState<ReadonlyArray<Utterance>>([]);
@@ -188,6 +189,13 @@ export default function ConversationScreen() {
     signLibrary.index().then(setSigns, (error: unknown) => {
       setLoadError(errorMessage(error));
     });
+  }, []);
+
+  const handleAvatarSelect = useCallback((url: string) => {
+    // Reset library so the new VRM's rig gets re-extracted cleanly.
+    setLibrary(null);
+    setSigns([]);
+    setAvatarUrl(url);
   }, []);
 
   const handleFinished = useCallback((requestId: number) => {
@@ -243,7 +251,7 @@ export default function ConversationScreen() {
                 type: "enqueue",
                 sentence: {
                   utteranceId,
-                  request: createPlaybackRequest(part.clips),
+                  request: createPlaybackRequest(part.clips, undefined, library.rootRotation),
                   caption: part.translation.english === "" ? text : part.translation.english,
                   live,
                 },
@@ -324,19 +332,33 @@ export default function ConversationScreen() {
   );
 
   const replay = (utterance: Utterance) => {
-    const clips = utterance.parts.flatMap((part) => part.clips);
-
-    if (clips.length > 0) {
-      dispatch({
-        type: "playNow",
-        sentence: {
-          utteranceId: utterance.id,
-          request: createPlaybackRequest(clips),
-          caption: englishOf(utterance.parts) || utterance.text,
-          live: false,
-        },
-      });
+    if (library === null) {
+      return;
     }
+
+    // Re-compose with the active avatar's rig so switching avatars replays accurately.
+    void Promise.all(
+      utterance.parts.map((part) => composeUtterance(part.translation, library)),
+    ).then(
+      (partClips) => {
+        const clips = partClips.flat();
+
+        if (clips.length > 0) {
+          dispatch({
+            type: "playNow",
+            sentence: {
+              utteranceId: utterance.id,
+              request: createPlaybackRequest(clips, undefined, library.rootRotation),
+              caption: englishOf(utterance.parts) || utterance.text,
+              live: false,
+            },
+          });
+        }
+      },
+      (error: unknown) => {
+        updateUtterance(utterance.id, (item) => ({ ...item, error: errorMessage(error) }));
+      },
+    );
   };
 
   const dictation = useLiveDictation({
@@ -394,7 +416,7 @@ export default function ConversationScreen() {
   const stage = (
     <Suspense fallback={null}>
       <SignStage
-        avatarUrl={AVATAR_URL}
+        avatarUrl={avatarUrl}
         request={queue.current?.request ?? null}
         speed={speed * catchUpRate(queue)}
         onGlossChange={setGloss}
@@ -408,6 +430,9 @@ export default function ConversationScreen() {
   return (
     <div className="mx-auto grid min-h-screen max-w-6xl gap-6 px-4 py-6 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-10 lg:py-10">
       <section aria-label="Signing avatar" className="flex flex-col gap-4">
+        <div className="mx-auto flex w-full max-w-md items-center justify-start">
+          <AvatarPicker selectedUrl={avatarUrl} onSelect={handleAvatarSelect} />
+        </div>
         <div className="relative mx-auto aspect-[3/4] w-full max-w-md overflow-hidden rounded-2xl border bg-muted lg:max-h-[72vh]">
           {floating === null ? (
             <>

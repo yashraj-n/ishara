@@ -1,10 +1,13 @@
 import { Canvas, useThree } from "@react-three/fiber";
-import { Suspense, useEffect } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 
 import type { RestRig } from "@/features/signing/retarget/rig.ts";
 
 import type { PlaybackRequest } from "./SignAvatar.tsx";
 import { SignAvatar } from "./SignAvatar.tsx";
+
+/** Y position that frames head-to-waist for an average VRM model (1.0 scale). */
+const DEFAULT_LOOK_Y = 1.24;
 
 interface SignStageProps {
   readonly avatarUrl: string;
@@ -30,9 +33,20 @@ export default function SignStage({
   speed,
   frameWindow = null,
 }: SignStageProps) {
+  // Dynamically track each model's head height so the camera frames it correctly.
+  const [lookY, setLookY] = useState(DEFAULT_LOOK_Y);
+
+  const handleHeadY = useCallback((y: number) => {
+    // Aim slightly below the head bone so we see the face centre, not the top of the skull.
+    setLookY(y - 0.08);
+  }, []);
+
+  // Camera Y tracks the look target so the avatar stays centred in the frame.
+  const camY = lookY + 0.04;
+
   return (
     <Canvas
-      camera={{ position: [0, 1.28, 1.85], fov: 30, near: 0.1, far: 20 }}
+      camera={{ position: [0, camY, 1.85], fov: 30, near: 0.1, far: 20 }}
       dpr={[1, 2]}
       frameloop={frameWindow === null ? "always" : "never"}
       // Size changes must be observed by the window the canvas lives in: a background tab's
@@ -40,7 +54,7 @@ export default function SignStage({
       resize={frameWindow === null ? undefined : { polyfill: frameWindow.ResizeObserver }}
     >
       {frameWindow === null ? null : <FrameDriver target={frameWindow} />}
-      <LookAt x={0} y={1.24} z={0} />
+      <LookAt x={0} y={lookY} z={0} />
       <ambientLight intensity={0.9} />
       <directionalLight position={[1, 2, 2]} intensity={1.8} />
       <Suspense fallback={null}>
@@ -50,6 +64,7 @@ export default function SignStage({
           onGlossChange={onGlossChange}
           onRigReady={onRigReady}
           onFinished={onFinished}
+          onHeadY={handleHeadY}
           speed={speed}
         />
       </Suspense>
@@ -61,6 +76,8 @@ function LookAt({ x, y, z }: { readonly x: number; readonly y: number; readonly 
   const camera = useThree((state) => state.camera);
 
   useEffect(() => {
+    // Shift camera Y with the look target so the avatar stays vertically centred.
+    camera.position.setY(y + 0.04);
     camera.lookAt(x, y, z);
   }, [camera, x, y, z]);
 
